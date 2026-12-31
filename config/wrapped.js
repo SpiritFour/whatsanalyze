@@ -8,7 +8,9 @@
  * Off for the December 2026 season. In the 90 days before, 130 people met the
  * paywall, 6 started checkout and about none bought, and every one of them
  * was stopped before seeing a story. Everyone now gets the full story free.
- * Set to true to bring the gate and the pricing card back.
+ * Set to true to bring the gate and the pricing card back, and open
+ * `wrappedReminders` in firestore.rules (one signup per address) for the
+ * paywall's "email me tomorrow".
  *
  * Decided 2026-12-01 (December memo): free and unlimited through the season,
  * with Pro sold after the story ("Read our year with AI" on the last slide).

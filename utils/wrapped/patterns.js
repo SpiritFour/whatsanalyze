@@ -1,6 +1,7 @@
 /**
  * What a WhatsApp export writes instead of a message, and the few phrases the
- * story counts, in the six languages the site speaks. Exports are written in
+ * story counts, in the languages the site speaks (Hindi also as people type
+ * it in Latin letters). Exports are written in
  * the language of the phone that made them, so every pattern lists them all.
  */
 
@@ -10,11 +11,12 @@ export const cleanText = (text) =>
     .replace(/[‎‏]/g, "")
     .trim();
 
+// \b only knows ASCII letters, so the Devanagari laughs stand outside it.
 export const LAUGH =
-  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|[😂🤣💀]/iu;
+  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|(?:हा){2,}|(?:हे){2,}|(?:ही){2,}|[😂🤣💀]/iu;
 /** Laughter and emoji, taken out to see whether anything else was said. */
 const LAUGH_ALL =
-  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|\p{Extended_Pictographic}/giu;
+  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|(?:हा){2,}|(?:हे){2,}|(?:ही){2,}|\p{Extended_Pictographic}/giu;
 
 // Android writes "<Media omitted>"; iOS writes the kind and the word alone
 // ("image omitted", "Bild weggelassen"), so that form has to be the whole
@@ -76,7 +78,7 @@ export const LINK = /\bhttps?:\/\/\S+|\bwww\.\S+/i;
 const LINK_ALL = /\bhttps?:\/\/\S+|\bwww\.\S+/gi;
 
 const LAUGH_TOKENS =
-  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|[😂🤣💀]/giu;
+  /\b(a?(?:ha){2,}h?|(?:he){2,}|(?:hi){2,}|(?:ja){2,}|k{3,}|(?:rs){2,}|lo+l|lmao|rofl|xd+)\b|(?:हा){2,}|(?:हे){2,}|(?:ही){2,}|[😂🤣💀]/giu;
 
 /**
  * How hard a message laughs: "haha" 1, "hahahaha" 2, "😂😂😂" 3. Long laughs
@@ -139,6 +141,13 @@ export const PHRASES = {
     "amo-te",
     "amo você",
     "amo vc",
+    "pyar karta hu",
+    "pyar karti hu",
+    "pyaar karta hu",
+    "pyaar karti hu",
+    "लव यू",
+    "प्यार करता हूँ",
+    "प्यार करती हूँ",
   ]),
   miss: phrase([
     "miss you",
@@ -155,6 +164,12 @@ export const PHRASES = {
     "saudade",
     "sinto sua falta",
     "sinto a tua falta",
+    "yaad aa rahi",
+    "yaad aa raha",
+    "miss kar raha",
+    "miss kar rahi",
+    "याद आ रही",
+    "याद आ रहा",
   ]),
   sorry: phrase([
     "sorry",
@@ -182,6 +197,13 @@ export const PHRASES = {
     "desculpa",
     "desculpe",
     "foi mal",
+    "maaf karo",
+    "maaf kar do",
+    "maaf karna",
+    "maafi",
+    "सॉरी",
+    "माफ़",
+    "माफ",
   ]),
   night: phrase([
     "good night",
@@ -203,9 +225,15 @@ export const PHRASES = {
     "boa noite",
     "durma bem",
     "dorme bem",
+    "gud night",
+    "good nyt",
+    "gud nyt",
+    "shubh ratri",
+    "शुभ रात्रि",
+    "गुड नाइट",
   ]),
   morning:
-    /^[^\p{L}]*(?:good morning|morning|mornin|gm|guten morgen|moin|buenos d[ií]as|buen d[ií]a|bonjour|buongiorno|buon giorno|bom dia)(?![\p{L}\p{N}])/iu,
+    /^[^\p{L}]*(?:good morning|morning|mornin|gm|guten morgen|moin|buenos d[ií]as|buen d[ií]a|bonjour|buongiorno|buon giorno|bom dia|gud morning|good mrng|gud mrng|suprabhat|shubh prabhat|सुप्रभात|शुभ प्रभात|गुड मॉर्निंग)(?![\p{L}\p{M}\p{N}])/iu,
 };
 
 export const PHRASE_KINDS = Object.keys(PHRASES);

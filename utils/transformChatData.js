@@ -162,10 +162,6 @@ export class Chat {
     return sorted_distribution;
   }
 
-  static toDayDates(chatObject) {
-    return chatObject.map((message) => message.date.setHours(0, 0, 0, 0));
-  }
-
   static getMessagesPerPerson(chatObject) {
     return this.groupBy(chatObject, "author");
   }
@@ -519,16 +515,6 @@ export class Chat {
 
   getLineGraphData() {
     return this._lineGraphData;
-  }
-
-  getLineGraphXAxis(maxDate, minDate) {
-    var diffDate = new Date(maxDate - minDate);
-    var unit;
-    if (diffDate.getFullYear() > 1971) unit = "year";
-    else if (diffDate.getFullYear() > 1970 && diffDate.getMonth() > 0)
-      unit = "month";
-    else unit = "day";
-    return unit;
   }
 
   _getAllWords() {

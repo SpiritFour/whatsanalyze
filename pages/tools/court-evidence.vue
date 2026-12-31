@@ -14,17 +14,24 @@
         />
       </div>
       <template #side>
-        <ul class="court-features">
-          <li v-for="i in 5" :key="i">
-            <AppIcon
-              name="mdi-check-circle-outline"
-              size="18"
-              color="#25d366"
-            />
-            {{ t(`courtEvidence.heroFeature${i}`) }}
-          </li>
-        </ul>
-        <LandingDocMock :caption="t('courtEvidence.exampleBadge')" />
+        <!-- One file per language: the captions are part of the picture, the
+             voice is English in all of them. -->
+        <figure ref="videoFigure" class="court-video">
+          <video
+            :key="locale"
+            controls
+            playsinline
+            preload="none"
+            width="720"
+            height="1280"
+            :poster="`/video/court-evidence-${locale}.webp`"
+            :src="`/video/court-evidence-${locale}.mp4`"
+            :aria-label="t('courtEvidence.videoLabel')"
+            @play.once="trackVideo('play')"
+            @ended.once="trackVideo('end')"
+          ></video>
+          <figcaption>{{ t("courtEvidence.videoNote") }}</figcaption>
+        </figure>
       </template>
     </ChatHero>
 
@@ -35,22 +42,15 @@
     />
 
     <LandingSection theme="white">
-      <!-- The voiceover and captions are English, so only that page has it. -->
-      <figure v-if="locale === 'en'" class="court-video">
-        <video
-          controls
-          playsinline
-          preload="none"
-          width="720"
-          height="1280"
-          poster="/video/court-evidence-en.webp"
-          src="/video/court-evidence-en.mp4"
-          aria-label="How a WhatsApp chat becomes a numbered PDF"
-          @play.once="trackVideo('play')"
-          @ended.once="trackVideo('end')"
-        ></video>
-        <figcaption>AI-generated video. The person is not real.</figcaption>
-      </figure>
+      <ul class="court-features">
+        <li v-for="i in 5" :key="i">
+          <AppIcon name="mdi-check-circle-outline" size="20" />
+          {{ t(`courtEvidence.heroFeature${i}`) }}
+        </li>
+      </ul>
+      <div class="court-sample">
+        <LandingDocMock wide :caption="t('courtEvidence.exampleBadge')" />
+      </div>
       <LandingCards :items="pillars" />
     </LandingSection>
 
@@ -120,6 +120,7 @@
 </template>
 
 <script>
+import { onBeforeUnmount } from "vue";
 import { ONE_TIME_PRICE, formatPrice } from "~/utils/pricing";
 import { analyticsTools } from "~/composables/useAnalytics";
 import ChatHero from "~/components/landing/ChatHero.vue";
@@ -138,12 +139,43 @@ export default {
     }
 
     const trackVideo = (step) => analyticsTools.video("court_evidence", step);
+    const videoFigure = ref(null);
+    let videoSeen;
+    onMounted(() => {
+      if (!("IntersectionObserver" in window)) return;
+      videoSeen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          videoSeen.disconnect();
+          trackVideo("view");
+        },
+        { threshold: 0.5 },
+      );
+      videoSeen.observe(videoFigure.value);
+    });
+    onBeforeUnmount(() => videoSeen?.disconnect());
 
     useSeoMeta({
       title: () => t("courtEvidence.seoTitle"),
       description: () => t("courtEvidence.seoDescription"),
       ogTitle: () => t("courtEvidence.seoTitle"),
       ogDescription: () => t("courtEvidence.seoDescription"),
+    });
+
+    // Beside the upload the poster is the largest thing on the first screen,
+    // and without this it waits behind the scripts: seconds on a slow line.
+    // On a phone it is below the box and can wait.
+    useHead({
+      link: [
+        {
+          rel: "preload",
+          as: "image",
+          type: "image/webp",
+          href: () => `/video/court-evidence-${locale.value}.webp`,
+          media: "(min-width: 1000px)",
+          fetchpriority: "high",
+        },
+      ],
     });
 
     // The cost question closes both PDF pages, quoting the real one-time
@@ -241,39 +273,19 @@ export default {
       courtPdf: ref(null),
       trackBottomCta,
       trackVideo,
+      videoFigure,
     };
   },
 };
 </script>
 
 <style lang="scss" scoped>
-// What the PDF has that a screenshot doesn't, on the first screen.
-.court-features {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.1rem;
-  max-width: 520px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-  font-size: 0.95rem;
-  color: $wa-ink-invert;
-
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  @media (min-width: 1000px) {
-    margin-bottom: 1.75rem;
-  }
-}
-
+// Beside the upload on a wide screen, below it on a phone. The width follows
+// the screen's height there, so a short laptop shows the whole video.
 .court-video {
   max-width: 320px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto;
+  text-align: center;
 
   video {
     display: block;
@@ -287,7 +299,51 @@ export default {
   figcaption {
     margin-top: 0.75rem;
     font-size: 0.85rem;
-    color: var(--landing-muted);
+    color: $wa-ink-invert-muted;
+  }
+
+  @media (min-width: 1000px) {
+    max-width: clamp(250px, calc((100vh - 230px) * 9 / 16), 340px);
+  }
+}
+
+// What the PDF has that a screenshot doesn't, above the document itself.
+.court-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  :deep(svg) {
+    flex: none;
+    color: $c-blue-accent;
+  }
+
+  // One line, from the section's left edge to its right.
+  @media (min-width: 1000px) {
+    justify-content: space-between;
+    padding: 0 0.5rem;
+  }
+}
+
+// White paper needs something to lie on in a white section: the cards' grey.
+.court-sample {
+  padding: 1.5rem 1.25rem;
+  border-radius: 20px;
+  background: var(--landing-card-bg);
+
+  @media (min-width: 1000px) {
+    padding: 3rem clamp(2rem, 3.5vw, 3rem) 1.75rem;
   }
 }
 

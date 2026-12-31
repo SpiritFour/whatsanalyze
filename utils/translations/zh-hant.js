@@ -455,6 +455,8 @@ export default {
     errorPortalFailed: "無法開啟客戶入口網站。",
   },
   courtEvidence: {
+    videoLabel: "WhatsApp 聊天如何變成逐行編號的 PDF",
+    videoNote: "AI 生成影片（英語配音、中文字幕），片中人物並非真人。",
     mediaNotLoaded:
       "媒體檔案未載入：此聊天是從這個瀏覽器工作階段還原的，該工作階段只保留訊息。請重新拖曳 .zip 匯出檔，讓證物索引能包含並計算媒體的雜湊值。",
     seoTitle: "WhatsApp 聊天作為法庭證據：編號 PDF 與 SHA-256",

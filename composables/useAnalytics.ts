@@ -23,6 +23,7 @@ import {
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
 import { hasAnalyticsConsent } from "~/utils/consent";
+import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
 import {
@@ -137,7 +138,7 @@ export function sanitizeParams(
     } else if (typeof val === "boolean") {
       clean[cleanKey] = val;
     } else {
-      const strVal = String(val).trim().slice(0, 100);
+      const strVal = withoutPatternSource(String(val)).trim().slice(0, 100);
       clean[cleanKey] = strVal;
     }
   }
@@ -998,9 +999,29 @@ export const analyticsTools = {
     });
   },
 
-  /** A page's video was started or watched to its end, once each per visit. */
-  video(toolName: string, step: "play" | "end") {
-    trackEvent("tool_video", { tool_name: toolName, step });
+  /**
+   * A page's video came half into view, was started, or watched to its end:
+   * once each per visit. `arm`: the visitor's group, where a test shows the
+   * video to some only (utils/ai/filmTest.js).
+   */
+  video(toolName: string, step: "view" | "play" | "end", arm?: string | null) {
+    trackEvent("tool_video", {
+      tool_name: toolName,
+      step,
+      arm: arm ?? undefined,
+    });
+  },
+
+  /**
+   * The visitor's group in the film test (utils/ai/filmTest.js), on each
+   * visit to the English AI page: kept as the user property `ai_film_test`.
+   * `reached`: the place right below the upload box came on screen, with the
+   * film there or not. Until then both groups saw the same page.
+   */
+  aiFilmTest(test: string, arm: string, step: "visit" | "reached") {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_film_test: arm });
+    trackEvent("ai_film_test", { test, arm, step });
   },
 
   ctaClick(

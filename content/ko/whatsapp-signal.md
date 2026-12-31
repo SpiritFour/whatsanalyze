@@ -3,7 +3,7 @@ title: "WhatsApp에서 Signal로 옮기기"
 description: "Signal로 옮기고 그룹 채팅도 함께 가져가세요. WhatsApp 기록은 PDF로 보관할 수 있어요."
 ---
 
-진짜 개인정보를 중시하는 메신저를 쓰고 싶으신가요? 그렇다면 Signal이 답이에요. [에드워드 스노든도 매일 사용해요](https://www.signal.org/)!
+진짜 개인정보를 중시하는 메신저를 쓰고 싶으신가요? 그렇다면 Signal이 답이에요.
 
 #### Signal이 제공하는 것:
 
@@ -18,9 +18,11 @@ description: "Signal로 옮기고 그룹 채팅도 함께 가져가세요. Whats
 
 ## WhatsApp에서 Signal로 옮겨야 하는 이유
 
-WhatsApp은 Facebook이 소유하고 있어요. Facebook이 사용자의 개인정보를 존중해 온 기록이 _정말_ 좋지 않다는 건 다들 알고 계실 거예요. Facebook은 WhatsApp 메시지를 읽을 수 없더라도 여러분의 활동을 추적하고 분석해요. 그 데이터를 제3자에게 팔아 광고 사업을 키우는데, 사실 그들이 가장 신경 쓰는 부분이 바로 그거예요. 저는 그걸 원하지 않아서 Signal로 옮겼어요. 여러분도 WhatsApp에서 Signal로 옮기는 방법을 아래에서 확인해 보세요.
+WhatsApp은 Facebook과 Instagram을 운영하는 Meta가 소유하고 있어요. Meta가 사용자의 개인정보를 존중해 온 기록은 _정말_ 좋지 않아요. 2019년 Facebook은 개인정보를 얼마나 통제할 수 있는지에 대해 사용자를 속였다는 미국 당국의 혐의를 합의로 마무리하며 [50억 달러를 내기로](https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook) 했어요.
 
-최근 WhatsApp이 이용 약관과 개인정보 처리방침을 바꾸면서 모든 사용자에게 변경 사항을 알린 것도 같은 이유예요. WhatsApp 데이터를 인스타그램, Facebook 같은 다른 제품과 연결해 더 많은 추적 정보와 활동 기록을 만들려는 거예요. 저에게는 이것이 다른 대안으로 옮길 계기였어요. 특히 옮기는 것도 아주 쉽고 편리하니까요.
+WhatsApp 메시지는 종단간 암호화되어 있어서 Meta가 읽을 수 없어요. 하지만 [개인정보 처리방침](https://www.whatsapp.com/legal/privacy-policy)에 따르면 WhatsApp은 사용 방식과 빈도, 시간, 기기 정보를 수집하고 다른 Meta 계열사와 정보를 공유해요. 공유한 정보를 어디에 쓸 수 있는지는 사는 지역에 따라 달라요. '상태'와 '채널'에 광고가 표시될 수도 있어요.
+
+저는 그걸 원하지 않아서 Signal로 옮겼어요. 여러분도 WhatsApp에서 Signal로 옮기는 방법을 아래에서 확인해 보세요.
 
 ### 웹사이트에서 Signal 내려받기
 
@@ -29,13 +31,10 @@ https://www.signal.org/ 로 가서 앱을 내려받으세요.
 이제 바로 사용할 수 있어요. 태블릿, Mac, Windows용 앱도 있어요.
 
 ### WhatsApp 그룹을 Signal로 옮기는 방법
-Signal은 최근 튜토리얼을 트윗했어요. 아주 쉬워서 4단계, 1분도 안 걸려요.
 
-> 많은 분이 다른 앱의 그룹 채팅을 Signal로 옮기는 방법을 묻고 계세요. Signal 그룹 링크가 시작하기에 좋아요. 기존 채팅 앱에 그룹 링크를 떨어뜨리세요. 마이크를 떨어뜨리듯이 말이에요.
->
-> — [Signal (@signalapp), 2021년 1월 7일](https://twitter.com/signalapp/status/1347309781564813312) 
+가장 쉬운 방법은 Signal 그룹 링크예요. 기존 그룹에 링크를 공유하면 각자 알아서 참여할 수 있어요. 간단한 4단계면 돼요.
 
-**1단계:** **Signal 앱**을 열고 오른쪽 위의 **점 세 개**를 탭한 뒤 **그룹**을 **만드세요**(WhatsApp 그룹과 같은 이름을 사용하세요)
+**1단계:** **Signal 앱**을 열고 오른쪽 위의 **점 세 개**(Android) 또는 **연필 아이콘**(iPhone)을 탭한 뒤 **새 그룹**을 선택하세요(WhatsApp 그룹과 같은 이름을 사용하세요)
 
 **2단계:** 방금 만든 그룹을 열고 위쪽을 다시 눌러 **그룹 설정**을 열고, **그룹 링크**까지 스크롤하세요
 
@@ -43,7 +42,7 @@ Signal은 최근 튜토리얼을 트윗했어요. 아주 쉬워서 4단계, 1분
 
 **4단계:** 이제 WhatsApp을 열고 기존 WhatsApp 그룹에 **붙여 넣어** 친구들이 참여하게 하세요
 
-Signal에는 데이터를 가져오는 기능이 없어요. 빈 상태에서 시작해야 하며, 예전 WhatsApp 채팅을 Signal로 가져올 수는 없어요.
+Signal에는 WhatsApp 채팅을 가져오는 기능이 없어요. 빈 상태에서 시작해야 하며, 예전 WhatsApp 채팅을 Signal로 가져올 수는 없어요.
 
 기록을 백업하고 싶다면 [WhatsApp 데이터를 내보낸](https://whatsanalyze.com/how-to-export-your-whatsapp-chat/) 뒤 우리 도구로 분석해 PDF로 저장하세요!
 

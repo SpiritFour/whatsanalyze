@@ -66,12 +66,22 @@ work on it.
 ## After the merge
 
 - "Build and Deploy" (`deployment-live.yml`) publishes the site, then
-  deploys the production functions when `functions/` changed.
+  deploys the production functions and Firestore rules. Every merge does,
+  so a run that failed is made good by the next one.
 - "Deploy to Firebase Hosting on merge" (`deployment-dev.yml`) does the
   same for the dev site and the dev project, so it mirrors production.
 - Check that both runs passed (`gh run list --branch main --limit 3`),
   open the changed pages on https://whatsanalyze.com and try one key flow
   on a phone.
+
+### When returning visitors see it
+
+GitHub Pages sends every file with `max-age=600`, and we can't change that:
+a browser or a CDN edge may show the previous page for up to 10 minutes. The
+service worker revalidates pages on each load, and an open page from an
+earlier build updates itself when nothing on it could be lost
+(`plugins/fresh-build.client.js`). Your own tab with a chat open stays on the
+build it started with until you reload it.
 
 ## What GitHub enforces on `main`
 

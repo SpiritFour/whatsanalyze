@@ -2,6 +2,7 @@ import * as logger from "firebase-functions/logger";
 import { defineString } from "firebase-functions/params";
 import { db } from "./firebase";
 import { subscriptionConfirmationMessage } from "./mailMessages";
+import type { Plan } from "./stripe/common";
 export const emailBaseUrl = defineString("EMAIL_BASE_URL");
 
 export type Customer = {
@@ -55,6 +56,7 @@ export function buildSubscriptionLoginUrl(
 export async function sendSubscriptionConfirmationEmail(
   customer: Customer,
   billing: SubscriptionBilling,
+  plan: Plan,
 ): Promise<void> {
   const { email, name } = customer;
   try {
@@ -62,6 +64,7 @@ export async function sendSubscriptionConfirmationEmail(
     await db.collection("mail").add({
       to: email,
       message: subscriptionConfirmationMessage({
+        plan,
         customerName: name || "Subscriber",
         loginUrl,
         subscriptionId: customer.subscriptionId,
@@ -75,12 +78,11 @@ export async function sendSubscriptionConfirmationEmail(
     });
 
     logger.info("✉️ Subscription confirmation email queued", {
-      email,
-      name,
+      customerId: customer.id,
     });
   } catch (error: any) {
     logger.error("Error queuing subscription confirmation email", {
-      email,
+      customerId: customer.id,
       error: error.message,
     });
     // Don't throw - we want to continue even if email fails

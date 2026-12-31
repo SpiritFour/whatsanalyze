@@ -180,6 +180,138 @@ for (const route of ["/", "/tools/ai-chat-analyzer/"]) {
   });
 }
 
+/**
+ * The film below the upload box is a test (utils/ai/filmTest.js): half of the
+ * visitors get it, half don't.
+ */
+const inFilmGroup = (page, arm) =>
+  page.addInitScript((arm) => {
+    localStorage.setItem(
+      "whatsanalyze_ai_film_test",
+      JSON.stringify({ test: "ai_film_1", arm }),
+    );
+  }, arm);
+
+const sentParams = async (page, event, names) =>
+  (await gaEvents(page))
+    .filter(({ name }) => name === event)
+    .map(({ params }) => names.map((name) => params[name]));
+
+test("half of the visitors see the film, in English only @mobile", async ({
+  page,
+}) => {
+  const steps = () =>
+    sentParams(page, "tool_video", ["tool_name", "step", "arm"]);
+  await inFilmGroup(page, "film");
+  await page.goto("/tools/ai-chat-analyzer/");
+  const film = page.locator("#ai-video");
+  const video = film.locator("video");
+  // Nothing of the film loads before someone presses play.
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(film.locator("figcaption")).toContainText("AI-generated video");
+  for (const [name, type] of [
+    ["src", "video/mp4"],
+    ["poster", "image/webp"],
+  ]) {
+    const file = await page.request.head(await video.getAttribute(name));
+    expect(file.headers()["content-type"]).toBe(type);
+  }
+  expect(await steps()).toEqual([]);
+
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(steps).toEqual([["ai", "view", "film"]]);
+  // Playing again after a pause is still one view.
+  for (const event of ["play", "play", "ended"])
+    await video.dispatchEvent(event);
+  await expect.poll(steps).toEqual([
+    ["ai", "view", "film"],
+    ["ai", "play", "film"],
+    ["ai", "end", "film"],
+  ]);
+  const { scroll, client } = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(scroll).toBeLessThanOrEqual(client);
+
+  // The voice and the captions are English.
+  await page.goto("/de/tools/ai-chat-analyzer/");
+  await expect(page.locator("#ai-examples")).toBeVisible();
+  await expect(film).toHaveCount(0);
+  expect(await sentParams(page, "ai_film_test", ["arm"])).toEqual([]);
+});
+
+for (const arm of ["film", "control"]) {
+  test(`the ${arm} group is counted at the same spot, and nothing jumps @mobile`, async ({
+    page,
+  }) => {
+    await inFilmGroup(page, arm);
+    // On a short screen, the spot below the upload box is out of sight.
+    const { width } = page.viewportSize();
+    await page.setViewportSize({ width, height: 400 });
+    await page.addInitScript(() => {
+      window.__shift = 0;
+      if (!PerformanceObserver.supportedEntryTypes?.includes("layout-shift"))
+        return;
+      new PerformanceObserver((list) => {
+        for (const { value } of list.getEntries()) window.__shift += value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/tools/ai-chat-analyzer/");
+    const steps = () =>
+      sentParams(page, "ai_film_test", ["test", "arm", "step"]);
+    await expect.poll(steps).toEqual([["ai_film_1", arm, "visit"]]);
+
+    await page.locator(".film-spot").scrollIntoViewIfNeeded();
+    await expect.poll(steps).toEqual([
+      ["ai_film_1", arm, "visit"],
+      ["ai_film_1", arm, "reached"],
+    ]);
+    await expect(page.locator("#ai-video")).toBeVisible({
+      visible: arm === "film",
+    });
+    await page.locator("#ai-examples").scrollIntoViewIfNeeded();
+    await expect(page.locator("#ai-examples")).toBeInViewport();
+    expect(await page.evaluate(() => window.__shift)).toBeLessThan(0.01);
+    // The film's own events come from who can see it only.
+    if (arm === "control")
+      expect(await sentParams(page, "tool_video", ["step"])).toEqual([]);
+  });
+}
+
+test("a link to the film always shows it, outside the test @mobile", async ({
+  page,
+}) => {
+  await page.goto("/tools/ai-chat-analyzer/?film_test=control");
+  await expect(page.locator("#ai-examples")).toBeVisible();
+  await expect(page.locator("#ai-video")).toBeHidden();
+
+  // Also for someone whose group is the page without it.
+  await page.goto("/tools/ai-chat-analyzer/#ai-video");
+  await page.reload();
+  await expect(page.locator("#ai-video video")).toBeInViewport();
+  await expect
+    .poll(() => sentParams(page, "ai_film_test", ["arm", "step"]))
+    .toEqual([
+      ["link", "visit"],
+      ["link", "reached"],
+    ]);
+});
+
+test("coming from another page of ours, the group holds too", async ({
+  page,
+}) => {
+  await inFilmGroup(page, "control");
+  await page.goto("/tools/");
+  await page.locator('main a[href*="/tools/ai-chat-analyzer"]').first().click();
+  await page.waitForURL(/ai-chat-analyzer/);
+  await expect(page.locator("#ai-examples")).toBeVisible();
+  await expect(page.locator("#ai-video")).toBeHidden();
+  await expect
+    .poll(() => sentParams(page, "ai_film_test", ["arm", "step"]))
+    .toContainEqual(["control", "visit"]);
+});
+
 test("how it works is below the sample, for the tab open there @mobile", async ({
   page,
 }) => {

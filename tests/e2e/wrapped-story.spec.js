@@ -24,6 +24,15 @@ const {
  */
 const GROUP_CHAT = path.resolve(__dirname, "../fixtures/wrapped_group_ios.txt");
 
+/**
+ * A made-up family group, six people, written the way Hindi is typed: an
+ * uncle's daily "Gud morning ji", a night owl, one-word answers.
+ */
+const HINGLISH_GROUP_CHAT = path.resolve(
+  __dirname,
+  "../fixtures/wrapped_group_hinglish.txt",
+);
+
 /** Steps on until `target` is on screen, as the arrow key does. */
 const stepTo = async (page, target, max = 45) => {
   for (let i = 0; i < max && !(await target.isVisible()); i += 1) {
@@ -413,6 +422,30 @@ test.describe("the Wrapped story", () => {
     await expect(page.getByTestId("share-image")).toHaveCount(0);
     await makeYours.click();
     await expect(page).toHaveURL(/\/wrapped\/$/);
+  });
+
+  test("gives everyone in a family group a role, on the slide and on the card", async ({
+    page,
+  }) => {
+    await withoutWrappedAi(page);
+    await page.goto("/wrapped/");
+    await page.locator("#dropzone-file").setInputFiles(HINGLISH_GROUP_CHAT);
+    await page.waitForURL(/wrapped\/results/);
+
+    const roles = page.getByTestId("roles");
+    await stepTo(page, roles);
+    await expect(roles.locator(".role")).toHaveCount(6);
+    const titles = await roles.locator(".role__title").allTextContents();
+    expect(new Set(titles).size).toBe(6);
+    // "Gud morning ji" and "सुप्रभात", every third day of the year.
+    expect(titles).toContain("Good Morning Mantri");
+
+    const download = page.waitForEvent("download");
+    await page.getByText("Share this card").click();
+    const card = await download;
+    expect(card.suggestedFilename()).toMatch(/roles\.jpg$/);
+    if (process.env.SHOT_OUT)
+      await card.saveAs(`${process.env.SHOT_OUT}-card.jpg`);
   });
 
   test("finds the moments of a group chat", async ({ page }) => {

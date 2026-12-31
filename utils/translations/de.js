@@ -487,6 +487,9 @@ export default {
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
   courtEvidence: {
+    videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
+    videoNote:
+      "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Die Person ist nicht echt.",
     mediaNotLoaded:
       "Deine Mediendateien sind nicht geladen: Der Chat wurde aus dieser Browser-Sitzung wiederhergestellt, die nur die Nachrichten behält. Zieh den .zip-Export noch einmal hinein, damit das Beweismittelverzeichnis sie aufnehmen und prüfen kann.",
     seoTitle: "WhatsApp-Chat als Beweis vor Gericht: nummeriertes PDF",

@@ -69,7 +69,7 @@ export async function lookupPaypalSubscription(
   subscriptionId: string,
 ): Promise<PaypalLookup> {
   if (!paypalClientId.value()) {
-    logger.warn("PayPal is not configured, cannot verify", { subscriptionId });
+    logger.warn("PayPal is not configured, cannot verify");
     return { isValid: false, message: "Subscription not found" };
   }
 
@@ -145,7 +145,7 @@ export const verifyPaypalSubscription = onCall(
     try {
       const result = await lookupPaypalSubscription(subscriptionId);
       if (result.isValid) {
-        logger.info("✅ PayPal subscription verified", { subscriptionId });
+        logger.info("✅ PayPal subscription verified");
       }
       return result;
     } catch (error: any) {

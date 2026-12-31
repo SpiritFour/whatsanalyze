@@ -2302,6 +2302,9 @@ export default {
       "WhatsAnalyze est indépendant et n'est pas affilié à WhatsApp ni à Meta. Une analyse par IA est un point de vue pour prendre du recul, pas une thérapie ni un conseil professionnel.",
   },
   courtEvidence: {
+    videoLabel: "Comment une discussion WhatsApp devient un PDF numéroté",
+    videoNote:
+      "Vidéo générée par IA, en anglais sous-titrée en français. La personne n'est pas réelle.",
     mediaNotLoaded:
       "Vos fichiers multimédias ne sont pas chargés : la discussion a été restaurée depuis cette session du navigateur, qui ne conserve que les messages. Déposez à nouveau l'export .zip pour que l'index des pièces les inclue et calcule leur empreinte.",
     seoTitle: "Conversation WhatsApp comme preuve en justice : PDF numéroté",

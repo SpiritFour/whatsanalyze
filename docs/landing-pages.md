@@ -9,7 +9,7 @@ product. Each page targets a specific search intent, converts to the analyzer
 | Route | Intent | Hero visual |
 | --- | --- | --- |
 | `/tools/inactivity` | Inactivity & last message tracker | Client-side dropzone (`ToolDropzone`) |
-| `/tools/court-evidence` | Legal evidence: harassment, divorce/custody, work disputes | CSS transcript mockup (`LandingDocMock`) |
+| `/tools/court-evidence` | Legal evidence: harassment, divorce/custody, work disputes | Video, one file per language (`static/video/`); the transcript mockup (`LandingDocMock wide`) in the section below |
 | `/tools/proof-of-relationship` | Visa/immigration: proving a genuine relationship | CSS stats mockup (`LandingStatsMock`) |
 | `/tools/same-fight-again` | The same argument again and again: understand the pattern | Drop box to the AI reading (`?ask=better`), example `AiReport` |
 | `/tools/always-texting-first` | Always the one who starts: who starts, who replies how fast | Drop box with the numbers on the page (`TextingFirstNumbers`) |

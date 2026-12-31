@@ -480,6 +480,9 @@ export default {
     errorPortalFailed: "お客様ポータルを開けませんでした。",
   },
   courtEvidence: {
+    videoLabel: "WhatsAppのチャットが行番号付きPDFになるまで",
+    videoNote:
+      "AIで生成した動画です（音声は英語、日本語字幕付き）。登場人物は実在しません。",
     mediaNotLoaded:
       "メディアファイルは読み込まれていません。このチャットは、メッセージのみを保持するこのブラウザのセッションから復元されました。証拠の一覧に含めてハッシュ化できるよう、.zipの書き出しファイルをもう一度ドロップしてください。",
     seoTitle: "WhatsAppチャットを裁判の証拠に：番号付きPDFとSHA-256",

@@ -653,6 +653,10 @@
             "title": "Le risate registrate",
             "line": "Ride nel {value}% dei messaggi."
           },
+          "goodMorning": {
+            "title": "Il ministro del buongiorno",
+            "line": "{value} «buongiorno» inviati. Con il sole o con la pioggia."
+          },
           "paparazzi": {
             "title": "Il paparazzo",
             "line": "{value}% foto, video e vocali."

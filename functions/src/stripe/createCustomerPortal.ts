@@ -6,7 +6,7 @@ import {
   validateOrigin,
 } from "./common";
 import * as logger from "firebase-functions/logger";
-import { db } from "../firebase";
+import { findSubscription } from "./verifySubscription";
 
 export const createCustomerPortal = onCall(
   { secrets: [stripeSecretKey] },
@@ -26,18 +26,11 @@ export const createCustomerPortal = onCall(
     }
 
     try {
-      const snapshot = await db
-        .collection("subscriptions")
-        .where("email", "==", email)
-        .where("subscriptionId", "==", subscriptionId)
-        .limit(1)
-        .get();
-
-      if (snapshot.empty) {
+      const data = await findSubscription(email, subscriptionId);
+      if (!data) {
         throw new HttpsError("not-found", "Subscription not found");
       }
 
-      const data = snapshot.docs[0].data();
       const customerId = data.customerId as string | undefined;
 
       if (!customerId) {

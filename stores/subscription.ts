@@ -141,6 +141,23 @@ export const useSubscriptionStore = defineStore("subscription", {
       }
     },
     /**
+     * Stripe renews a subscription without this browser hearing of it: once
+     * the stored date has passed, ask again. A "no" keeps the login, unlike
+     * verify: the renewal may just be late, and the next visit asks again.
+     */
+    async refreshIfExpired() {
+      const stored = this.subscription;
+      if (
+        !stored ||
+        this.isLoading ||
+        this.isActivating ||
+        new Date(stored.expiresAt) > new Date()
+      )
+        return;
+      await this.verify(stored.email, stored.subscriptionId);
+      if (!this.subscription) this.subscription = stored;
+    },
+    /**
      * Verify a subscription that was taken out through PayPal, before the move
      * to Stripe. Those were never written to the Stripe collection that
      * verifySubscription reads, so they are checked against PayPal directly.

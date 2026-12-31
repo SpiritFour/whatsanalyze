@@ -485,6 +485,9 @@ export default {
     errorPortalFailed: "No se ha podido abrir el portal de clientes.",
   },
   courtEvidence: {
+    videoLabel: "Cómo un chat de WhatsApp se convierte en un PDF numerado",
+    videoNote:
+      "Vídeo generado con IA, en inglés con subtítulos en español. La persona no es real.",
     mediaNotLoaded:
       "Tus archivos multimedia no están cargados: el chat se restauró de esta sesión del navegador, que solo guarda los mensajes. Vuelve a soltar la exportación .zip para que el índice de anexos los incluya y calcule su hash.",
     seoTitle: "Chat de WhatsApp como prueba judicial: PDF numerado, SHA-256",

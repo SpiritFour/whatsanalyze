@@ -1,7 +1,9 @@
 import { isStopword, normalizeWord } from "~/utils/stopwords";
+import { isHinglish, isHinglishWord } from "~/utils/wrapped/hinglish";
 import { getChemistry, getMoments } from "~/utils/wrapped/moments";
 import {
   LAUGH,
+  PHRASES,
   isDeleted,
   isMedia,
   withoutEditMark,
@@ -148,6 +150,7 @@ function newPerson(name) {
     oldEmoji: 0,
     night: 0,
     morning: 0,
+    greetings: 0,
     questions: 0,
     laughs: 0,
     periodEnds: 0,
@@ -157,6 +160,7 @@ function newPerson(name) {
     casedStarts: 0,
     lowercaseStarts: 0,
     slang: 0,
+    hinglish: 0,
     starts: 0,
     bursts: 0,
     replyMinutes: [],
@@ -190,6 +194,7 @@ function readMessage(person, message, hour) {
   if (SAME_EMOJI_RUN.test(text)) person.emojiRuns += 1;
 
   if (text.includes("?")) person.questions += 1;
+  if (PHRASES.morning.test(text)) person.greetings += 1;
   if (LAUGH.test(text)) person.laughs += 1;
   if (ELLIPSIS.test(text)) person.ellipses += 1;
   else if (/[^.]\.$/.test(text)) person.periodEnds += 1;
@@ -210,6 +215,7 @@ function readMessage(person, message, hour) {
     const word = normalizeWord(raw);
     if (!word) continue;
     if (YOUNG_SLANG.has(word)) slangHit = true;
+    if (isHinglishWord(word)) person.hinglish += 1;
     if (word.length > 2 && !isStopword(word)) {
       person.wordCounts.set(word, (person.wordCounts.get(word) || 0) + 1);
     }
@@ -296,6 +302,14 @@ function roleScores(person, groupSize) {
       id: "nightOwl",
       score: share(person.night) / 0.22,
       value: round(share(person.night) * 100),
+    },
+    {
+      id: "goodMorning",
+      // Before the early bird, so it wins a tie: the greeting is the better
+      // story about the same mornings.
+      // A handful first: one "good morning" a year is manners, not a title.
+      score: person.greetings >= 5 ? person.greetings / written / 0.12 : 0,
+      value: person.greetings,
     },
     {
       id: "earlyBird",
@@ -558,6 +572,10 @@ export function getHighlights(messages) {
     version: HIGHLIGHTS_VERSION,
     year: last.getFullYear(),
     isGroup: everyone.length > 2,
+    hinglish: isHinglish(
+      everyone.reduce((sum, person) => sum + person.hinglish, 0),
+      words,
+    ),
     peopleCount: everyone.length,
     totals: {
       messages: total,

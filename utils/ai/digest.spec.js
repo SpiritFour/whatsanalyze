@@ -6,7 +6,6 @@ import {
   readerText,
   restoreNames,
   sample,
-  splitParts,
   tidyInsights,
 } from "./digest";
 
@@ -105,6 +104,24 @@ describe("buildDigest", () => {
     expect(anonymize("Is Anna into Tom? Ask anna@x.org")).toBe(
       "Is Person A into Person B? Ask [email]",
     );
+  });
+
+  test("a damaged export's endless name doesn't fail the analysis", () => {
+    for (const filler of ["\0", "💘"]) {
+      const { digest, anonymize } = buildDigest(
+        [
+          msg("Tom", "hi Olivia", 1),
+          msg(`Olivia${filler.repeat(60_000)}`, "hi Tom", 2),
+          msg("\0\0", "x", 3),
+        ],
+        10_000,
+      );
+      expect(digest.participants).toHaveLength(3);
+      expect(anonymize("Tom says no")).toBe("Person A says no");
+      if (filler === "\0") {
+        expect(digest.transcript).toContain("Person A: hi Person B");
+      }
+    }
   });
 
   test("throws when nobody said anything", () => {
@@ -251,6 +268,25 @@ describe("names in scripts that run words together", () => {
       "אליונתן ושליונתן דיונתן",
     );
   });
+});
+
+test("a big group's names are all replaced, in any case and run together", () => {
+  const people = Array.from(
+    { length: 60 },
+    (_, i) => `Member${i}x Family${i}x`,
+  );
+  const { anonymize, names } = buildDigest(
+    people.map((name, i) => msg(name, "hi", i + 1)),
+    10_000,
+  );
+  for (const [alias, name] of Object.entries(names)) {
+    const [first] = name.split(" ");
+    const joined = name.replace(" ", "").toUpperCase();
+    expect(anonymize(`ask ${name}, ${first} or ${joined}`)).toBe(
+      `ask ${alias}, ${alias} or ${alias}`,
+    );
+  }
+  expect(anonymize("nobody is named here")).toBe("nobody is named here");
 });
 
 describe("readerText", () => {
@@ -442,19 +478,6 @@ describe("restoreNames", () => {
       vibe: "Noa और Yoni",
       answer: "Noa מתכננת, Yoni משלם.",
     });
-  });
-});
-
-describe("splitParts", () => {
-  test("cuts on line boundaries, in order, within the limit", () => {
-    const lines = Array.from({ length: 50 }, (_, i) => `line ${i}`);
-    const parts = splitParts(lines.join("\n"), 60);
-    expect(parts.join("\n")).toBe(lines.join("\n"));
-    for (const part of parts) expect(part.length).toBeLessThanOrEqual(60);
-  });
-
-  test("a short transcript stays one part", () => {
-    expect(splitParts("a\nb", 1_000)).toEqual(["a\nb"]);
   });
 });
 

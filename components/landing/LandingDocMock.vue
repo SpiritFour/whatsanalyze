@@ -1,9 +1,10 @@
 <template>
   <!-- Two pages of the court transcript (utils/pdf/court.ts) as they print:
        the cover's integrity record behind a page of the transcript. English
-       in every locale, like the PDF itself. -->
-  <figure class="doc-mock">
-    <div aria-hidden="true">
+       in every locale, like the PDF itself. `wide` is for a light section's
+       full width: there the two pages lie side by side. -->
+  <figure :class="['doc-mock', { 'doc-mock--wide': wide }]">
+    <div class="doc-mock__pages" aria-hidden="true">
       <div class="doc-mock__sheet doc-mock__sheet--back">
         <div class="doc-mock__running">
           <span>WhatsApp chat transcript — Alex, Sam</span>
@@ -14,7 +15,10 @@
           1. Document integrity &amp; audit record
         </p>
         <dl class="doc-mock__record">
-          <template v-for="[label, value] in record" :key="label">
+          <template
+            v-for="[label, value] in wide ? fullRecord : record"
+            :key="label"
+          >
             <dt>{{ label }}</dt>
             <dd>{{ value }}</dd>
           </template>
@@ -54,9 +58,22 @@ export default {
   name: "LandingDocMock",
   props: {
     caption: { type: String, required: true },
+    wide: { type: Boolean, default: false },
   },
   data() {
     return {
+      // The cover is a full page in the wide layout, not a corner behind
+      // another one, so it has all its lines (order as in court.ts).
+      fullRecord: [
+        ["Source file", "WhatsApp Chat with Sam.zip"],
+        ["Source file size", "48.2 MB"],
+        ["SHA-256", "4f2a91c0 e7d3b58a 0c6e1f92 d84b7a35"],
+        ["Transcript period", "2019-08-26 to 2021-02-16"],
+        ["Messages", "537 (including 4 system notices)"],
+        ["Media files referenced", "23"],
+        ["Deleted messages", "2"],
+        ["Participants", "2"],
+      ],
       record: [
         ["Source file", "WhatsApp Chat with Sam.zip"],
         ["SHA-256", "4f2a91c0 e7d3b58a 0c6e1f92 d84b7a35"],
@@ -222,6 +239,87 @@ export default {
 
   .doc-mock__row--head {
     display: none;
+  }
+}
+
+// On a light section: softer shadows, a caption that reads on it, and the
+// English pages left to right in every language.
+.doc-mock--wide {
+  margin-top: 0;
+
+  .doc-mock__pages {
+    direction: ltr;
+  }
+
+  .doc-mock__sheet {
+    box-shadow: 0 14px 36px rgba(29, 29, 31, 0.16);
+  }
+
+  .doc-mock__sheet--back {
+    right: 0;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(29, 29, 31, 0.12);
+  }
+
+  .doc-mock__caption {
+    color: var(--landing-muted);
+  }
+}
+
+@media (min-width: 1000px) {
+  .doc-mock--wide {
+    max-width: none;
+    padding: 0;
+
+    .doc-mock__pages {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .doc-mock__sheet {
+      z-index: 1;
+      padding: clamp(1.5rem, 2.4vw, 2rem);
+      transform: rotate(1deg);
+    }
+
+    // The transcript lies over the cover's edge.
+    .doc-mock__sheet--back {
+      position: relative;
+      inset: auto;
+      z-index: 0;
+      margin-right: -1.5rem;
+      padding-right: 3rem;
+      transform: rotate(-1.5deg);
+    }
+
+    .doc-mock__running,
+    .doc-mock__footer {
+      font-size: 0.7rem;
+    }
+
+    .doc-mock__title {
+      font-size: 1.15rem;
+    }
+
+    .doc-mock__heading,
+    .doc-mock__row {
+      font-size: 0.8rem;
+    }
+
+    .doc-mock__record {
+      gap: 0.45rem 1.25rem;
+      font-size: 0.78rem;
+    }
+
+    .doc-mock__row {
+      grid-template-columns: 2.4rem 8.8rem 4.4rem 1fr;
+      padding: 0.45rem 0;
+    }
+
+    .doc-mock__caption {
+      margin-top: 2.25rem;
+    }
   }
 }
 </style>
