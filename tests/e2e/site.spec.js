@@ -1127,6 +1127,45 @@ test.describe("wrapped", () => {
     }
   });
 
+  test("shows the video below the upload, on the WhatsApp page only @mobile", async ({
+    page,
+  }) => {
+    const films = [];
+    page.on("request", (request) => {
+      if (request.url().endsWith(".mp4")) films.push(request.url());
+    });
+    await page.goto("/wrapped/");
+    const section = page.getByTestId("wrapped-video");
+    const video = section.locator("video");
+    await expect(section.locator("figcaption")).toContainText(
+      "AI-generated video",
+    );
+    await video.scrollIntoViewIfNeeded();
+    const box = await video.boundingBox();
+    expect(box.height / box.width).toBeCloseTo(16 / 9, 1);
+    const hero = await page.locator(".wrapped-hero").boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(hero.y + hero.height);
+    for (const [name, type] of [
+      ["src", "video/mp4"],
+      ["poster", "image/webp"],
+    ]) {
+      const file = await page.request.head(await video.getAttribute(name));
+      expect(file.headers()["content-type"]).toBe(type);
+    }
+    const steps = async () =>
+      (await gaEvents(page))
+        .filter(({ name }) => name === "tool_video")
+        .map(({ params }) => [params.tool_name, params.step]);
+    await expect.poll(steps).toEqual([["wrapped", "view"]]);
+    // The film itself loads on play only.
+    expect(films).toEqual([]);
+    await video.dispatchEvent("play");
+    await expect.poll(steps).toContainEqual(["wrapped", "play"]);
+
+    await page.goto("/wrapped/?messenger=signal");
+    await expect(section).toHaveCount(0);
+  });
+
   test("shows the sample's own story in the hero", async ({ page }) => {
     await page.goto("/wrapped/");
     const preview = page.getByTestId("wrapped-preview");
