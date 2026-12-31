@@ -20,6 +20,7 @@ import {
 import {
   Customer,
   SubscriptionBilling,
+  sendPdfConfirmationEmail,
   sendSubscriptionConfirmationEmail,
 } from "../mail";
 import { db } from "../firebase";
@@ -146,6 +147,9 @@ export const stripeWebhook = onRequest(
           metadata: session.metadata,
           billingReason: "one_time",
         });
+        if (sendConfirmationEmail.value()) {
+          await sendPdfConfirmationEmail(session);
+        }
       }
     }
 

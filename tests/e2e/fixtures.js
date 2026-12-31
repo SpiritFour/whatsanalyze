@@ -302,6 +302,13 @@ const stubStripeCheckout = async (page, url = STRIPE_CHECKOUT) => {
   return calls;
 };
 
+/**
+ * Tick the box above the PDF's buy button (components/CheckoutConsent.vue):
+ * no PDF is sold without it. Subscriptions have none.
+ */
+const tickConsent = (page) =>
+  page.locator('[data-checkout-consent="pdf"] input').check();
+
 /** What Stripe reports for a checkout the buyer completed. */
 const paidSession = {
   mode: "payment",
@@ -532,4 +539,5 @@ module.exports = {
   stubShareStore,
   stubStripeCheckout,
   test,
+  tickConsent,
 };

@@ -706,7 +706,47 @@ export default {
   says: "diz",
   about: "Sobre nós",
   impressumLanguageNote:
-    "O aviso legal e a política de privacidade abaixo são os originais alemães juridicamente vinculativos, conforme exige a lei alemã. Os termos de utilização estão em inglês.",
+    "O aviso legal, as condições de compra e assinatura, as informações sobre a retratação e a política de privacidade são os originais alemães juridicamente vinculativos. Após o texto alemão das condições de compra e da retratação há uma tradução em inglês. Os demais termos de utilização estão em inglês.",
+  withdrawal: {
+    button: "Retrate-se do contrato aqui",
+    title: "Retratar-se do contrato",
+    metaDescription:
+      "Comprou o Pro, o Ultra ou um PDF e mudou de ideia? Retrate-se do contrato on-line em até 14 dias. Você recebe um comprovante por e-mail.",
+    intro:
+      "Você tem 14 dias após a compra para se retratar, sem precisar dar um motivo. Preencha o formulário e confirme. O comprovante chega na hora por e-mail.",
+    nameLabel: "Seu nome",
+    emailLabel: "E-mail para o comprovante",
+    emailHint:
+      "De preferência o que você usou para pagar, para encontrarmos sua compra.",
+    purchaseLabel: "O que você comprou?",
+    pdf: "Exportação em PDF",
+    pdfNote:
+      "Se antes de pagar você concordou que o PDF fosse fornecido imediatamente, o direito de retratação terminou aí. Mesmo assim, você pode enviar o formulário: analisamos cada caso.",
+    referenceLabel: "ID da assinatura ou data da compra (opcional)",
+    referenceHint:
+      "O ID começa com “sub_” e está no seu e-mail de confirmação.",
+    next: "Continuar",
+    reviewTitle: "Confira e confirme",
+    change: "Alterar algo",
+    confirm: "Confirmar retratação",
+    sending: "Enviando…",
+    doneTitle: "Recebemos sua retratação",
+    doneText:
+      "Recebida em {time}. Estamos enviando um comprovante para {email}.",
+    doneNext:
+      "Vamos verificar sua compra e responder por e-mail. Se houver valor a devolver, você o recebe em até 14 dias, pelo mesmo meio de pagamento que usou.",
+    error:
+      "Não deu certo. Tente de novo ou envie sua retratação por e-mail para {email}. Ela vale do mesmo jeito.",
+    cancelNote:
+      "Só quer evitar a próxima cobrança? Então cancele sua assinatura. Você mantém o acesso até o fim do período pago.",
+    cancelLink: "Ir para sua assinatura",
+    infoLink: "Ler as informações sobre a retratação",
+  },
+  checkoutConsent: {
+    missing: "Marque esta caixa para continuar.",
+    withdrawalInfo: "Informações sobre a retratação",
+    terms: "Condições de compra",
+  },
   aboutPoints:
     "Somos um grupo de <b>amigos da universidade</b>. Como recentemente todos deixamos o WhatsApp e queríamos analisar como nossos chats evoluíram ao longo dos anos. <br /> <br /> Como <b>estudantes de Ciência da Computação</b> somos paranóicos e achamos que podemos fazer tudo melhor, naturalmente queríamos construir uma solução própria, onde <b>nenhum dado pessoal</b> é compartilhado ou tornado público.",
   exampleGraphSubtitle1:

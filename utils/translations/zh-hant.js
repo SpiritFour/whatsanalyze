@@ -1019,7 +1019,44 @@ export default {
   says: "說",
   about: "關於我們",
   impressumLanguageNote:
-    "依德國法律規定，以下的版權聲明與隱私權政策以德文具有法律效力的原文為準。服務條款則為英文。",
+    "法律聲明、購買與訂閱條款、撤銷權說明與隱私權政策，均以具有法律效力的德文原文為準。購買條款與撤銷權說明的德文之後附有英文翻譯。其餘服務條款為英文。",
+  withdrawal: {
+    button: "在此撤銷合約",
+    title: "撤銷合約",
+    metaDescription:
+      "買了 Pro、Ultra 或 PDF 後改變主意了嗎？14 天內可以在線上撤銷合約，我們會以電子郵件寄出收件確認。",
+    intro:
+      "購買後 14 天內可以撤銷，不需要說明理由。填寫表單並確認後，你會立即收到電子郵件的收件確認。",
+    nameLabel: "你的姓名",
+    emailLabel: "接收確認信的電子郵件",
+    emailHint: "最好是付款時使用的地址，方便我們找到你的購買紀錄。",
+    purchaseLabel: "你購買了什麼？",
+    pdf: "PDF 匯出",
+    pdfNote:
+      "如果你在付款前同意立即提供 PDF，撤銷權就在當時終止了。你仍然可以送出表單：每一件我們都會確認。",
+    referenceLabel: "訂閱編號或購買日期（選填）",
+    referenceHint: "編號以「sub_」開頭，可在確認信中找到。",
+    next: "繼續",
+    reviewTitle: "檢查並確認",
+    change: "修改內容",
+    confirm: "確認撤銷",
+    sending: "傳送中…",
+    doneTitle: "我們已收到你的撤銷通知",
+    doneText: "收到時間：{time}。我們會將收件確認寄到 {email}。",
+    doneNext:
+      "我們會確認你的購買紀錄，並以電子郵件回覆。如有應退款項，會在 14 天內退回你原本的付款方式。",
+    error:
+      "傳送失敗。請再試一次，或將撤銷通知以電子郵件寄到 {email}，效力相同。",
+    cancelNote:
+      "只想停止下一次扣款嗎？那就取消訂閱。在已付費的期間結束前，你仍可繼續使用。",
+    cancelLink: "前往你的訂閱",
+    infoLink: "閱讀撤銷權說明",
+  },
+  checkoutConsent: {
+    missing: "請勾選此方塊以繼續。",
+    withdrawalInfo: "撤銷權說明",
+    terms: "購買條款",
+  },
   aboutPoints:
     "我們是一群<b>大學朋友</b>。我們最近都離開了 WhatsApp，想分析我們的聊天這些年來是如何變化的。<br /> <br /> 身為<b>資訊工程系學生</b>，我們有點偏執，總覺得自己能把每件事做得更好，因此我們自然想自己打造解決方案，讓<b>任何個人資料</b>都不會被分享或公開。",
   exampleGraphSubtitle1: "John 和 Jane 可能在下午傳最多訊息……",

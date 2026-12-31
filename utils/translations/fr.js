@@ -720,7 +720,47 @@ export default {
   says: "says",
   about: "A propos",
   impressumLanguageNote:
-    "Les mentions légales et la politique de confidentialité ci-dessous sont les originaux allemands juridiquement contraignants, comme l'exige la loi allemande. Les conditions d'utilisation sont en anglais.",
+    "Les mentions légales, les conditions d'achat et d'abonnement, les informations sur la rétractation et la politique de confidentialité sont les originaux allemands juridiquement contraignants. Une traduction anglaise suit le texte allemand des conditions d'achat et de la rétractation. Les autres conditions d'utilisation sont en anglais.",
+  withdrawal: {
+    button: "Renoncer au contrat ici",
+    title: "Renoncer au contrat",
+    metaDescription:
+      "Vous avez acheté Pro, Ultra ou un PDF et changé d'avis ? Rétractez-vous en ligne dans les 14 jours. Vous recevez un accusé de réception par e-mail.",
+    intro:
+      "Vous avez 14 jours après l'achat pour vous rétracter, sans donner de motif. Remplissez le formulaire et confirmez-le. Vous recevez aussitôt un accusé de réception par e-mail.",
+    nameLabel: "Votre nom",
+    emailLabel: "Adresse e-mail pour l'accusé de réception",
+    emailHint:
+      "De préférence celle utilisée pour payer, afin que nous retrouvions votre achat.",
+    purchaseLabel: "Qu'avez-vous acheté ?",
+    pdf: "Export PDF",
+    pdfNote:
+      "Si vous avez accepté avant de payer que le PDF soit fourni immédiatement, le droit de rétractation a pris fin à ce moment-là. Vous pouvez quand même envoyer le formulaire : nous vérifions chaque cas.",
+    referenceLabel: "ID d'abonnement ou date d'achat (facultatif)",
+    referenceHint:
+      "L'ID commence par « sub_ » et figure dans votre e-mail de confirmation.",
+    next: "Continuer",
+    reviewTitle: "Vérifier et confirmer",
+    change: "Modifier",
+    confirm: "Confirmer la rétractation",
+    sending: "Envoi en cours…",
+    doneTitle: "Nous avons reçu votre rétractation",
+    doneText:
+      "Reçue le {time}. Nous envoyons un accusé de réception à {email}.",
+    doneNext:
+      "Nous vérifions votre achat et vous répondons par e-mail. Si un remboursement vous est dû, vous le recevrez dans les 14 jours, par le moyen de paiement que vous avez utilisé.",
+    error:
+      "Cela n'a pas fonctionné. Réessayez ou envoyez votre rétractation par e-mail à {email}. Elle est tout aussi valable.",
+    cancelNote:
+      "Vous voulez seulement éviter le prochain paiement ? Résiliez alors votre abonnement. Vous gardez l'accès jusqu'à la fin de la période payée.",
+    cancelLink: "Voir votre abonnement",
+    infoLink: "Lire les informations sur la rétractation",
+  },
+  checkoutConsent: {
+    missing: "Veuillez cocher cette case pour continuer.",
+    withdrawalInfo: "Informations sur la rétractation",
+    terms: "Conditions d'achat",
+  },
   aboutPoints:
     "Nous sommes un groupe <b>d'amis d'université</b>. Nous avons récemment quitté WhatsApp et nous voulions analyser l'évolution de nos chats au fil des ans. <br /> <br /> Comme <b>les étudiants en informatique</b> sont paranoïaques et pensent qu'ils peuvent tout faire mieux, nous avons naturellement voulu construire une solution nous-mêmes, où <b>aucune donnée personnelle</b> n'est partagée ou rendue publique.",
   exampleGraphSubtitle1:

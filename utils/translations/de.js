@@ -1114,7 +1114,47 @@ export default {
   says: "sagt",
   about: "Über die Macher",
   impressumLanguageNote:
-    "Impressum und Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die Nutzungsbedingungen sind auf Englisch.",
+    "Impressum, die Bedingungen für Käufe und Abos, die Widerrufsbelehrung und die Datenschutzerklärung sind die rechtlich verbindlichen deutschen Originale. Die übrigen Nutzungsbedingungen sind auf Englisch.",
+  withdrawal: {
+    button: "Vertrag widerrufen",
+    title: "Vertrag widerrufen",
+    metaDescription:
+      "Pro, Ultra oder ein PDF gekauft und es dir anders überlegt? Widerrufe den Vertrag innerhalb von 14 Tagen online. Die Bestätigung kommt per E-Mail.",
+    intro:
+      "Du kannst innerhalb von 14 Tagen nach dem Kauf widerrufen, ohne einen Grund zu nennen. Füll das Formular aus und bestätige es. Die Eingangsbestätigung bekommst du sofort per E-Mail.",
+    nameLabel: "Dein Name",
+    emailLabel: "E-Mail-Adresse für die Bestätigung",
+    emailHint:
+      "Am besten die, mit der du bezahlt hast. So finden wir deinen Kauf.",
+    purchaseLabel: "Was hast du gekauft?",
+    pdf: "PDF-Export",
+    pdfNote:
+      "Hast du vor dem Bezahlen zugestimmt, dass das PDF sofort bereitgestellt wird, ist das Widerrufsrecht damit erloschen. Du kannst das Formular trotzdem senden: Wir prüfen jeden Fall.",
+    referenceLabel: "Abo-ID oder Kaufdatum (freiwillig)",
+    referenceHint:
+      "Die ID beginnt mit „sub_“ und steht in deiner Bestätigungsmail.",
+    next: "Weiter",
+    reviewTitle: "Prüfen und bestätigen",
+    change: "Etwas ändern",
+    confirm: "Widerruf bestätigen",
+    sending: "Wird gesendet …",
+    doneTitle: "Dein Widerruf ist eingegangen",
+    doneText:
+      "Eingegangen am {time}. Wir schicken eine Eingangsbestätigung an {email}.",
+    doneNext:
+      "Wir prüfen deinen Kauf und melden uns per E-Mail. Steht dir Geld zu, bekommst du es innerhalb von 14 Tagen auf demselben Weg zurück, auf dem du bezahlt hast.",
+    error:
+      "Das hat nicht geklappt. Versuch es noch einmal oder schick deinen Widerruf per E-Mail an {email}. Das gilt genauso.",
+    cancelNote:
+      "Willst du nur die nächste Zahlung stoppen? Dann kündige dein Abo. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
+    cancelLink: "Zu deinem Abo",
+    infoLink: "Widerrufsbelehrung lesen",
+  },
+  checkoutConsent: {
+    missing: "Bitte setz hier das Häkchen, um fortzufahren.",
+    withdrawalInfo: "Widerrufsbelehrung",
+    terms: "Kaufbedingungen",
+  },
   aboutPoints:
     "Wir sind eine Gruppe von <b>Universitätsfreunden</b>. Da wir vor kurzem alle WhatsApp verlassen haben, wollten wir analysieren, wie sich unsere Chats über die Jahre entwickelt haben. <br /> <br />Da <b>Informatikstudenten</b> paranoid sind und denken, dass sie alles besser können, wollten wir natürlich selbst eine Lösung bauen, bei der <b>keine persönlichen Daten</b> geteilt oder öffentlich gemacht werden.",
   exampleGraphSubtitle1:

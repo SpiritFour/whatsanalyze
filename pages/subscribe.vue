@@ -86,6 +86,7 @@
                 : $t("subscribePage.ultraCta")
             }}
           </button>
+          <PurchaseLinks class="mt-3" />
         </div>
 
         <p v-if="portalError" class="error-banner">{{ portalError }}</p>
@@ -128,6 +129,13 @@
             {{ $t("subscribePage.logout") }}
           </button>
         </div>
+        <NuxtLink
+          :to="localePath('/withdrawal')"
+          class="forgot-id-link mt-4 inline-block"
+          data-sub-withdraw
+        >
+          {{ $t("withdrawal.button") }}
+        </NuxtLink>
       </div>
 
       <!--
@@ -236,6 +244,7 @@
               }}
             </button>
             <p class="secure-tag mt-2">{{ $t("subscribePage.secureTag") }}</p>
+            <PurchaseLinks class="mt-3 justify-center" />
           </div>
         </div>
 
@@ -267,6 +276,7 @@
                   : $t("subscribePage.ultraCta")
               }}
             </button>
+            <PurchaseLinks class="mt-3 justify-center" />
           </div>
         </div>
 
