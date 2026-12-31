@@ -1885,6 +1885,22 @@ export default {
     coachPlaceholder_ask:
       "ex. Pourquoi nos disputes dégénèrent-elles toujours ?",
     coachPlaceholder_reply: "Colle le message que tu veux envoyer…",
+    coach_play: "Préparer une conversation",
+    coachPlaceholder_play:
+      "ex. Demain, je veux dire que je n'ai pas l'impression d'être une priorité.",
+    coachPlayIntro:
+      "Écris ce que tu comptes dire. L'IA regarde comment l'autre personne a réagi à des choses semblables dans ce chat et te dit à quoi t'attendre. Elle ne peut pas en être sûre.",
+    coachPlayGateTitle: "Prépare une conversation avant de l'avoir",
+    coachPlayGateText:
+      "Écris ce que tu comptes dire : notre IA la plus puissante te dit comment l'autre personne pourrait réagir, d'après ses réactions passées dans ce chat, et comment le dire pour que ça passe mieux. Inclus dans Ultra.",
+    coachNotePlay:
+      "Utilise notre modèle d'IA le plus puissant, quelques fois par jour.",
+    coachNotePlayLeft:
+      "Utilise notre modèle d'IA le plus puissant. Encore possible aujourd'hui : {n}.",
+    error_play_daily_limit:
+      "Tu as préparé toutes les conversations possibles pour aujourd'hui. Tu pourras recommencer demain ; d'ici là, tu peux continuer à poser des questions.",
+    error_play_cap:
+      "La limite du jour pour préparer des conversations est atteinte pour tout le monde. Réessaie demain.",
     coachSend: "Envoyer",
     coachThinking: "Je réfléchis à votre conversation…",
     coachNoteLocal:

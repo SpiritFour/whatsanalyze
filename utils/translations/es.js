@@ -2247,6 +2247,22 @@ export default {
     coachPlaceholder_ask:
       "p. ej. ¿Por qué nuestras discusiones siempre van a más?",
     coachPlaceholder_reply: "Pega el mensaje que quieres enviar…",
+    coach_play: "Ensayar una conversación",
+    coachPlaceholder_play:
+      "p. ej. Mañana quiero decir que no me siento una prioridad.",
+    coachPlayIntro:
+      "Escribe lo que piensas decir. La IA mira cómo reaccionó la otra persona a cosas parecidas en este chat y te dice qué puedes esperar. No puede saberlo con certeza.",
+    coachPlayGateTitle: "Ensaya una conversación antes de tenerla",
+    coachPlayGateText:
+      "Escribe lo que piensas decir y nuestra IA más potente te dice cómo puede reaccionar la otra persona, según cómo ha reaccionado antes en este chat, y cómo decirlo para que llegue mejor. Incluido en Ultra.",
+    coachNotePlay:
+      "Usa nuestro modelo de IA más potente, unas pocas veces al día.",
+    coachNotePlayLeft:
+      "Usa nuestro modelo de IA más potente. Te quedan hoy: {n}.",
+    error_play_daily_limit:
+      "Ya has usado todos los ensayos de conversación de hoy. Mañana tendrás más; mientras tanto, puedes seguir haciendo preguntas.",
+    error_play_cap:
+      "Los ensayos de conversación de hoy se han agotado para todos. Vuelve a intentarlo mañana.",
     coachSend: "Enviar",
     coachThinking: "Pensando en vuestro chat…",
     coachNoteLocal:

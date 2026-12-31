@@ -486,6 +486,23 @@ const withoutWrappedAi = (page) =>
   });
 
 /**
+ * The AI page with `coachPlay` on or off (nuxt.config.js), whichever it was
+ * built with. Goes with the switch, once that is removed.
+ */
+const withCoachPlay = (page, on = true) =>
+  page.route(/\/tools\/ai-chat-analyzer/, async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = await response.text();
+    const built = /coachPlay:(true|false)/;
+    expect(body).toMatch(built);
+    return route.fulfill({
+      response,
+      body: body.replace(built, `coachPlay:${on}`),
+    });
+  });
+
+/**
  * Whether the New Year's question is in season today (utils/ai/questions.js:
  * 20 December to 15 January). The site decides when it is built, and the
  * tests run against a build from the same day.
@@ -498,6 +515,7 @@ const newYearSeason = (date = new Date()) => {
 module.exports = {
   newYearSeason,
   withoutWrappedAi,
+  withCoachPlay,
   preparePage,
   savedMe,
   expectAsked,

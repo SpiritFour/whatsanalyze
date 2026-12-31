@@ -2231,6 +2231,20 @@ export default {
     coach_reply: "Help me reply",
     coachPlaceholder_ask: "e.g. Why do our arguments always escalate?",
     coachPlaceholder_reply: "Paste the message you want to send…",
+    coach_play: "Play it through",
+    coachPlaceholder_play:
+      "e.g. I want to say tomorrow that I don't feel like a priority.",
+    coachPlayIntro:
+      "Write what you plan to say. The AI looks at how the other person reacted to things like it in this chat and tells you what to expect. It can't know for sure.",
+    coachPlayGateTitle: "Play a conversation through before you have it",
+    coachPlayGateText:
+      "Write what you plan to say, and our most capable AI tells you how the other person may react, going by how they reacted in this chat before, and how to say it so it may land better. Part of Ultra.",
+    coachNotePlay: "Runs on our most capable AI model, a few times a day.",
+    coachNotePlayLeft: "Runs on our most capable AI model. Left today: {n}.",
+    error_play_daily_limit:
+      "You've used all of today's play-throughs. There are more tomorrow, and you can keep asking questions until then.",
+    error_play_cap:
+      "Today's play-throughs are used up for everyone. Please try again tomorrow.",
     coachSend: "Send",
     coachThinking: "Thinking about your chat…",
     coachNoteLocal: "Runs on your device and remembers the last few messages.",
