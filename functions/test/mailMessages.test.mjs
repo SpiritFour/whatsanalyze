@@ -85,6 +85,8 @@ test("the subscription mail names the plan that was bought and promises no pause
       assert.ok(body.includes(`Thank you for joining ${planName}.`));
       assert.ok(!body.includes(`WhatsAnalyze ${other}`));
       assert.ok(body.includes("You can cancel anytime"));
+      // The way out without a login.
+      assert.ok(body.includes(`${subscription.site}/cancel/`));
       assert.doesNotMatch(body, /pause/i);
     }
   }
