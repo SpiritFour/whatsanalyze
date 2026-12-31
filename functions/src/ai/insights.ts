@@ -559,28 +559,6 @@ export function buildNotesPrompt(
 }
 
 /**
- * The reader's question on its own, as plain text. A 1B model asked for the
- * answer inside the full report filled it with the rest of the report, so
- * on device the answer is a separate, simpler call.
- */
-export function buildAnswerPrompt(
-  digest: ChatDigest,
-  language: AiLanguage,
-  notes: string[] | undefined,
-  ask: AiAsk & { question: string },
-): { system: string; prompt: string } {
-  const { prompt } = buildPrompt(digest, language, notes);
-  const system = [
-    "You answer one question about an exported WhatsApp chat for someone who took part in it.",
-    "Answer in 3-6 sentences: direct, honest and kind, backed by specific moments from the chat. If the chat doesn't give enough to go on, say so.",
-    'Refer to participants only by their placeholder ("Person A", "Person B", ...), exactly as written and untranslated.',
-    ...askLines(ask),
-    `Write the answer in ${AI_LANGUAGES[language]}, as plain text without headings.`,
-  ].join("\n");
-  return { system: wellFormed(system), prompt };
-}
-
-/**
  * "Ask your chat", the follow-ups after a report: a conversation grounded in
  * the chat. "ask" answers the reader's questions; "reply" rewrites a draft
  * message they are about to send. "paste" is reply help without a chat

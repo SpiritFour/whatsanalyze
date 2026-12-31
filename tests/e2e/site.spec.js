@@ -536,26 +536,59 @@ test.describe("the analyzer", () => {
     });
   }
 
-  test("plays the court video on the English page only", async ({ page }) => {
-    await page.goto("/tools/court-evidence");
-    const video = page.locator(".court-video video");
-    await expect(video).toHaveAttribute("preload", "none");
-    const file = await page.request.get(await video.getAttribute("src"));
-    expect(file.headers()["content-type"]).toBe("video/mp4");
+  test("has the court video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/tools/court-evidence/`);
+      const file = `/video/court-evidence-${locale}`;
+      const text = await html.text();
+      expect(text).toContain(`src="${file}.mp4"`);
+      // The poster is the first screen's largest picture on a desktop.
+      expect(text).toMatch(
+        new RegExp(`<link rel="preload"[^>]*href="${file}.webp"`),
+      );
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
+  });
 
-    // Playing again after a pause is still one view.
-    await expect(async () => {
-      for (const event of ["play", "play", "ended"])
-        await video.dispatchEvent(event);
-      const steps = (await gaEvents(page))
+  test("counts the court video once on screen, started and finished", async ({
+    page,
+  }) => {
+    const steps = async () =>
+      (await gaEvents(page))
         .filter(({ name }) => name === "tool_video")
         .map(({ params }) => params.step);
-      expect(steps).toEqual(["play", "end"]);
-    }).toPass();
-
+    // A phone, where the video starts below the first screen.
+    await page.setViewportSize({ width: 390, height: 660 });
     await page.goto("/de/tools/court-evidence");
     await expect(page.locator("#dropzone-slot")).toBeVisible();
-    await expect(video).toHaveCount(0);
+    const video = page.locator(".court-video video");
+    await expect(video).toHaveAttribute("preload", "none");
+    await expect(page.locator(".court-video figcaption")).toContainText(
+      "KI-generiertes Video",
+    );
+    expect(await steps()).toEqual([]);
+
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(steps).toEqual(["view"]);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await video.scrollIntoViewIfNeeded();
+    // Playing again after a pause is still one view.
+    for (const event of ["play", "play", "ended"])
+      await video.dispatchEvent(event);
+    await expect.poll(steps).toEqual(["view", "play", "end"]);
   });
 
   // The PDF can only show what the export contains: say so before anyone pays.
@@ -1094,6 +1127,60 @@ test.describe("wrapped", () => {
     }
   });
 
+  test("shows the video below the upload, on the WhatsApp page only @mobile", async ({
+    page,
+  }) => {
+    const films = [];
+    page.on("request", (request) => {
+      if (request.url().endsWith(".mp4")) films.push(request.url());
+    });
+    await page.goto("/wrapped/");
+    const section = page.getByTestId("wrapped-video");
+    const video = section.locator("video");
+    await expect(section.locator("figcaption")).toContainText(
+      "AI-generated video",
+    );
+    await video.scrollIntoViewIfNeeded();
+    const box = await video.boundingBox();
+    expect(box.height / box.width).toBeCloseTo(16 / 9, 1);
+    const hero = await page.locator(".wrapped-hero").boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(hero.y + hero.height);
+    const steps = async () =>
+      (await gaEvents(page))
+        .filter(({ name }) => name === "tool_video")
+        .map(({ params }) => [params.tool_name, params.step]);
+    await expect.poll(steps).toEqual([["wrapped", "view"]]);
+    // The film itself loads on play only.
+    expect(films).toEqual([]);
+    await video.dispatchEvent("play");
+    await expect.poll(steps).toContainEqual(["wrapped", "play"]);
+
+    await page.goto("/wrapped/?messenger=signal");
+    await expect(section).toHaveCount(0);
+  });
+
+  test("has the Wrapped video with captions in every language", async ({
+    page,
+  }) => {
+    // prettier-ignore
+    const locales = ["en", "de", "es", "fr", "he", "hi", "it", "ja", "ko", "pt", "zh-hant"];
+    for (const locale of locales) {
+      const path = locale === "en" ? "" : `/${locale}`;
+      const html = await page.request.get(`${path}/wrapped/`);
+      const file = `/video/group-chat-awards-${locale}`;
+      expect(await html.text()).toContain(`src="${file}.mp4"`);
+      for (const [end, type] of [
+        ["mp4", "video/mp4"],
+        ["webp", "image/webp"],
+      ]) {
+        const { "content-type": got } = (
+          await page.request.head(`${file}.${end}`)
+        ).headers();
+        expect(got, `${file}.${end}`).toBe(type);
+      }
+    }
+  });
+
   test("shows the sample's own story in the hero", async ({ page }) => {
     await page.goto("/wrapped/");
     const preview = page.getByTestId("wrapped-preview");
@@ -1468,7 +1555,7 @@ test.describe("wrapped", () => {
 });
 
 test.describe("tools and navigation", () => {
-  test("shows three separated groups and all 12 tools in the directory", async ({
+  test("shows three separated groups and all 13 tools in the directory", async ({
     page,
   }) => {
     await page.goto("/tools");
@@ -1480,8 +1567,8 @@ test.describe("tools and navigation", () => {
     await expect(groups.nth(0).locator(".tool-card")).toHaveCount(
       newYearSeason() ? 5 : 4,
     );
-    // Chat Analytics, the AI analyzer included
-    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(5);
+    // Chat Analytics, the AI analyzer and the chat viewer included
+    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(6);
     // The PDF tools: WhatsApp to PDF, then the two court documents
     const pdfCards = groups.nth(2).locator(".tool-card");
     await expect(pdfCards).toHaveCount(3);

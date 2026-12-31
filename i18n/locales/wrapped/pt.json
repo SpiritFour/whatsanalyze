@@ -653,6 +653,10 @@
             "title": "As gargalhadas gravadas",
             "line": "Ri em {value}% das mensagens."
           },
+          "goodMorning": {
+            "title": "O ministro do bom-dia",
+            "line": "{value} mensagens de bom dia. Faça chuva ou faça sol."
+          },
           "paparazzi": {
             "title": "O paparazzi",
             "line": "{value}% fotos, vídeos e áudios."

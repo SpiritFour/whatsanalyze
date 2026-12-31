@@ -653,6 +653,10 @@
             "title": "웃음 제조기",
             "line": "메시지의 {value}%에서 웃어요."
           },
+          "goodMorning": {
+            "title": "굿모닝 장관",
+            "line": "아침 인사 {value}번. 비가 오나 눈이 오나."
+          },
           "paparazzi": {
             "title": "파파라치",
             "line": "사진, 동영상, 음성 메시지 비율 {value}%."

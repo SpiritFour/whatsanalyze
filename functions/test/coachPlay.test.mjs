@@ -35,10 +35,23 @@ const query = (name, filters = []) => ({
     return { empty: !found.length, docs: found };
   },
 });
+/** What a merge leaves: FieldValue.increment is all that is ever sent. */
+const merge = (old = {}, data) => ({
+  ...old,
+  ...Object.fromEntries(
+    Object.entries(data).map(([field, value]) => [
+      field,
+      typeof value?.operand === "number"
+        ? (old[field] ?? 0) + value.operand
+        : value,
+    ]),
+  ),
+});
 const db = {
   collection: (name) => ({
     ...query(name),
     doc: (id) => ({
+      id,
       path: `${name}/${id}`,
       get: async () => snapshot(`${name}/${id}`),
     }),
@@ -46,7 +59,8 @@ const db = {
   runTransaction: (fn) =>
     fn({
       get: async ({ path }) => snapshot(path),
-      set: ({ path }, data) => docs.set(path, data),
+      set: ({ path }, data, options) =>
+        docs.set(path, options?.merge ? merge(docs.get(path), data) : data),
     }),
 };
 const firebase = require.resolve("../lib/firebase");
@@ -212,14 +226,19 @@ test("everyone's play-throughs used up, or set to 0: told so, nothing counted", 
   assert.deepEqual(asked, []);
 });
 
-test("an empty answer is an error, not an empty bubble, and still counts", async () => {
+test("an empty answer is an error, not an empty bubble, and the play-through still counts", async () => {
   answer = " ";
   await assert.rejects(
     coach("play", login("ultra")),
     refused("internal", "analysis_failed"),
   );
-  assert.equal(counted()["aiUltraPlayUsage/sub_ultra"], 1);
-  assert.equal(counted()["aiUsageGlobal/ultraPlay"], 1);
+  // The day's allowance is given back, as for every coach turn that failed.
+  assert.deepEqual(counted(), {
+    "aiUltraPlayUsage/sub_ultra": 1,
+    "aiUsageGlobal/ultraPlay": 1,
+    "aiUsage/sub_ultra": 0,
+    "aiUsageGlobal/total": 1,
+  });
 });
 
 test("the model fails: the play-through is given back, and it isn't asked of the weaker one", async () => {
@@ -229,8 +248,13 @@ test("the model fails: the play-through is given back, and it isn't asked of the
     coach("play", login("ultra")),
     refused("internal", "analysis_failed"),
   );
-  assert.equal(counted()["aiUltraPlayUsage/sub_ultra"], 1);
-  assert.equal(counted()["aiUsageGlobal/ultraPlay"], 1);
+  // Only the first one is counted; the cap on what a day may cost has both.
+  assert.deepEqual(counted(), {
+    "aiUltraPlayUsage/sub_ultra": 1,
+    "aiUsageGlobal/ultraPlay": 1,
+    "aiUsage/sub_ultra": 1,
+    "aiUsageGlobal/total": 2,
+  });
   assert.deepEqual(
     new Set(asked.map((body) => body.model)),
     new Set([PROD.AI_ULTRA_MODEL.split(":")[1]]),
@@ -268,11 +292,15 @@ test("reports and play-throughs don't use up each other's stronger model", async
   process.env.AI_ULTRA_PLAY_PER_DAY = "1";
   process.env.AI_ULTRA_MODEL_PER_DAY = "1";
   await coach("play", login("ultra"));
-  // The stub is no report, so it fails after the model was asked: which one
-  // is what counts here. The second is over the reports' own cap.
+  // The stub is no report, so it fails after the model was asked, and its use
+  // is given back: which model is what counts here.
   const report = () =>
     assert.rejects(analyzeChatAi.run(request("ask", login("ultra"))));
   await report();
+  assert.equal(counted()["aiUltraModelUsage/sub_ultra"], 0);
+  assert.equal(counted()["aiUltraPlayUsage/sub_ultra"], 1);
+  // Over the reports' own cap.
+  docs.set("aiUltraModelUsage/sub_ultra", { day, count: 1 });
   await report();
   const strong = PROD.AI_ULTRA_MODEL.split(":")[1];
   const usual = PROD.AI_MODEL.split(":")[1];

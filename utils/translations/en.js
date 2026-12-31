@@ -471,6 +471,8 @@ export default {
     errorPortalFailed: "Failed to open customer portal.",
   },
   courtEvidence: {
+    videoLabel: "How a WhatsApp chat becomes a numbered PDF",
+    videoNote: "AI-generated video. The person is not real.",
     mediaNotLoaded:
       "Your media files are not loaded: the chat was restored from this browser session, which keeps only the messages. Drop the .zip export again so the exhibit index can include and hash them.",
     seoTitle: "WhatsApp Chat as Court Evidence: Numbered PDF with SHA-256",
@@ -508,7 +510,7 @@ export default {
       "Messages appear exactly as they happened, from the first day to the last.",
     docCard2Title: "Sender and time on every message",
     docCard2Text:
-      "Each entry is numbered, attributed and timestamped, down to the second.",
+      "Each entry is numbered and attributed, with the date and time exactly as in your export.",
     docCard3Title: "Print-ready A4 pages",
     docCard3Text:
       "A paginated PDF that is easy to print, file, and reference in a hearing.",
@@ -857,6 +859,12 @@ export default {
       "WhatsAnalyze is not an immigration adviser or law firm. Requirements vary by country and case — always confirm them with your lawyer or the relevant authority.",
   },
   // Wrapped's pointers to the AI analyzer.
+  wrappedVideo: {
+    // The video on /wrapped/. The voice is English, the captions are in the file.
+    label:
+      "The Family Group Chat Awards: Ben hosts, and Grandma wins with their WhatsApp Wrapped",
+    note: "AI-generated video. Grandma and Ben are not real, and their chat is made up.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -980,8 +988,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Sober black-and-white transcript with integrity hash, exhibit index and signature page — made for courts and authorities.",
-  pdfStyleCourtFeature1:
-    "Numbered lines with exact timestamps (YYYY-MM-DD HH:mm:ss)",
+  pdfStyleCourtFeature1: "Numbered lines with exact timestamps",
   pdfStyleCourtFeature2:
     "SHA-256 fingerprint of your export file on the cover page",
   pdfStyleCourtFeature3:
@@ -1334,6 +1341,9 @@ export default {
     toolHeatmapTitle: "Peak Chat Hours & Heatmap",
     toolHeatmapText:
       "Analyze when conversation activity peaks throughout 24 hours. Compare day vs night talk patterns.",
+    toolViewerTitle: "Chat Viewer & Search",
+    toolViewerText:
+      "Open an exported chat and read it like in the app. Search it, filter by person or date and jump to any day.",
     openTool: "Open Tool",
     comingSoon: "Coming Soon",
     sectionPillarsEyebrow: "Private By Design",
@@ -1602,6 +1612,7 @@ export default {
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
+      viewer: "Open and read your {messenger} chat",
       beforeSwitch: "Save your {messenger} chat as a PDF before you switch",
       voice: "Turn your {messenger} voice notes into text",
       ai: "Get your {messenger} AI chat report",
@@ -1620,6 +1631,7 @@ export default {
       newYear: "Find New Year's resolutions in your {messenger} chat",
     },
     ctas: {
+      viewer: "Open my chat",
       beforeSwitch: "Save my chat as PDF",
       voice: "Transcribe my voice notes",
       ai: "Analyze my chat with AI",
@@ -2370,8 +2382,8 @@ export default {
     methodologyEyebrow: "Methodology & Precision",
     methodologyTitle: "How Inactivity & Turn-Taking Are Measured",
     methodologyText:
-      "Unlike WhatsApp's basic online status, exported chat logs provide millisecond-accurate conversation history.",
-    methodCard1Title: "Millisecond-Accurate Silence",
+      "Unlike WhatsApp's basic online status, exported chat logs provide a conversation history accurate to the minute.",
+    methodCard1Title: "Silence, Accurate to the Minute",
     methodCard1Text:
       "Elapsed time is calculated from the final message timestamp down to the minute, differentiating active exchanges from historical dormancies.",
     methodCard2Title: "Turn-Taking Response Latency",
@@ -3168,4 +3180,75 @@ export default {
   pageNameMessages: "WhatsApp Message & Line Counter",
   pageNameWords: "WhatsApp Word & Vocabulary Counter",
   pageNameHeatmap: "WhatsApp Peak Chat Hours & 24h Heatmap",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp Chat Viewer: Open, Read and Search a Chat Export",
+    seoDescription:
+      "Open an exported WhatsApp chat (.txt or .zip) and read it like in the app. Search every message, filter by person or date. Free, on your device.",
+    heroTitle: "Open and read an exported WhatsApp chat",
+    heroSubtitle:
+      "Drop the .txt or .zip. Read it like in the app, search it and jump to any day.",
+    chatLabel: "Messages in this chat",
+    search: "Search this chat",
+    clearSearch: "Clear search",
+    searching: "Searching…",
+    hits: "{current} of {total}",
+    noHits: "No matches",
+    next: "Next match",
+    previous: "Previous match",
+    showList: "Show list",
+    hideList: "Hide list",
+    results: "Search results",
+    filter: "Filter",
+    person: "Person",
+    everyone: "Everyone",
+    from: "From",
+    to: "To",
+    media: "Photos and videos",
+    links: "Links",
+    voice: "Voice messages",
+    documents: "Documents",
+    show: "Show messages",
+    clearFilters: "Clear filters",
+    jump: "Jump to a date",
+    count: "{count} messages",
+    countFiltered: "{count} of {total} messages",
+    wholeChat: "The whole chat as",
+    pdf: "PDF",
+    court: "For court",
+    nothing: "No message with “{query}”",
+    nothingFiltered: "No messages match these filters",
+    filtersOn: "Only the filtered messages were searched.",
+    voiceNotSearched:
+      "1 voice message wasn't searched: only text is. | {n} voice messages weren't searched: only text is.",
+    featuresTitle: "What you can do with it",
+    feature1Title: "Read it like in the app",
+    feature1Text:
+      "Messages as bubbles with the day above them. Photos and voice messages are there too, if you exported the chat with media.",
+    feature2Title: "Find that one message",
+    feature2Text:
+      "Every match is marked and listed with its sender and date. Tap one to jump there.",
+    feature3Title: "Narrow it down",
+    feature3Text:
+      "Show one person, a period, or only photos, links, voice messages or documents.",
+    faqTitle: "Questions about opening a chat",
+    faq1Q: "How do I open a WhatsApp chat .txt file?",
+    faq1A:
+      "Choose the .txt file above, or the .zip as WhatsApp saved it. You don't need to unpack it.",
+    faq2Q: "Can I see the photos and voice messages?",
+    faq2A:
+      "Yes, if you exported the chat with media. Then choose the .zip file: it contains the photos and voice messages. An export without media only has the text.",
+    faq3Q: "Is my chat uploaded?",
+    faq3A:
+      "No. The file is read in your browser. The chat is saved only on this device, so you can open it again, and you can delete it at any time.",
+    faq4Q: "Does it only open WhatsApp chats?",
+    faq4A:
+      "No. It also opens exports from Signal, Telegram, Messenger, Instagram, LINE and KakaoTalk.",
+    guideLink: "How to export a WhatsApp chat",
+    ctaTitle: "Find the message you're looking for",
+    ctaButton: "Open my chat",
+    ctaNote: "100% Private · Zero Server Upload · No Registration Required",
+    disclaimer:
+      "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
+  },
 };

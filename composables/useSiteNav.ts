@@ -64,6 +64,14 @@ export function useToolsNav() {
       color: "#38bdf8",
       bg: "rgba(56, 189, 248, 0.15)",
     },
+    {
+      to: localePath("/tools/chat-viewer"),
+      title: t("toolsHub.toolViewerTitle"),
+      text: t("toolsHub.toolViewerText"),
+      icon: "mdi-magnify",
+      color: "#4ade80",
+      bg: "rgba(74, 222, 128, 0.15)",
+    },
   ]);
 
   // The PDF tools: the chat as a PDF, as on a phone or as evidence.

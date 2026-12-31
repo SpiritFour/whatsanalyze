@@ -9,6 +9,7 @@ import {
   credentialFields,
   dailyLimit,
   languageModel,
+  returnAllowance,
   spendAllowance,
 } from "./analyzeChatAi";
 import { appCredentialSecrets, resolveCaller } from "./credentials";
@@ -85,6 +86,7 @@ export const createWrappedSlides = onCall(
       });
       return { slides };
     } catch (error: any) {
+      await returnAllowance(caller.allowanceId, "report");
       logger.error("AI Wrapped slides failed", {
         model: aiModel.value(),
         plan: caller.plan,

@@ -2,7 +2,6 @@
 
 import { getApp } from "firebase/app";
 import { doc, getDoc, getFirestore, setDoc } from "firebase/firestore/lite";
-import { v4 as uuidv4 } from "uuid";
 import {
   decryptData,
   encryptData,
@@ -33,7 +32,7 @@ export type PreparedShare = { info: ShareInfo; encryptedData: string };
  * upload first meant it blocked the handoff and asked for a second tap.
  */
 export async function prepareResult(data: string): Promise<PreparedShare> {
-  const uuid = uuidv4();
+  const uuid = crypto.randomUUID();
   const key = await generateKey();
   const encryptedData = await encryptData(data, key);
   // The key never reaches Firestore: it travels in the share link's fragment,

@@ -30,11 +30,39 @@ export const SYSTEM_SPEAKER = "[SYSTEM]";
 
 const toDate = (value) => (value instanceof Date ? value : new Date(value));
 
-/** Exact to the second, no locale guesswork — courts compare timestamps. */
-export function formatExactTimestamp(date) {
+/** No locale guesswork — courts compare timestamps. Seconds unless told not to. */
+export function formatExactTimestamp(date, hasSeconds = true) {
   const parsed = toDate(date);
   if (!parsed || Number.isNaN(parsed.getTime())) return "";
-  return moment(parsed).format("YYYY-MM-DD HH:mm:ss");
+  return moment(parsed).format(
+    hasSeconds ? "YYYY-MM-DD HH:mm:ss" : "YYYY-MM-DD HH:mm",
+  );
+}
+
+/**
+ * How to print these messages' times: exactly as precise as the export has
+ * them. The importer notes that on every message (`hasSeconds`), as one chat
+ * can come from two exports. A chat saved on the device before it did only has
+ * its dates to go by: seconds if any of those has some.
+ */
+function timestampsOf(messages) {
+  const unnoted = messages.some(
+    ({ hasSeconds, date }) =>
+      hasSeconds === undefined && toDate(date).getSeconds() > 0,
+  );
+  const hasSeconds = (message) => message.hasSeconds ?? unnoted;
+  return {
+    hasSeconds,
+    format: (message) =>
+      formatExactTimestamp(message.date, hasSeconds(message)),
+  };
+}
+
+/** What the times in a chat are precise to: "seconds", "minutes" or "mixed". */
+export function timePrecision(messages) {
+  const { hasSeconds } = timestampsOf(messages);
+  if (messages.every(hasSeconds)) return "seconds";
+  return messages.some(hasSeconds) ? "mixed" : "minutes";
 }
 
 /**
@@ -114,6 +142,7 @@ export function normalizeMessageText(text) {
  */
 export function buildTranscript(messages, participants = []) {
   const known = new Set(participants);
+  const timestamps = timestampsOf(messages);
   const rows = [];
   const exhibits = [];
   let deleted = 0;
@@ -123,7 +152,7 @@ export function buildTranscript(messages, participants = []) {
     const isSystem = isSystemMessage(message, known);
     const row = {
       lineNumber: index + 1,
-      timestamp: formatExactTimestamp(message.date),
+      timestamp: timestamps.format(message),
       speaker: isSystem ? SYSTEM_SPEAKER : message.author,
       text: normalizeMessageText(
         [
@@ -171,6 +200,7 @@ export function buildTranscript(messages, participants = []) {
       deleted,
       system,
       participants: known.size,
+      timePrecision: timePrecision(messages),
       start: rows.length ? rows[0].timestamp : "",
       end: rows.length ? rows[rows.length - 1].timestamp : "",
     },
@@ -180,6 +210,7 @@ export function buildTranscript(messages, participants = []) {
 /** Who is in the chat, under the name or number WhatsApp exported them as. */
 export function buildRoster(messages, participants = []) {
   const known = new Set(participants);
+  const timestamps = timestampsOf(messages);
   const roster = new Map();
 
   messages.forEach((message) => {
@@ -191,7 +222,7 @@ export function buildRoster(messages, participants = []) {
       last: "",
     };
     entry.messages += 1;
-    const timestamp = formatExactTimestamp(message.date);
+    const timestamp = timestamps.format(message);
     if (!entry.first) entry.first = timestamp;
     entry.last = timestamp;
     roster.set(message.author, entry);

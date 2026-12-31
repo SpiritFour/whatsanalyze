@@ -13,7 +13,6 @@
 </template>
 
 <script>
-import { withoutEmoji } from "emoji-aware";
 import CloudCanvas from "~/components/charts/CloudCanvas.vue";
 import { Chat } from "~/utils/transformChatData";
 import { chartFontFamily } from "~/utils/chartTheme";
@@ -46,7 +45,11 @@ export default {
       // Another chat arrived meanwhile: its own load() fills the cloud.
       if (chat !== this.chartdata) return;
       this.words = words
-        .filter(({ word }) => withoutEmoji(word).length > 0)
+        // Emoji have their own cloud: a word has a letter or a number, not
+        // counting what an emoji is made of ("1️⃣", "ℹ️").
+        .filter(({ word }) =>
+          /[\p{L}\p{N}]/u.test(word.replace(/.\uFE0F\u20E3?/gu, "")),
+        )
         .map(({ word, freq }) => ({ text: word, value: freq }));
     },
   },

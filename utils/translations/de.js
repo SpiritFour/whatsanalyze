@@ -476,6 +476,9 @@ export default {
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
   courtEvidence: {
+    videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
+    videoNote:
+      "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Die Person ist nicht echt.",
     mediaNotLoaded:
       "Deine Mediendateien sind nicht geladen: Der Chat wurde aus dieser Browser-Sitzung wiederhergestellt, die nur die Nachrichten behält. Zieh den .zip-Export noch einmal hinein, damit das Beweismittelverzeichnis sie aufnehmen und prüfen kann.",
     seoTitle: "WhatsApp-Chat als Beweis vor Gericht: nummeriertes PDF",
@@ -513,7 +516,7 @@ export default {
       "Nachrichten erscheinen genau so, wie sie passiert sind – vom ersten bis zum letzten Tag.",
     docCard2Title: "Absender und Uhrzeit an jeder Nachricht",
     docCard2Text:
-      "Jeder Eintrag ist nummeriert, zugeordnet und sekundengenau mit Zeitstempel versehen.",
+      "Jeder Eintrag ist nummeriert und zugeordnet, mit Datum und Uhrzeit genau wie in deinem Export.",
     docCard3Title: "Druckfertige A4-Seiten",
     docCard3Text:
       "Ein paginiertes PDF, das sich leicht drucken, abheften und in einer Verhandlung zitieren lässt.",
@@ -869,6 +872,11 @@ export default {
     disclaimer:
       "WhatsAnalyze ist keine Migrationsberatung und keine Kanzlei. Die Anforderungen unterscheiden sich je nach Land und Fall – klärt sie immer mit eurer Anwältin, eurem Anwalt oder der zuständigen Behörde.",
   },
+  wrappedVideo: {
+    label:
+      "Die Familienchat-Awards: Ben moderiert, und Oma gewinnt mit ihrem gemeinsamen WhatsApp Wrapped",
+    note: "KI-generiertes Video auf Englisch mit deutschen Untertiteln. Oma und Ben sind nicht echt, ihr Chat ist erfunden.",
+  },
   wrappedAiTeaser: {
     // The line under the features on /wrapped/ (pages/wrapped/index.vue).
     landingLead:
@@ -993,8 +1001,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
-  pdfStyleCourtFeature1:
-    "Nummerierte Zeilen mit exakten Zeitstempeln (JJJJ-MM-TT HH:mm:ss)",
+  pdfStyleCourtFeature1: "Nummerierte Zeilen mit exakten Zeitstempeln",
   pdfStyleCourtFeature2:
     "SHA-256-Prüfsumme deiner Exportdatei auf dem Deckblatt",
   pdfStyleCourtFeature3:
@@ -1358,6 +1365,9 @@ export default {
     toolHeatmapTitle: "Aktivitätszeiten & Heatmap",
     toolHeatmapText:
       "Analysiere, wann die Aktivität im 24-Stunden-Verlauf am höchsten ist. Vergleiche Tag- und Nachtmuster.",
+    toolViewerTitle: "Chat-Viewer & Suche",
+    toolViewerText:
+      "Öffne einen exportierten Chat und lies ihn wie in der App. Durchsuche ihn, filtere nach Person oder Datum und springe zu jedem Tag.",
     openTool: "Tool öffnen",
     comingSoon: "In Kürze verfügbar",
     sectionPillarsEyebrow: "Privatsphäre an erster Stelle",
@@ -1627,6 +1637,7 @@ export default {
     aiPrivateLine: "Kostenlose KI auf deinem Gerät · Cloud-KI optional",
     tryNow: "Chat jetzt analysieren",
     titles: {
+      viewer: "Öffne und lies deinen {messenger}-Chat",
       beforeSwitch:
         "Sichere deinen {messenger}-Chat als PDF, bevor du wechselst",
       voice: "Mach deine {messenger}-Sprachnachrichten zu Text",
@@ -1646,6 +1657,7 @@ export default {
       newYear: "Finde gute Vorsätze in deinem {messenger}-Chat",
     },
     ctas: {
+      viewer: "Meinen Chat öffnen",
       beforeSwitch: "Chat als PDF sichern",
       voice: "Sprachnachrichten transkribieren",
       ai: "Chat mit KI analysieren",
@@ -3219,4 +3231,76 @@ export default {
   pageNameMessages: "WhatsApp Nachrichten- & Zeilenzähler",
   pageNameWords: "WhatsApp Wort- & Wortschatzzähler",
   pageNameHeatmap: "WhatsApp Aktivitätszeiten & 24h-Heatmap",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp Chat Viewer: Chat-Export öffnen, lesen, durchsuchen",
+    seoDescription:
+      "Öffne einen exportierten WhatsApp-Chat (.txt oder .zip) und lies ihn wie in der App. Alles durchsuchen, nach Person oder Datum filtern. Kostenlos, auf deinem Gerät.",
+    heroTitle: "Exportierten WhatsApp-Chat öffnen und lesen",
+    heroSubtitle:
+      "Leg die .txt- oder .zip-Datei hier ab. Lies den Chat wie in der App, durchsuche ihn und springe zu jedem Tag.",
+    chatLabel: "Nachrichten in diesem Chat",
+    search: "Chat durchsuchen",
+    clearSearch: "Suche leeren",
+    searching: "Suche läuft…",
+    hits: "{current} von {total}",
+    noHits: "Keine Treffer",
+    next: "Nächster Treffer",
+    previous: "Vorheriger Treffer",
+    showList: "Liste zeigen",
+    hideList: "Liste ausblenden",
+    results: "Suchergebnisse",
+    filter: "Filter",
+    person: "Person",
+    everyone: "Alle",
+    from: "Von",
+    to: "Bis",
+    media: "Fotos und Videos",
+    links: "Links",
+    voice: "Sprachnachrichten",
+    documents: "Dokumente",
+    show: "Nachrichten zeigen",
+    clearFilters: "Filter löschen",
+    jump: "Zu einem Datum springen",
+    count: "{count} Nachrichten",
+    countFiltered: "{count} von {total} Nachrichten",
+    wholeChat: "Den ganzen Chat als",
+    pdf: "PDF",
+    court: "Fürs Gericht",
+    nothing: "Keine Nachricht mit „{query}“",
+    nothingFiltered: "Keine Nachricht passt zu diesen Filtern",
+    filtersOn: "Nur die gefilterten Nachrichten wurden durchsucht.",
+    voiceNotSearched:
+      "1 Sprachnachricht wurde nicht durchsucht: Die Suche findet nur Text. | {n} Sprachnachrichten wurden nicht durchsucht: Die Suche findet nur Text.",
+    featuresTitle: "Das kannst du damit machen",
+    feature1Title: "Lesen wie in der App",
+    feature1Text:
+      "Nachrichten als Sprechblasen, darüber der Tag. Fotos und Sprachnachrichten sind dabei, wenn du den Chat mit Medien exportiert hast.",
+    feature2Title: "Die eine Nachricht finden",
+    feature2Text:
+      "Jeder Treffer ist markiert und steht mit Absender und Datum in einer Liste. Tippe darauf und du bist dort.",
+    feature3Title: "Eingrenzen",
+    feature3Text:
+      "Zeig nur eine Person, einen Zeitraum oder nur Fotos, Links, Sprachnachrichten oder Dokumente.",
+    faqTitle: "Fragen zum Öffnen eines Chats",
+    faq1Q: "Wie öffne ich eine WhatsApp-Chat-Datei (.txt)?",
+    faq1A:
+      "Wähle oben die .txt-Datei aus oder die .zip-Datei, so wie WhatsApp sie gespeichert hat. Entpacken musst du sie nicht.",
+    faq2Q: "Sehe ich auch die Fotos und Sprachnachrichten?",
+    faq2A:
+      "Ja, wenn du den Chat mit Medien exportiert hast. Wähle dann die .zip-Datei: Darin sind die Fotos und Sprachnachrichten. Ein Export ohne Medien enthält nur den Text.",
+    faq3Q: "Wird mein Chat hochgeladen?",
+    faq3A:
+      "Nein. Die Datei wird in deinem Browser gelesen. Der Chat wird nur auf diesem Gerät gespeichert, damit du ihn wieder öffnen kannst, und du kannst ihn jederzeit löschen.",
+    faq4Q: "Geht das nur mit WhatsApp-Chats?",
+    faq4A:
+      "Nein. Auch Exporte aus Signal, Telegram, Messenger, Instagram, LINE und KakaoTalk lassen sich öffnen.",
+    guideLink: "So exportierst du einen WhatsApp-Chat",
+    ctaTitle: "Finde die Nachricht, die du suchst",
+    ctaButton: "Meinen Chat öffnen",
+    ctaNote:
+      "100 % privat · Kein Server-Upload · Keine Registrierung erforderlich",
+    disclaimer:
+      "WhatsAnalyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu WhatsApp oder Meta.",
+  },
 };

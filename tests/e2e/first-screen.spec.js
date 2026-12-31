@@ -21,6 +21,9 @@ for (const route of [
   "/instagram-chat-analyzer/",
   "/switch-from-whatsapp-to-signal/",
   "/tools/voice-message-transcription/",
+  // Its video follows the box.
+  "/tools/court-evidence/",
+  "/de/tools/court-evidence/",
 ]) {
   test(`${route} starts with the upload @mobile`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 660 });
@@ -76,14 +79,21 @@ test("the Signal page keeps the WhatsApp chat as a PDF", async ({ page }) => {
   await expect(page).toHaveURL(/switch-from-whatsapp-to-signal/);
 });
 
-test("the Signal page speaks the reader's language where it is translated", async ({
-  page,
-}) => {
-  await page.goto("/ja/switch-from-whatsapp-to-signal/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "WhatsApp から Signal へ乗り換える",
-  );
-});
+for (const [locale, title] of [
+  ["ja", "WhatsApp から Signal へ乗り換える"],
+  ["de", "Von WhatsApp zu Signal wechseln"],
+  ["es", "Cómo pasar de WhatsApp a Signal"],
+  ["fr", "Passer de WhatsApp à Signal"],
+  ["it", "Passare da WhatsApp a Signal"],
+  ["pt", "Como mudar do WhatsApp para o Signal"],
+]) {
+  test(`the Signal page speaks the reader's language: ${locale}`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}/switch-from-whatsapp-to-signal/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  });
+}
 
 test("the voice page takes the voice notes along to the PDF tool", async ({
   page,
@@ -144,14 +154,70 @@ for (const from of ["cards", "button"]) {
   });
 }
 
-test("the court page names what the PDF has on the first screen @mobile", async ({
-  page,
-}) => {
-  await page.goto("/tools/court-evidence/");
-  const features = page.locator(".court-features li");
-  await expect(features).toHaveCount(5);
-  await expect(features.last()).toBeInViewport();
-});
+for (const locale of ["", "/de", "/he"]) {
+  test(`${locale}/tools/court-evidence shows the video by the upload, the document below @mobile`, async ({
+    page,
+    isMobile,
+  }) => {
+    const downloads = [];
+    page.on("request", (request) => {
+      if (request.url().endsWith(".mp4")) downloads.push(request.url());
+    });
+    // Without its picture the video already has its size, so none of it can
+    // move the page when the picture comes.
+    await page.route("**/video/*.webp", (route) => route.abort());
+    if (!isMobile) await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`${locale}/tools/court-evidence/`);
+
+    const boxOf = (selector) => page.locator(selector).boundingBox();
+    const hero = await boxOf(".chat-hero");
+    const upload = await boxOf("#dropzone-slot");
+    const video = await boxOf(".chat-hero .court-video video");
+    expect(video.height / video.width).toBeCloseTo(16 / 9, 1);
+    if (isMobile) {
+      expect(video.y).toBeGreaterThan(upload.y + upload.height);
+    } else {
+      // Beside the box, on the side the reading direction ends, all of it on
+      // a small laptop's first screen.
+      if (locale === "/he")
+        expect(video.x + video.width).toBeLessThan(upload.x);
+      else expect(video.x).toBeGreaterThan(upload.x + upload.width);
+      await expect(page.locator(".court-video video")).toBeInViewport({
+        ratio: 1,
+      });
+    }
+
+    await expect(page.locator(".court-features li")).toHaveCount(5);
+    const features = await boxOf(".court-features");
+    const sample = await boxOf(".court-sample");
+    const cards = await boxOf(".court-sample ~ .landing-cards");
+    expect(features.y).toBeGreaterThan(hero.y + hero.height);
+    expect(sample.y).toBeGreaterThan(features.y);
+    for (const { x, width } of [features, sample]) {
+      expect(x).toBeCloseTo(cards.x, 0);
+      expect(width).toBeCloseTo(cards.width, 0);
+    }
+    if (!isMobile) {
+      // One line of checkmarks, and the two pages side by side in the panel.
+      expect(features.height).toBeLessThan(40);
+      const pages = await page
+        .locator(".court-sample .doc-mock__sheet")
+        .evaluateAll((sheets) =>
+          sheets.map((sheet) => sheet.getBoundingClientRect().toJSON()),
+        );
+      expect(pages[1].left).toBeGreaterThan(pages[0].left + 300);
+      expect(pages[1].right - pages[0].left).toBeGreaterThan(
+        sample.width * 0.85,
+      );
+    }
+    const { scroll, client } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(scroll).toBeLessThanOrEqual(client);
+    expect(downloads).toEqual([]);
+  });
+}
 
 test("immigration lawyers get from the relationship page to the court PDF", async ({
   page,

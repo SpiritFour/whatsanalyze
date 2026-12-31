@@ -653,6 +653,10 @@
             "title": "Las risas enlatadas",
             "line": "Se ríe en el {value} % de los mensajes."
           },
+          "goodMorning": {
+            "title": "El ministro de los buenos días",
+            "line": "{value} «buenos días» enviados. Llueva o truene."
+          },
           "paparazzi": {
             "title": "El paparazzi",
             "line": "{value} % fotos, vídeos y notas de voz."

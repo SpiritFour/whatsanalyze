@@ -10,7 +10,7 @@ import { generateText, Output, type LanguageModel } from "ai";
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
-import type { DocumentData } from "firebase-admin/firestore";
+import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
@@ -47,6 +47,7 @@ import {
   sentMessageIds,
 } from "./insights";
 import { capToPreview, clientIp, toPreview } from "./preview";
+import { returnToday, takeToday, today, usedToday } from "./dailyCount";
 import { nextUsage } from "./usage";
 
 /**
@@ -256,52 +257,11 @@ export function languageModel(spec: string, apiKey: string): LanguageModel {
   }
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
 /** A Pro caller's daily count: their subscription's, or `appstore_<id>`. */
 const usageRef = (allowanceId: string) =>
   db.collection("aiUsage").doc(allowanceId);
-const usedToday = (data: DocumentData | undefined) =>
-  data?.day === today() ? (data?.count ?? 0) : 0;
-
-/**
- * Count this analysis against today's allowance, the subscriber's and
- * everyone's. Returns what the subscriber has left after it, null once their
- * allowance is used up, or "global" when the day's overall cap is reached.
- */
-/**
- * Logs once per day when a global cap is 80% used, so a Cloud Monitoring
- * alert on "AI cap nearly reached" can say "raise it" before anyone is
- * turned away.
- */
-function warnNearCap(cap: string, count: number, limit: number) {
-  if (count === Math.ceil(limit * 0.8)) {
-    logger.warn("AI cap nearly reached", { cap, count, limit });
-  }
-}
-
-async function takeFromAllowance(
-  subscriptionId: string,
-  limit: number,
-  kind: "report" | "coach",
-): Promise<number | null | "global"> {
-  const ref = usageRef(subscriptionId);
-  const globalRef = db.collection("aiUsageGlobal").doc("total");
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = usedToday(mine.data());
-    const usedByAll = usedToday(all.data());
-    if (used >= limit) return null;
-    if (usedByAll >= aiGlobalDailyLimit.value()) return "global";
-    tx.set(ref, nextUsage(mine.data(), kind, today()));
-    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
-    warnNearCap(
-      "AI_GLOBAL_DAILY_LIMIT",
-      usedByAll + 1,
-      aiGlobalDailyLimit.value(),
-    );
-    return limit - used - 1;
-  });
-}
+/** Everyone's count for the day, by what is counted. */
+const globalRef = (name: string) => db.collection("aiUsageGlobal").doc(name);
 
 /** What runs on AI_ULTRA_MODEL, each counted on its own. */
 const ULTRA_USES = {
@@ -320,6 +280,8 @@ const ULTRA_USES = {
     cap: "AI_ULTRA_PLAY_DAILY_LIMIT",
   },
 };
+const ultraUseRef = (kind: keyof typeof ULTRA_USES, allowanceId: string) =>
+  db.collection(ULTRA_USES[kind].collection).doc(allowanceId);
 
 /**
  * Whether this Ultra subscriber may use AI_ULTRA_MODEL for this: counted per
@@ -331,22 +293,15 @@ async function takeUltraModel(
   allowanceId: string,
 ): Promise<{ taken: "ok" | "used" | "global"; left: number }> {
   const use = ULTRA_USES[kind];
-  const ref = db.collection(use.collection).doc(allowanceId);
-  const globalRef = db.collection("aiUsageGlobal").doc(use.everyone);
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = usedToday(mine.data());
-    const usedByAll = usedToday(all.data());
-    const perDay = use.perDay.value();
-    if (used >= perDay) return { taken: "used", left: 0 };
-    if (usedByAll >= use.daily.value()) {
-      return { taken: "global", left: perDay - used };
-    }
-    tx.set(ref, { day: today(), count: used + 1 });
-    tx.set(globalRef, { day: today(), count: usedByAll + 1 });
-    warnNearCap(use.cap, usedByAll + 1, use.daily.value());
-    return { taken: "ok", left: perDay - used - 1 };
-  });
+  const { full, left } = await takeToday([
+    { ref: ultraUseRef(kind, allowanceId), limit: use.perDay.value() },
+    {
+      ref: globalRef(use.everyone),
+      limit: use.daily.value(),
+      cap: use.cap,
+    },
+  ]);
+  return { taken: full === -1 ? "ok" : full === 0 ? "used" : "global", left };
 }
 
 /**
@@ -373,24 +328,11 @@ async function spendPlay(allowanceId: string): Promise<number> {
  * to everyone's count: there are only a few a day, and the page says to try
  * again.
  */
-async function returnPlay(allowanceId: string) {
-  const { collection, everyone } = ULTRA_USES.play;
-  const refs = [
-    db.collection(collection).doc(allowanceId),
-    db.collection("aiUsageGlobal").doc(everyone),
-  ];
-  await db
-    .runTransaction(async (tx) => {
-      const counts = await Promise.all(refs.map((ref) => tx.get(ref)));
-      counts.forEach((count, i) => {
-        const used = usedToday(count.data());
-        if (used > 0) tx.set(refs[i], { day: today(), count: used - 1 });
-      });
-    })
-    .catch((error) =>
-      logger.warn("Could not return a play-through", { error: error?.message }),
-    );
-}
+const returnPlay = (allowanceId: string) =>
+  returnToday([
+    { ref: ultraUseRef("play", allowanceId) },
+    { ref: globalRef(ULTRA_USES.play.everyone) },
+  ]);
 
 /** The free uses there are, each counted on its own. */
 const FREE_USES = {
@@ -436,6 +378,9 @@ const FREE_USES = {
 const freeId = (day: string, ip: string) =>
   createHash("sha256").update(`${day}:${ip}`).digest("hex");
 
+const freeRef = (kind: keyof typeof FREE_USES, ip: string) =>
+  db.collection(FREE_USES[kind].collection).doc(freeId(today(), ip));
+
 /**
  * Count a free use against the visitor's and everyone's daily allowance, and
  * say how many the visitor has left. The IP is hashed with the day, so
@@ -450,55 +395,37 @@ export async function takeFree(
   visitor: string;
 }> {
   const use = FREE_USES[kind];
-  const day = today();
-  const id = freeId(day, ip);
-  // Enough to tell visitors apart in the logs, only within the same day.
-  const visitor = id.slice(0, 12);
-  const ref = db.collection(use.collection).doc(id);
-  const globalRef = db.collection("aiUsageGlobal").doc(kind);
-  return db.runTransaction(async (tx) => {
-    const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-    const used = mine.data()?.count ?? 0;
-    const usedByAll = usedToday(all.data());
-    const perIp = use.perIp.value();
-    if (used >= perIp) return { taken: "used", left: 0, visitor };
-    if (usedByAll >= use.daily.value()) {
-      return { taken: "global", left: perIp - used, visitor };
-    }
-    // For a Firestore TTL policy on expireAt: a day's counts are worthless
-    // the day after.
-    const expireAt = new Date(`${day}T00:00:00Z`);
-    expireAt.setUTCDate(expireAt.getUTCDate() + 2);
-    tx.set(ref, { count: used + 1, expireAt });
-    tx.set(globalRef, { day, count: usedByAll + 1 });
-    warnNearCap(use.cap, usedByAll + 1, use.daily.value());
-    return { taken: "ok", left: perIp - used - 1, visitor };
-  });
+  const ref = freeRef(kind, ip);
+  // For a Firestore TTL policy on expireAt: a day's counts are worthless
+  // the day after.
+  const expireAt = new Date(`${today()}T00:00:00Z`);
+  expireAt.setUTCDate(expireAt.getUTCDate() + 2);
+  const { full, left } = await takeToday([
+    { ref, limit: use.perIp.value(), fields: () => ({ expireAt }) },
+    { ref: globalRef(kind), limit: use.daily.value(), cap: use.cap },
+  ]);
+  return {
+    taken: full === -1 ? "ok" : full === 0 ? "used" : "global",
+    left,
+    // Enough to tell visitors apart in the logs, only within the same day.
+    visitor: ref.id.slice(0, 12),
+  };
 }
 
 /**
- * Give a free use back when nothing came of it (the model drew no picture),
- * to the visitor and to everyone's count for the day.
+ * Give a visitor's free use back when nothing came of it. Everyone's count
+ * stays unless `everyone` is set: it caps the cost, and a call that failed
+ * may still have been billed.
  */
-export async function returnFree(kind: keyof typeof FREE_USES, ip: string) {
-  const day = today();
-  const ref = db.collection(FREE_USES[kind].collection).doc(freeId(day, ip));
-  const globalRef = db.collection("aiUsageGlobal").doc(kind);
-  await db
-    .runTransaction(async (tx) => {
-      const [mine, all] = await Promise.all([tx.get(ref), tx.get(globalRef)]);
-      const used = mine.data()?.count ?? 0;
-      const usedByAll = usedToday(all.data());
-      if (used > 0) tx.set(ref, { count: used - 1 }, { merge: true });
-      if (usedByAll > 0) tx.set(globalRef, { day, count: usedByAll - 1 });
-    })
-    .catch((error) =>
-      logger.warn("Could not return a free use", {
-        kind,
-        error: error?.message,
-      }),
-    );
-}
+export const returnFree = (
+  kind: keyof typeof FREE_USES,
+  ip: string,
+  everyone = false,
+) =>
+  returnToday([
+    { ref: freeRef(kind, ip) },
+    ...(everyone ? [{ ref: globalRef(kind) }] : []),
+  ]);
 
 const credentialsSchema = z.object(credentialFields);
 
@@ -532,18 +459,42 @@ export async function spendAllowance(
   limit: number,
   kind: "report" | "coach",
 ): Promise<number> {
-  const remaining = await takeFromAllowance(allowanceId, limit, kind);
-  if (remaining === null) {
-    throw new HttpsError("resource-exhausted", "daily_limit");
-  }
-  if (remaining === "global") {
+  const { full, left } = await takeToday([
+    {
+      ref: usageRef(allowanceId),
+      limit,
+      fields: (previous) => nextUsage(previous, kind, today()),
+    },
+    {
+      ref: globalRef("total"),
+      limit: aiGlobalDailyLimit.value(),
+      cap: "AI_GLOBAL_DAILY_LIMIT",
+    },
+  ]);
+  if (full === 0) throw new HttpsError("resource-exhausted", "daily_limit");
+  if (full === 1) {
     logger.error("Global AI daily limit reached", {
       limit: aiGlobalDailyLimit.value(),
     });
     throw new HttpsError("unavailable", "analysis_failed");
   }
-  return remaining;
+  return left;
 }
+
+/** Give it back when the call failed. Everyone's count stays, as in returnFree. */
+export const returnAllowance = (
+  allowanceId: string,
+  kind: "report" | "coach",
+) =>
+  returnToday([
+    {
+      ref: usageRef(allowanceId),
+      fields: {
+        [kind === "report" ? "reports" : "coachTurns"]:
+          FieldValue.increment(-1),
+      },
+    },
+  ]);
 
 export const analyzeChatAi = onCall(
   {
@@ -574,12 +525,13 @@ export const analyzeChatAi = onCall(
     }
 
     let remaining: number | null = null;
+    let giveBack: () => Promise<void>;
     if (caller.kind === "preview") {
       const raw = request.rawRequest;
-      const { taken, visitor } = await takeFree(
-        client === "ios" ? "appPreview" : "preview",
-        clientIp(raw.headers["x-forwarded-for"], raw.ip),
-      );
+      const use = client === "ios" ? "appPreview" : "preview";
+      const ip = clientIp(raw.headers["x-forwarded-for"], raw.ip);
+      const { taken, visitor } = await takeFree(use, ip);
+      giveBack = () => returnFree(use, ip);
       if (taken === "global") {
         logger.error("AI preview daily limit reached", {
           limit: (client === "ios"
@@ -601,13 +553,21 @@ export const analyzeChatAi = onCall(
         dailyLimit(caller),
         "report",
       );
+      giveBack = () => returnAllowance(caller.allowanceId, "report");
     }
-    const model =
+    let model = aiModel.value();
+    if (
       caller.kind !== "preview" &&
       caller.plan === "ultra" &&
       (await takeUltraModel("report", caller.allowanceId)).taken === "ok"
-        ? aiUltraModel.value()
-        : aiModel.value();
+    ) {
+      model = aiUltraModel.value();
+      const giveBackReport = giveBack;
+      giveBack = async () => {
+        await giveBackReport();
+        await returnToday([{ ref: ultraUseRef("report", caller.allowanceId) }]);
+      };
+    }
 
     const startedAt = Date.now();
     try {
@@ -667,6 +627,7 @@ export const analyzeChatAi = onCall(
         limit: dailyLimit(caller),
       };
     } catch (error: any) {
+      await giveBack();
       logger.error("AI analysis failed", {
         model,
         error: error.message,
@@ -773,6 +734,7 @@ export const coachChatAi = onCall(
 
     let remaining: number;
     let limit: number;
+    let giveBack: () => Promise<void>;
     /** Play-throughs the subscriber has left today, for that kind only. */
     let playsLeft: number | undefined;
     if (caller.kind === "preview") {
@@ -784,10 +746,9 @@ export const coachChatAi = onCall(
       const raw = request.rawRequest;
       const kindOfUse =
         kind === "paste" ? "paste" : client === "ios" ? "appCoach" : "coach";
-      const { taken, left, visitor } = await takeFree(
-        kindOfUse,
-        clientIp(raw.headers["x-forwarded-for"], raw.ip),
-      );
+      const ip = clientIp(raw.headers["x-forwarded-for"], raw.ip);
+      const { taken, left, visitor } = await takeFree(kindOfUse, ip);
+      giveBack = () => returnFree(kindOfUse, ip);
       if (taken === "global") {
         logger.error("AI free coach daily limit reached", {
           limit: FREE_USES[kindOfUse].daily.value(),
@@ -808,6 +769,7 @@ export const coachChatAi = onCall(
         dailyLimit(caller),
         "coach",
       );
+      giveBack = () => returnAllowance(caller.allowanceId, "coach");
       limit = dailyLimit(caller);
     }
     const model = (kind === "play" ? aiUltraModel : aiModel).value();
@@ -895,6 +857,7 @@ export const coachChatAi = onCall(
         ...(playsLeft === undefined ? {} : { playsLeft }),
       };
     } catch (error: any) {
+      await giveBack();
       if (kind === "play" && !answered && caller.kind !== "preview") {
         await returnPlay(caller.allowanceId);
       }

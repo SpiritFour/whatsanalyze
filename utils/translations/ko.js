@@ -461,6 +461,9 @@ export default {
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
   courtEvidence: {
+    videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
+    videoNote:
+      "AI로 만든 영상이에요(영어 음성, 한국어 자막). 등장인물은 실존 인물이 아니에요.",
     mediaNotLoaded:
       "미디어 파일이 로드되지 않았어요. 이 채팅은 메시지만 저장하는 이 브라우저 세션에서 복원되었어요. 증거 색인에 미디어를 넣고 해시를 계산하려면 .zip 내보내기 파일을 다시 놓으세요.",
     seoTitle: "WhatsApp 채팅을 법정 증거로: 번호가 붙은 PDF와 SHA-256",
@@ -498,7 +501,7 @@ export default {
       "메시지가 첫날부터 마지막 날까지 실제로 일어난 순서대로 나와요.",
     docCard2Title: "모든 메시지의 발신자와 시간",
     docCard2Text:
-      "각 항목에 번호가 붙고, 발신자가 표시되며, 초 단위까지 시간이 기록돼요.",
+      "각 항목에 번호가 붙고, 발신자가 표시되며, 날짜와 시간은 내보낸 파일에 있는 그대로 기록돼요.",
     docCard3Title: "인쇄용 A4 페이지",
     docCard3Text:
       "쪽 번호가 매겨진 PDF라서 인쇄, 보관, 심리에서 참조하기 쉬워요.",
@@ -842,6 +845,11 @@ export default {
     disclaimer:
       "WhatsAnalyze는 이민 상담 기관이나 법률 사무소가 아니에요. 요건은 나라와 사건마다 다르므로, 항상 변호사나 관련 당국에 확인하세요.",
   },
+  wrappedVideo: {
+    label:
+      "가족 단톡방 시상식: 벤이 진행하고 할머니가 둘의 WhatsApp Wrapped로 상을 받아요",
+    note: "AI로 만든 영상이에요(영어 음성, 한국어 자막). 할머니와 벤은 실존 인물이 아니고, 채팅도 지어낸 거예요.",
+  },
   wrappedAiTeaser: {
     landingLead:
       "숫자 이상이 필요하신가요? AI가 같은 채팅을 읽고 누가 더 노력하는지, 분위기가 어떤지, 자꾸 나오는 이야기가 무엇인지 알려 드려요.",
@@ -965,8 +973,7 @@ export default {
   },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
-  pdfStyleCourtFeature1:
-    "정확한 타임스탬프(YYYY-MM-DD HH:mm:ss)가 있는 번호 매긴 줄",
+  pdfStyleCourtFeature1: "정확한 타임스탬프가 있는 번호 매긴 줄",
   pdfStyleCourtFeature2: "표지에 있는 내보내기 파일의 SHA-256 지문",
   pdfStyleCourtFeature3: "각 첨부 파일과 해당 해시를 나열한 증거 목록",
   pdfStyleCourtFeature4: "제본 여백, “Page X of Y” 및 서명란",
@@ -1315,6 +1322,9 @@ export default {
     toolHeatmapTitle: "채팅 피크 시간 및 히트맵",
     toolHeatmapText:
       "24시간 동안 대화가 언제 가장 활발한지 분석하세요. 낮과 밤의 대화 패턴을 비교해 보세요.",
+    toolViewerTitle: "채팅 뷰어 및 검색",
+    toolViewerText:
+      "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",
@@ -1579,6 +1589,7 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      viewer: "{messenger} 채팅 열어서 읽기",
       beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
       voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
@@ -1597,6 +1608,7 @@ export default {
       newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
+      viewer: "내 채팅 열기",
       beforeSwitch: "채팅을 PDF로 저장",
       voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
@@ -2343,8 +2355,8 @@ export default {
     methodologyEyebrow: "분석 방법과 정밀도",
     methodologyTitle: "비활동과 주고받기는 이렇게 측정해요",
     methodologyText:
-      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 밀리초 단위까지 정확한 대화 이력이 담겨 있어요.",
-    methodCard1Title: "밀리초 단위의 정확한 침묵 측정",
+      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 분 단위까지 정확한 대화 이력이 담겨 있어요.",
+    methodCard1Title: "분 단위의 정확한 침묵 측정",
     methodCard1Text:
       "마지막 메시지의 시간을 기준으로 분 단위까지 경과 시간을 계산해서, 활발한 주고받기와 과거의 휴면 구간을 구분해요.",
     methodCard2Title: "주고받기 응답 지연 시간",
@@ -3136,4 +3148,75 @@ export default {
   pageNameMessages: "WhatsApp 메시지 & 줄 수 카운터",
   pageNameWords: "WhatsApp 단어 & 어휘 카운터",
   pageNameHeatmap: "WhatsApp 대화 피크 시간 & 24시간 히트맵",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 채팅 뷰어: 내보낸 채팅 열기, 읽기, 검색",
+    seoDescription:
+      "내보낸 WhatsApp 채팅(.txt 또는 .zip)을 열어 앱에서처럼 읽어 보세요. 모든 메시지를 검색하고 사람이나 날짜로 필터링할 수 있어요. 무료이며 기기에서 처리돼요.",
+    heroTitle: "내보낸 WhatsApp 채팅 열어서 읽기",
+    heroSubtitle:
+      ".txt 또는 .zip 파일을 놓으세요. 앱에서처럼 읽고, 검색하고, 원하는 날짜로 이동할 수 있어요.",
+    chatLabel: "이 채팅의 메시지",
+    search: "채팅 검색",
+    clearSearch: "검색어 지우기",
+    searching: "검색 중…",
+    hits: "{total}개 중 {current}번째",
+    noHits: "결과 없음",
+    next: "다음 결과",
+    previous: "이전 결과",
+    showList: "목록 보기",
+    hideList: "목록 닫기",
+    results: "검색 결과",
+    filter: "필터",
+    person: "사람",
+    everyone: "모두",
+    from: "시작일",
+    to: "종료일",
+    media: "사진 및 동영상",
+    links: "링크",
+    voice: "음성 메시지",
+    documents: "문서",
+    show: "메시지 보기",
+    clearFilters: "필터 지우기",
+    jump: "날짜로 이동",
+    count: "메시지 {count}개",
+    countFiltered: "메시지 {total}개 중 {count}개",
+    wholeChat: "전체 채팅을",
+    pdf: "PDF로",
+    court: "법원 제출용으로",
+    nothing: "“{query}”이(가) 포함된 메시지가 없어요",
+    nothingFiltered: "이 필터에 맞는 메시지가 없어요",
+    filtersOn: "필터링된 메시지만 검색했어요.",
+    voiceNotSearched:
+      "음성 메시지 1개는 검색하지 않았어요. 텍스트만 검색할 수 있어요. | 음성 메시지 {n}개는 검색하지 않았어요. 텍스트만 검색할 수 있어요.",
+    featuresTitle: "할 수 있는 일",
+    feature1Title: "앱에서처럼 읽기",
+    feature1Text:
+      "메시지가 말풍선으로, 날짜별로 표시돼요. 미디어를 포함해 내보냈다면 사진과 음성 메시지도 볼 수 있어요.",
+    feature2Title: "찾던 메시지 찾기",
+    feature2Text:
+      "일치하는 부분이 표시되고, 보낸 사람과 날짜가 있는 목록에 나와요. 누르면 그 위치로 이동해요.",
+    feature3Title: "범위 좁히기",
+    feature3Text:
+      "한 사람, 특정 기간, 또는 사진, 링크, 음성 메시지, 문서만 볼 수 있어요.",
+    faqTitle: "채팅 열기에 대한 질문",
+    faq1Q: "WhatsApp 채팅 .txt 파일은 어떻게 여나요?",
+    faq1A:
+      "위에서 .txt 파일이나 WhatsApp이 저장한 .zip 파일을 그대로 선택하세요. 압축을 풀 필요가 없어요.",
+    faq2Q: "사진과 음성 메시지도 볼 수 있나요?",
+    faq2A:
+      "네, 미디어를 포함해 내보냈다면 볼 수 있어요. 사진과 음성 메시지가 들어 있는 .zip 파일을 선택하세요. 미디어 없이 내보낸 파일에는 텍스트만 있어요.",
+    faq3Q: "제 채팅이 업로드되나요?",
+    faq3A:
+      "아니요. 파일은 브라우저에서 읽어요. 다시 열 수 있도록 채팅은 이 기기에만 저장되고, 언제든지 삭제할 수 있어요.",
+    faq4Q: "WhatsApp 채팅만 열 수 있나요?",
+    faq4A:
+      "아니요. Signal, Telegram, Messenger, Instagram, LINE, KakaoTalk에서 내보낸 파일도 열 수 있어요.",
+    guideLink: "WhatsApp 채팅 내보내는 방법",
+    ctaTitle: "찾고 있는 메시지를 찾아보세요",
+    ctaButton: "내 채팅 열기",
+    ctaNote: "100% 비공개 · 서버 업로드 없음 · 회원 가입 불필요",
+    disclaimer:
+      "WhatsAnalyze는 독립적인 오픈 소스 프로젝트예요. WhatsApp 또는 Meta와 제휴하거나 이들의 승인·후원을 받지 않았어요.",
+  },
 };

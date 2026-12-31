@@ -22,6 +22,7 @@ import {
   YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
+import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
 import {
@@ -131,7 +132,7 @@ export function sanitizeParams(
     } else if (typeof val === "boolean") {
       clean[cleanKey] = val;
     } else {
-      const strVal = String(val).trim().slice(0, 100);
+      const strVal = withoutPatternSource(String(val)).trim().slice(0, 100);
       clean[cleanKey] = strVal;
     }
   }
@@ -561,6 +562,21 @@ export const analyticsTools = {
   /** The Print button printed the PDF, the free preview or the whole chat. */
   pdfPrint(full: boolean, where?: PdfPlace) {
     trackEvent("pdf_print", { full, where });
+  },
+  /**
+   * The chat viewer: a search that has settled, and whether it found
+   * anything. Never what was searched for, nor how often it was found.
+   */
+  viewerSearch(found: boolean) {
+    trackEvent("chat_viewer_search", { outcome: found ? "found" : "nothing" });
+  },
+  /** A filter used: person, date, media, links, voice or documents. */
+  viewerFilter(mode: string) {
+    trackEvent("chat_viewer_filter", { mode });
+  },
+  /** A jump in the chat, and from what: next, previous, result, date, year. */
+  viewerJump(from: string) {
+    trackEvent("chat_viewer_jump", { from });
   },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
@@ -1001,9 +1017,29 @@ export const analyticsTools = {
     });
   },
 
-  /** A page's video was started or watched to its end, once each per visit. */
-  video(toolName: string, step: "play" | "end") {
-    trackEvent("tool_video", { tool_name: toolName, step });
+  /**
+   * A page's video came half into view, was started, or watched to its end:
+   * once each per visit. `arm`: the visitor's group, where a test shows the
+   * video to some only (utils/ai/filmTest.js).
+   */
+  video(toolName: string, step: "view" | "play" | "end", arm?: string | null) {
+    trackEvent("tool_video", {
+      tool_name: toolName,
+      step,
+      arm: arm ?? undefined,
+    });
+  },
+
+  /**
+   * The visitor's group in the film test (utils/ai/filmTest.js), on each
+   * visit to the English AI page: kept as the user property `ai_film_test`.
+   * `reached`: the place right below the upload box came on screen, with the
+   * film there or not. Until then both groups saw the same page.
+   */
+  aiFilmTest(test: string, arm: string, step: "visit" | "reached") {
+    if (!ensureGtag()) return;
+    window.gtag?.("set", "user_properties", { ai_film_test: arm });
+    trackEvent("ai_film_test", { test, arm, step });
   },
 
   ctaClick(

@@ -128,15 +128,15 @@ function mediaMarker(text) {
 const UNSENT =
   /\s*(?:unsent a message\.?|が?メッセージの送信を取り消しました。?|已?收回(?:了)?(?:一則)?訊息。?|ได้?ยกเลิก(?:การส่ง)?ข้อความ|님이 메시지 (?:전송을 )?취소했습니다\.?)$/i;
 
-function messageOf(date, author, text) {
+function messageOf(time, author, text) {
   if (UNSENT.test(text)) {
     const who = author || text.replace(UNSENT, "").trim();
     return who
-      ? { date, author: who, message: DELETED }
-      : { date, author: SYSTEM_AUTHOR, message: text };
+      ? { ...time, author: who, message: DELETED }
+      : { ...time, author: SYSTEM_AUTHOR, message: text };
   }
-  if (!author) return { date, author: SYSTEM_AUTHOR, message: text };
-  return { date, author, message: mediaMarker(text) ?? text };
+  if (!author) return { ...time, author: SYSTEM_AUTHOR, message: text };
+  return { ...time, author, message: mediaMarker(text) ?? text };
 }
 
 /**
@@ -183,17 +183,18 @@ export function parseLineExport(text) {
     const clock = fields.length > 1 ? parseClock(fields[0]) : null;
     if (clock) {
       const date = new Date(day);
-      date.setHours(clock.hours, clock.minutes);
+      date.setHours(clock.hours, clock.minutes, clock.seconds ?? 0);
+      const time = { date, hasSeconds: clock.seconds !== undefined };
       const author = fields.length > 2 ? fields[1].trim() : "";
       const body = fields.slice(fields.length > 2 ? 2 : 1).join("\t");
       if (author && opensQuote(body)) {
-        const message = { date, author, message: "" };
+        const message = { ...time, author, message: "" };
         open = { message, parts: [body.slice(1)] };
         message.message = unquote(open.parts);
         messages.push(message);
         continue;
       }
-      messages.push(messageOf(date, author, body.trim()));
+      messages.push(messageOf(time, author, body.trim()));
       continue;
     }
 

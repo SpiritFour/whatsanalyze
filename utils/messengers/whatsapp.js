@@ -13,14 +13,23 @@
 import { parseString } from "whatsapp-chat-parser";
 
 // The parser's own idea of a line that starts a message, with the parts that
-// tell one way of writing it from another: the brackets and what follows the time.
+// tell one way of writing it from another: the brackets, the seconds and what
+// follows the time.
 const HEADER =
-  /^[\u200e\u200f]*(\[?)\d{1,4}[-/.]\s?\d{1,4}[-/.]\s?\d{1,4}[,.]?\s\D*?\d{1,2}[.:]\d{1,2}(?:[.:]\d{1,2})?(?:\s[ap]\.?\s?m\.?)?\]?(\s-|:)?\s[^]+/i;
+  /^[\u200e\u200f]*(\[?)\d{1,4}[-/.]\s?\d{1,4}[-/.]\s?\d{1,4}[,.]?\s\D*?\d{1,2}[.:]\d{1,2}([.:]\d{1,2})?(?:\s[ap]\.?\s?m\.?)?\]?(\s-|:)?\s[^]+/i;
 
-/** "[" (iPhone, copied messages), "-" (Android), ":", "" (just a date in a text), or null. */
-function headerStyle(line) {
+/**
+ * How a line starts a message, or null. `style`: "[" (iPhone, copied
+ * messages), "-" (Android), ":", or "" (just a date in a text).
+ */
+function readHeader(line) {
   const match = HEADER.exec(line);
-  return match && (match[1] || (match[2] ?? "").trim());
+  return (
+    match && {
+      style: match[1] || (match[3] ?? "").trim(),
+      hasSeconds: match[2] !== undefined,
+    }
+  );
 }
 
 /** Marks a pasted line for the second parse. No text contains it: a Unicode noncharacter. */
@@ -57,7 +66,8 @@ function findPasted(entries) {
   for (let host = 0; host < entries.length - 1; host++) {
     const { time, author, message } = entries[host];
     const first = entries[host + 1];
-    const quoted = author === null ? null : headerStyle(message);
+    const quoted =
+      author === null ? null : (readHeader(message)?.style ?? null);
     const foreign = first.style !== ownStyle;
 
     const belongs = (entry) => {
@@ -97,19 +107,23 @@ function findPasted(entries) {
   return pasted;
 }
 
-/** The messages of a WhatsApp export, as whatsapp-chat-parser returns them. */
+/**
+ * The messages of a WhatsApp export, as whatsapp-chat-parser returns them,
+ * plus `hasSeconds`: whether the line says when to the second. The parser
+ * fills in ":00", which can't be told from a message sent on the minute.
+ */
 export async function parseWhatsAppExport(text) {
   const options = { parseAttachments: true };
   const messages = await parseString(text, options);
 
   const lines = text.split(/\r\n|\r|\n/);
   const starts = [];
-  const styles = [];
+  const headers = [];
   lines.forEach((line, index) => {
-    const style = headerStyle(line);
-    if (style === null) return;
+    const header = readHeader(line);
+    if (!header) return;
     starts.push(index);
-    styles.push(style);
+    headers.push(header);
   });
   // One message for each such line, or the parser reads lines differently now.
   if (starts.length !== messages.length) return messages;
@@ -119,10 +133,15 @@ export async function parseWhatsAppExport(text) {
       time: date.getTime(),
       author,
       message,
-      style: styles[index],
+      style: headers[index].style,
     })),
   );
-  if (!pasted.size) return messages;
+  const withSeconds = (list, listHeaders) =>
+    list.map((message, index) => ({
+      ...message,
+      hasSeconds: listHeaders[index].hasSeconds,
+    }));
+  if (!pasted.size) return withSeconds(messages, headers);
 
   // Parsed again rather than joined here: the pasted dates also took part in
   // working out whether the export writes the day or the month first.
@@ -133,5 +152,6 @@ export async function parseWhatsAppExport(text) {
   for (const message of own) {
     message.message = message.message.replaceAll(PASTED, "");
   }
-  return own;
+  const ownHeaders = headers.filter((_, index) => !pasted.has(index));
+  return own.length === ownHeaders.length ? withSeconds(own, ownHeaders) : own;
 }

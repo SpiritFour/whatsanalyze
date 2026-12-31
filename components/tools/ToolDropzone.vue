@@ -111,7 +111,8 @@ interface Props {
     | "ai"
     | "court"
     | "export_guide"
-    | "pdf";
+    | "pdf"
+    | "viewer";
   // Replaces "Drop your WhatsApp chat export here" on a page about
   // another app.
   multiple?: boolean;
@@ -200,8 +201,8 @@ async function savedMe(messages: ParsedChat["messages"]) {
 // This tool, as a saved chat remembers it ("/tools/inactivity/").
 const toolPath = cleanPath(useRoute().path);
 const surface = `tool_${props.toolType}`;
-/** Pages whose PDF needs the export's media after a reload or checkout. */
-const keepsUpload = props.toolType === "court" || props.toolType === "pdf";
+/** Pages that need the export's media after a reload or checkout. */
+const keepsUpload = ["court", "pdf", "viewer"].includes(props.toolType);
 
 /** A saved chat on screen here: remember this tool as the last one used. */
 function noteShown(messages: ChatMessage[]) {
@@ -237,7 +238,7 @@ const titleKey = computed(
       : `uploadFlow.titles.${props.toolType}`),
 );
 const ctaKey = computed(() =>
-  ["ai", "pdf", "court"].includes(props.toolType)
+  ["ai", "pdf", "court", "viewer"].includes(props.toolType)
     ? `uploadFlow.ctas.${props.toolType}`
     : "uploadFlow.tryNow",
 );
@@ -410,11 +411,13 @@ function showChat(
     props.toolType === "ai" ||
     props.toolType === "court" ||
     props.toolType === "export_guide" ||
-    props.toolType === "pdf"
+    props.toolType === "pdf" ||
+    props.toolType === "viewer"
   ) {
     // These pages analyze on demand: the AI once the visitor has picked
     // where, the court PDF once it is downloaded. The export guide and the
-    // PDF page only hand the chat on to the page that does the work.
+    // PDF page only hand the chat on to the page that does the work, and the
+    // viewer shows the chat itself.
     analysis = { messages };
   } else if (props.toolType === "messages") {
     analysis = analyzeMessages(messages, durationMs);

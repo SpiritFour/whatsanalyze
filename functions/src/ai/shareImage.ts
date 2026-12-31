@@ -3,7 +3,6 @@ import { defineInt, defineString } from "firebase-functions/params";
 import * as logger from "firebase-functions/logger";
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import type { DocumentData } from "firebase-admin/firestore";
 import { db } from "../firebase";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
@@ -20,6 +19,7 @@ import {
   returnFree,
   takeFree,
 } from "./analyzeChatAi";
+import { returnToday, takeToday } from "./dailyCount";
 import { AI_LANGUAGES } from "./insights";
 import { clientIp } from "./preview";
 import { OpenAiImageError, streamImage } from "./openaiImageStream";
@@ -134,41 +134,9 @@ async function cardFromChat(chat: WrappedChat): Promise<ImageCard> {
   return wrappedCard(output, chat);
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
-const usedToday = (data: DocumentData | undefined) =>
-  data?.day === today() ? (data?.count ?? 0) : 0;
-
-/**
- * Take one picture from the subscriber's allowance for today. Returns what
- * they have left, or null when it is used up.
- */
-async function takeImage(
-  allowanceId: string,
-  limit: number,
-): Promise<number | null> {
-  const ref = db.collection("aiImageUsage").doc(allowanceId);
-  return db.runTransaction(async (tx) => {
-    const used = usedToday((await tx.get(ref)).data());
-    if (used >= limit) return null;
-    tx.set(ref, { day: today(), count: used + 1 });
-    return limit - used - 1;
-  });
-}
-
-/** Give a picture back to the allowance when the model drew none. */
-async function returnImage(allowanceId: string) {
-  const ref = db.collection("aiImageUsage").doc(allowanceId);
-  await db
-    .runTransaction(async (tx) => {
-      const used = usedToday((await tx.get(ref)).data());
-      if (used > 0) tx.set(ref, { day: today(), count: used - 1 });
-    })
-    .catch((error) =>
-      logger.warn("Could not return an image to the allowance", {
-        error: error?.message,
-      }),
-    );
-}
+/** A subscriber's pictures of the day. */
+const imageRef = (allowanceId: string) =>
+  db.collection("aiImageUsage").doc(allowanceId);
 
 /** OpenAI's safety system turned the prompt or the picture down. */
 const wasRefused = (error: any) =>
@@ -231,7 +199,7 @@ export const createShareImage = onCall(
       caller = "wrapped";
       remaining = free.left;
       limit = aiWrappedPicturePerIp.value();
-      giveBack = () => returnFree("wrappedPicture", ip);
+      giveBack = () => returnFree("wrappedPicture", ip, true);
     } else {
       const resolved = await resolveCaller(parsed.data);
       if (resolved.kind === "preview") {
@@ -242,13 +210,14 @@ export const createShareImage = onCall(
         : aiImageDailyLimit.value();
       internal = resolved.internal;
       plan = resolved.plan;
-      const left = await takeImage(resolved.allowanceId, limit);
-      if (left === null) {
+      const ref = imageRef(resolved.allowanceId);
+      const { full, left } = await takeToday([{ ref, limit }]);
+      if (full !== -1) {
         throw new HttpsError("resource-exhausted", "image_daily_limit");
       }
       caller = resolved.kind;
       remaining = left;
-      giveBack = () => returnImage(resolved.allowanceId);
+      giveBack = () => returnToday([{ ref }]);
     }
 
     const { language } = parsed.data;

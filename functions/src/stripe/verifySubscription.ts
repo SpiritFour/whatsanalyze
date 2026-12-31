@@ -1,4 +1,6 @@
 import { HttpsError, onCall } from "firebase-functions/https";
+import type { DocumentData } from "firebase-admin/firestore";
+import { normalizeEmail } from "../app/entitlement";
 import { db } from "../firebase";
 import * as logger from "firebase-functions/logger";
 import type { Plan } from "./common";
@@ -15,6 +17,27 @@ export interface SubscriptionLookup {
 }
 
 /**
+ * The stored subscription a login names. Found by its id, the email compared
+ * in any case: Stripe keeps the address as typed at checkout, and people type
+ * it differently the next time.
+ */
+export async function findSubscription(
+  email: string,
+  subscriptionId: string,
+): Promise<DocumentData | undefined> {
+  const snapshot = await db
+    .collection("subscriptions")
+    .where("subscriptionId", "==", subscriptionId)
+    .limit(1)
+    .get();
+  const data = snapshot.docs[0]?.data();
+  return typeof data?.email === "string" &&
+    normalizeEmail(data.email) === normalizeEmail(email)
+    ? data
+    : undefined;
+}
+
+/**
  * Is this Stripe subscription paid up? Read from the Firestore mirror the
  * webhook keeps. Shared by the login below and every paid feature, so "is a
  * subscriber" means the same thing everywhere.
@@ -23,19 +46,13 @@ export async function lookupSubscription(
   email: string,
   subscriptionId: string,
 ): Promise<SubscriptionLookup> {
-  const snapshot = await db
-    .collection("subscriptions")
-    .where("email", "==", email)
-    .where("subscriptionId", "==", subscriptionId)
-    .limit(1)
-    .get();
-
-  if (snapshot.empty) {
-    logger.warn("Subscription not found", { email, subscriptionId });
+  // Never logged below: email and id together are the login.
+  const data = await findSubscription(email, subscriptionId);
+  if (!data) {
+    logger.warn("Subscription not found");
     return { isValid: false, message: "Subscription not found" };
   }
 
-  const data = snapshot.docs[0].data();
   if (data.refunded) return { isValid: false, message: "refunded" };
   const expiresAt = data.expiresAt?.toDate?.();
 
@@ -43,12 +60,12 @@ export async function lookupSubscription(
   // writing. Reading through it threw, and the caller — a customer who just
   // paid and is being retried every couple of seconds — got a 500 each time.
   if (!expiresAt) {
-    logger.warn("Subscription has no expiry yet", { email, subscriptionId });
+    logger.warn("Subscription has no expiry yet");
     return { isValid: false, message: "Subscription not found" };
   }
 
   if (new Date() > expiresAt) {
-    logger.warn("Subscription has expired", { email, expiresAt });
+    logger.warn("Subscription has expired", { expiresAt });
     return { isValid: false, message: "Subscription has expired" };
   }
 
@@ -126,7 +143,7 @@ export const verifySubscription = onCall({ cors: true }, async (request) => {
 
   try {
     const result = await lookupSubscription(email, subscriptionId);
-    if (result.isValid) logger.info("✅ Subscription verified", { email });
+    if (result.isValid) logger.info("✅ Subscription verified");
     return result;
   } catch (error: any) {
     logger.error("Error verifying subscription", { error: error.message });
