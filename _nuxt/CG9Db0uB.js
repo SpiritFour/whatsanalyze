@@ -1,0 +1,1 @@
+import{W as e,p as t}from"./CfdpfdXy.js";import{t as n}from"./BMOI8ff0.js";var r={__name:`how-to-export-your-instagram-chat`,setup(r){return(r,i)=>(e(),t(n,{messenger:`instagram`}))}};export{r as default};
