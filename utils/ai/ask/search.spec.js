@@ -253,6 +253,16 @@ describe("pickExcerpts", () => {
     expect(tight.text.length).toBeLessThanOrEqual(200);
     expect(tight.ids).not.toContain(lisbon);
   });
+
+  it("counts the gaps between excerpts too, at every budget", () => {
+    // The server turns away a request even one character over.
+    const plan = classifyQuestion("When did we have coffee?", index);
+    const sent = new Set(messages.map((_, i) => i).filter((i) => i % 2));
+    for (let maxChars = 40; maxChars < 1_500; maxChars++) {
+      const { text } = pickExcerpts(messages, plan, index, { maxChars, sent });
+      expect(text.length).toBeLessThanOrEqual(maxChars);
+    }
+  });
 });
 
 describe("askChat", () => {
