@@ -2177,6 +2177,12 @@ export default {
       "Dein Grafiktreiber konnte die KI auf dem Gerät nicht starten. Ein Neustart des Browsers kann helfen – die Cloud-KI funktioniert sofort.",
     localUnsupportedStorage:
       "Die KI auf dem Gerät braucht etwa {gb} GB freien Speicherplatz, und so viel ist auf diesem Gerät gerade nicht frei. Schaff Platz oder nutz die Cloud-KI.",
+    fallbackSends:
+      "Die KI auf dem Gerät hat nichts aus deinem Chat verschickt. Wenn du auf diesen Button tippst, verlassen Nachrichten aus deinem Chat dein Gerät und gehen an unsere Cloud-KI (Anthropic oder OpenAI).",
+    localRetry: "Auf diesem Gerät nochmal versuchen",
+    computerText:
+      "Soll es lieber privat bleiben? Versuch es an einem Laptop oder Computer. Dort öffnest du WhatsAnalyze und lädst deinen Chat noch einmal. Nötig sind ein aktueller Chrome, Edge oder Safari, etwa 1,5 GB freier Speicher und ein leistungsfähiger Grafikchip. Es klappt also nicht auf jedem Computer.",
+    computerLink: "Link an meinen Computer schicken",
     fallbackPreview: "Stattdessen die kostenlose Cloud-Vorschau testen",
     fallbackCloud: "Stattdessen in der Cloud analysieren",
     dataUseCloud: "Stattdessen die Cloud-KI nutzen",

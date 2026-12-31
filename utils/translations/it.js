@@ -1748,6 +1748,12 @@ export default {
       "Il driver grafico non è riuscito ad avviare l'IA locale. Riavviare il browser può aiutare; l'IA nel cloud funziona subito.",
     localUnsupportedStorage:
       "L'IA locale richiede circa {gb} GB di spazio libero, che al momento questo dispositivo non ha. Libera spazio oppure usa l'IA nel cloud.",
+    fallbackSends:
+      "L'IA locale non ha inviato nulla della tua chat. Se tocchi questo pulsante, alcuni messaggi della tua chat lasciano il dispositivo e vanno alla nostra IA nel cloud (Anthropic o OpenAI).",
+    localRetry: "Riprova su questo dispositivo",
+    computerText:
+      "Preferisci che resti privata? Prova su un portatile o un computer. Dovrai aprire lì WhatsAnalyze e caricare di nuovo la chat. Servono una versione recente di Chrome, Edge o Safari, circa 1,5 GB liberi e un buon chip grafico, quindi non funziona su tutti i computer.",
+    computerLink: "Invia il link al mio computer",
     fallbackPreview: "Prova invece l'anteprima gratuita nel cloud",
     fallbackCloud: "Analizza invece nel cloud",
     dataUseCloud: "Usa invece l'IA nel cloud",
