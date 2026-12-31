@@ -123,3 +123,50 @@ test("the 30px header chart keeps all 18 squares sharp at 1x", async ({
     }),
   );
 });
+
+test("the header keeps its type and positions across layouts @mobile @ios", async ({
+  page,
+  isMobile,
+}) => {
+  // This includes three client navigations and three full page loads.
+  if (isMobile) test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const header = page.locator(".site-header");
+  const nav = header.locator(
+    isMobile
+      ? ".site-header__mobile"
+      : ".site-header__nav[aria-label='Products']",
+  );
+  async function measure(current) {
+    if (isMobile) await header.locator(".site-header__burger").click();
+    await expect(
+      nav.locator("[data-product][aria-current=page]"),
+    ).toHaveAttribute("data-product", current);
+    return header
+      .locator(
+        ".site-header__inner, .site-header__logo, .site-header__wordmark, .language-switcher, [data-product]:visible, [data-product]:visible svg",
+      )
+      .evaluateAll((elements) =>
+        elements.map((el) => {
+          const { fontFamily, fontSize, lineHeight } = getComputedStyle(el);
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return { fontFamily, fontSize, lineHeight, x, y, width, height };
+        }),
+      );
+  }
+
+  await page.goto("/fr/");
+  const initial = await measure("analyzer");
+  for (const product of ["wrapped", "tools", "analyzer"]) {
+    const link = nav.locator(`[data-product="${product}"]`);
+    const destination = await link.getAttribute("href");
+    await link.click();
+    await page.waitForURL(destination);
+    if (isMobile) await nav.waitFor({ state: "hidden" });
+    expect(await measure(product)).toEqual(initial);
+  }
+  for (const product of ["wrapped", "tools"]) {
+    await page.goto(`/fr/${product}/`);
+    expect(await measure(product)).toEqual(initial);
+  }
+});

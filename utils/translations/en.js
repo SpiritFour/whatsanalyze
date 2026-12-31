@@ -1382,6 +1382,8 @@ export default {
     toolViewerTitle: "Chat Viewer & Search",
     toolViewerText:
       "Open an exported chat and read it like in the app. Search it, filter by person or date and jump to any day.",
+    previousTool: "Previous tool ({group})",
+    nextTool: "Next tool ({group})",
     openTool: "Open Tool",
     comingSoon: "Coming Soon",
     sectionPillarsEyebrow: "Private By Design",

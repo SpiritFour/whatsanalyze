@@ -1003,6 +1003,8 @@ export default {
     toolViewerTitle: "Leitor e pesquisa de conversas",
     toolViewerText:
       "Abra uma conversa exportada e leia como no app. Pesquise, filtre por pessoa ou data e vá para qualquer dia.",
+    previousTool: "Ferramenta anterior ({group})",
+    nextTool: "Próxima ferramenta ({group})",
     openTool: "Abrir ferramenta",
     comingSoon: "Em breve",
     sectionPillarsEyebrow: "Privacidade por padrão",

@@ -1362,6 +1362,8 @@ export default {
     toolViewerTitle: "채팅 뷰어 및 검색",
     toolViewerText:
       "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
+    previousTool: "이전 도구 ({group})",
+    nextTool: "다음 도구 ({group})",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",

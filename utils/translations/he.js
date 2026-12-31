@@ -1332,6 +1332,8 @@ export default {
     toolViewerTitle: "צפייה וחיפוש בצ'אט",
     toolViewerText:
       "פתחו צ'אט שיוצא וקראו אותו כמו באפליקציה. חפשו בו, סננו לפי אדם או תאריך וקפצו לכל יום.",
+    previousTool: "הכלי הקודם ({group})",
+    nextTool: "הכלי הבא ({group})",
     openTool: "פתיחת הכלי",
     comingSoon: "בקרוב",
     sectionPillarsEyebrow: "פרטיות מובנית",
