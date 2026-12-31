@@ -876,6 +876,7 @@ export default {
     "Caricamento dei tuoi <span>immagini</span>, <span>video</span> e <span>documenti</span>",
   downloadFreePreviewPDF: "Scarica <b>anteprima gratuita</b> PDF",
   downloadFullChatPDF: "Scarica <b>l'intera chat</b> in PDF",
+  downloadExcerptPDF: "Scarica l'<b>estratto</b> in PDF",
   popupTitle: "Sblocca il PDF completo",
   popupSubtitle: "Abbonati per tutte le chat, o paga una volta per questa.",
   popupInfo:

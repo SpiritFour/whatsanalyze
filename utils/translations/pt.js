@@ -878,6 +878,7 @@ export default {
     "Carregando suas <span>imagens</span>, <span>vídeos</span> e <span>documentos</span>",
   downloadFreePreviewPDF: "Baixar <b>prévia gratuita</b> do PDF",
   downloadFullChatPDF: "Baixar <b>PDF completo</b> do chat",
+  downloadExcerptPDF: "Baixar <b>trecho</b> em PDF",
   popupTitle: "Desbloqueie o PDF completo",
   popupSubtitle: "Assine para todas as conversas, ou pague uma vez por esta.",
   popupInfo:

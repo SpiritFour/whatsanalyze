@@ -1304,6 +1304,7 @@ export default {
     "Wir laden deine <span>Bilder</span>, <span>Videos</span> und <span>Dokumente</span>",
   downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
   downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
+  downloadExcerptPDF: "<b>Auszug</b> als PDF herunterladen",
   popupTitle: "Vollständiges PDF freischalten",
   popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
   popupInfo:

@@ -1232,6 +1232,7 @@ export default {
     "טוענים את ה<span>תמונות</span>, <span>הסרטונים</span> וה<span>מסמכים</span> שלכם",
   downloadFreePreviewPDF: "הורידו <b>תצוגה מקדימה חינמית</b> של PDF",
   downloadFullChatPDF: "הורידו את <b>הצ'אט המלא</b> כ-PDF",
+  downloadExcerptPDF: "הורידו את <b>הקטע</b> כ-PDF",
   popupTitle: "פתחו את ה-PDF המלא",
   popupSubtitle: "הירשמו לכל צ'אט, או שלמו פעם אחת עבור הצ'אט הזה.",
   popupInfo: "תשלום מאובטח דרך Stripe. ה-PDF יורד ברגע שהתשלום מאושר.",

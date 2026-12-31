@@ -892,6 +892,7 @@ export default {
     "Chargement de vos <span>images</span>, <span>vidéos</span> et <span>documents</span>",
   downloadFreePreviewPDF: "Télécharger un <b>aperçu gratuit</b> du PDF",
   downloadFullChatPDF: "Télécharger le <b>PDF complet</b> de la conversation",
+  downloadExcerptPDF: "Télécharger l'<b>extrait</b> en PDF",
   popupTitle: "Débloquer le PDF complet",
   popupSubtitle:
     "Abonnez-vous pour toutes vos discussions, ou payez une fois pour celle-ci.",

@@ -93,6 +93,7 @@ const COURT_CSS = `
 /* ---------- cover ---------- */
 .c-title { font-size: 20pt; font-weight: 700; line-height: 8mm; }
 .c-subtitle { font-size: 10.5pt; line-height: 5mm; padding-top: 0.5mm; }
+.c-range { font-size: 12pt; font-weight: 700; line-height: 6mm; padding-top: 1mm; }
 .c-note {
   font-size: 8.5pt; line-height: 4mm; color: ${GRAY.muted};
   padding-bottom: 1.5mm; border-bottom: 0.6mm solid #000; margin-bottom: 7mm;
@@ -367,6 +368,7 @@ export async function renderCourtPdf(
     //   ----- COVER PAGE
     let html = courtBlock(
       `<div class="c-title">${words(t(excerpt ? "titleExcerpt" : "title"))}</div>
+       ${extent ? `<div class="c-range">${words(t("rangeLine", extent))}</div>` : ""}
        <div class="c-subtitle">${words(t(excerpt ? "subtitleExcerpt" : "subtitle"))}</div>
        <div class="c-note">${words(t("note"))}</div>`,
       { breakBefore: true },

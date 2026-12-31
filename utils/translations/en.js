@@ -1279,6 +1279,7 @@ export default {
     "Loading your <span>images</span>, <span>videos</span> and <span>documents</span>",
   downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
   downloadFullChatPDF: "Download <b>full chat</b> PDF",
+  downloadExcerptPDF: "Download <b>excerpt</b> as PDF",
   popupTitle: "Unlock the full PDF",
   popupSubtitle: "Subscribe for every chat, or pay once for this one.",
   popupInfo:

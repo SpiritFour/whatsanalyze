@@ -18,6 +18,7 @@ export default {
 
   title: "ABSCHRIFT EINES WHATSAPP-CHATS",
   titleExcerpt: "AUSZUG AUS EINEM WHATSAPP-CHAT",
+  rangeLine: "{from} bis {to} · Nachrichten {first} bis {last} von {total}",
   subtitle: "Wortgetreue Abschrift eines WhatsApp-Chat-Exports",
   subtitleExcerpt:
     "Wortgetreue Abschrift eines Teils eines WhatsApp-Chat-Exports, nicht des vollständigen Chats",

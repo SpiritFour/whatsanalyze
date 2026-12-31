@@ -1276,6 +1276,7 @@ export default {
     "आपकी <span>तस्वीरें</span>, <span>वीडियो</span> और <span>दस्तावेज़</span> लोड हो रहे हैं",
   downloadFreePreviewPDF: "<b>मुफ़्त झलक</b> PDF डाउनलोड करें",
   downloadFullChatPDF: "<b>पूरी चैट</b> PDF डाउनलोड करें",
+  downloadExcerptPDF: "<b>चुना हुआ अंश</b> PDF में डाउनलोड करें",
   popupTitle: "पूरी PDF अनलॉक करें",
   popupSubtitle:
     "हर चैट के लिए सब्सक्राइब करें, या इस एक चैट के लिए एक बार भुगतान करें।",

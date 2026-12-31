@@ -396,7 +396,7 @@
             "
           >
             <IconDownload />
-            <span v-html="$t('downloadFullChatPDF')"></span>
+            <span v-html="$t(fullPdfLabel)"></span>
           </UiButton>
 
           <UiDialog v-model="showDownloadPopup" width="550">
@@ -740,7 +740,7 @@
               "
             >
               <IconDownload />
-              <span v-html="$t('downloadFullChatPDF')"></span>
+              <span v-html="$t(fullPdfLabel)"></span>
             </UiButton>
             <p class="pricing-card__price">
               {{ oneTimePrice }}
@@ -957,6 +957,12 @@ export default {
     };
   },
   computed: {
+    /** What the paid button gives: with a period chosen, not the full chat. */
+    fullPdfLabel() {
+      return this.court && this.courtPeriod
+        ? "downloadExcerptPDF"
+        : "downloadFullChatPDF";
+    },
     statusText() {
       if (this.phase === "charts") return this.$t("pdfStatusCharts");
       if (this.progress >= 100) return this.$t("pdfAssembling");

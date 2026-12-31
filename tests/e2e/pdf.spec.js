@@ -948,6 +948,10 @@ test.describe("the court evidence PDF", () => {
     expect(text).toContain("AUSZUGAUSEINEMWHATSAPP-CHAT");
     expect(text).toContain("27.September2020bis16.Dezember2020");
     expect(text).toContain("230bis441von537");
+    // Period and messages also stand right under the title.
+    expect(text).toMatch(
+      /AUSZUGAUSEINEMWHATSAPP-CHAT27\.September2020bis16\.Dezember2020·Nachrichten230bis441von537/,
+    );
     expect(text).toContain("229frühereNachrichtensindnichtTeildiesesAuszugs.");
     expect(text).toContain("96spätereNachrichtensindnichtTeildiesesAuszugs.");
     expect(text).toContain("UNVERÄNDERTEWIEDERGABE");

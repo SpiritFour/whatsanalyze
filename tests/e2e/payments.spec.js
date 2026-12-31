@@ -20,11 +20,11 @@ const {
 const { WRAPPED_PAYWALL_ENABLED } = require("../../config/wrapped.js");
 
 /** Walk through the paywall the way a buyer does, up to leaving for Stripe. */
-const startOneTimeCheckout = async (page) => {
-  await page
-    .getByRole("button", { name: "Download full chat PDF" })
-    .first()
-    .click();
+const startOneTimeCheckout = async (
+  page,
+  button = "Download full chat PDF",
+) => {
+  await page.getByRole("button", { name: button }).first().click();
   await page.getByRole("button", { name: "Buy Now" }).click();
   await page.waitForURL("https://checkout.stripe.test/**");
 };
@@ -253,7 +253,11 @@ test.describe("buying the full PDF once", () => {
     await page.locator('input[name="court-part"][value="true"]').check();
     await page.locator('input[name="court-from"]').fill("2020-09-27");
     await page.locator('input[name="court-to"]').fill("2020-12-16");
-    await startOneTimeCheckout(page);
+    // The button says what it gives.
+    await expect(
+      page.getByRole("button", { name: "Download full chat PDF" }),
+    ).toHaveCount(0);
+    await startOneTimeCheckout(page, "Download excerpt as PDF");
 
     const downloadPromise = page.waitForEvent("download");
     await page.goto(

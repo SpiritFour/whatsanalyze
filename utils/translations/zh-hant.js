@@ -1192,6 +1192,7 @@ export default {
     "正在載入你的<span>圖片</span>、<span>影片</span>和<span>文件</span>",
   downloadFreePreviewPDF: "下載<b>免費預覽</b> PDF",
   downloadFullChatPDF: "下載<b>完整聊天</b> PDF",
+  downloadExcerptPDF: "下載<b>節錄</b> PDF",
   popupTitle: "解鎖完整 PDF",
   popupSubtitle: "訂閱即可用於每個聊天，或只為這一個聊天一次付費。",
   popupInfo: "透過 Stripe 安全結帳。付款確認後，PDF 會立即下載。",

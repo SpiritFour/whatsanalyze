@@ -27,6 +27,8 @@ export default {
   // Cover.
   title: "WHATSAPP CHAT TRANSCRIPT",
   titleExcerpt: "EXCERPT FROM A WHATSAPP CHAT",
+  // Right under the title, so nobody has to look for it in the table.
+  rangeLine: "{from} to {to} · messages {first} to {last} of {total}",
   subtitle: "Evidence copy — verbatim transcript of a WhatsApp chat export",
   subtitleExcerpt:
     "Evidence copy — verbatim transcript of part of a WhatsApp chat export, not the complete chat",

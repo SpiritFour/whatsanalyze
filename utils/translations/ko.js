@@ -1262,6 +1262,7 @@ export default {
     "<span>이미지</span>, <span>동영상</span>, <span>문서</span>를 불러오는 중이에요",
   downloadFreePreviewPDF: "<b>무료 미리 보기</b> PDF 다운로드",
   downloadFullChatPDF: "<b>전체 채팅</b> PDF 다운로드",
+  downloadExcerptPDF: "<b>발췌본</b> PDF 다운로드",
   popupTitle: "전체 PDF 잠금 해제",
   popupSubtitle: "모든 채팅을 위해 구독하거나, 이 채팅만 한 번 결제하세요.",
   popupInfo:

@@ -1280,6 +1280,7 @@ export default {
     "<span>画像</span>、<span>動画</span>、<span>ドキュメント</span>を読み込んでいます",
   downloadFreePreviewPDF: "<b>無料プレビュー</b>のPDFをダウンロード",
   downloadFullChatPDF: "<b>チャット全体</b>のPDFをダウンロード",
+  downloadExcerptPDF: "<b>抜粋</b>をPDFでダウンロード",
   popupTitle: "PDFの全体をロック解除",
   popupSubtitle:
     "すべてのチャットに使えるサブスクリプション、またはこのチャットだけの一回払いを選べます。",
