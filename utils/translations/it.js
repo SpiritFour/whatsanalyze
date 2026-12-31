@@ -2334,15 +2334,10 @@ export default {
     step3Text:
       "Verifica l'anteprima cronologica e scarica il documento PDF impaginato per l'avvocato o il giudice.",
     stepsGuideLink: "Guida dettagliata all'esportazione di WhatsApp",
-    quotesTitle: "Cosa dicono i nostri utenti",
-    quote1Text:
-      "Ho usato il PDF come prova in un caso di molestie. La cronologia chiara di messaggi e chiamate ha reso facile il lavoro del mio avvocato.",
-    quote2Text:
-      "Dovevamo dimostrare che il nostro matrimonio è reale: messaggi quotidiani per anni. L'esportazione diceva più di qualsiasi certificato.",
     faqTitle: "Domande frequenti",
     faq1Q: "Il PDF generato è utilizzabile come prova in tribunale?",
     faq1A:
-      "Sì, una trascrizione cronologica completa corredata di data, ora e mittenti costituisce un documento scritto idoneo a supportare le proprie tesi probatorie.",
+      "Lo decide il tribunale. I requisiti variano a seconda del tribunale e del Paese, quindi chiedi sempre conferma al tuo avvocato. Il PDF riporta i messaggi in ordine e mostra chi ha scritto cosa e quando.",
     faq2Q: "I miei messaggi vengono salvati da WhatsAnalyze?",
     faq2A:
       "No. Tutto viene elaborato localmente nella memoria del browser. Nessun dato viene conservato o trasmesso all'esterno.",
@@ -2363,8 +2358,6 @@ export default {
     ctaNote: "100% sicuro nel browser · Nessun account · Anteprima gratuita",
     disclaimer:
       "WhatsAnalyze è un progetto indipendente e open source e non è collegato a WhatsApp o Meta.",
-    quote2Attribution: "Utente di WhatsAnalyze, colloquio per il visto",
-    quote1Attribution: "Utente di WhatsAnalyze, caso di molestie",
     caseLinkText: "Scopri di più",
     case4Text:
       "Gli accordi verbali spesso vivono nelle chat. Trasformali in un documento da consegnare.",

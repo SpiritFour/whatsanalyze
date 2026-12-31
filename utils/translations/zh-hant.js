@@ -487,7 +487,7 @@ export default {
       "封面頁會為你的匯出檔和每個附件產生指紋，任何人都可以核對內容未被更動。",
     casesEyebrow: "為嚴肅情境而設計",
     casesTitle: "當聊天成為證據。",
-    casesText: "已經有用戶在實際的訴訟程序中提交過 WhatsAnalyze 製作的 PDF。",
+    casesText: "PDF 會依序列出每則訊息，並附上傳送者和時間。",
     case1Title: "騷擾與威脅",
     case1Text: "記錄反覆出現的訊息和來電，用於申請保護令或提出刑事告訴。",
     case2Title: "離婚與監護權",
@@ -511,17 +511,10 @@ export default {
     step3Title: "下載 PDF",
     step3Text: "免費預覽文件，並將完整聊天下載為 PDF。",
     stepsGuideLink: "逐步匯出指南",
-    quotesTitle: "已用於實際案件。",
-    quote1Text:
-      "我把這份 PDF 當作騷擾案的證據。訊息和通話清楚的時間線，讓我的律師很容易處理。",
-    quote1Attribution: "WhatsAnalyze 用戶，騷擾案件",
-    quote2Text:
-      "我們必須證明我們的婚姻是真實的 — 多年來每天的訊息。匯出的內容比任何證書都更有說服力。",
-    quote2Attribution: "WhatsAnalyze 用戶，簽證面談",
     faqTitle: "問題與解答。",
     faq1Q: "法院會接受這份 PDF 嗎？",
     faq1A:
-      "已有用戶在騷擾、家事和簽證程序中成功提交 WhatsAnalyze 匯出檔。各法院和各國的要求不同，請務必先與你的律師確認。這份匯出檔保留了法院通常會要求的資訊：誰在何時說了什麼。",
+      "這由法院決定。各法院和各國的要求不同，請務必先與你的律師確認。這份 PDF 會依序列出你的訊息，顯示誰在何時寫了什麼。",
     faq2Q: "截圖不夠嗎？",
     faq2A:
       "截圖難以閱讀，容易脫離脈絡，而且要排列整理很麻煩。一份依時間排序、標明發送者與時間戳記的文件，對律師和法官來說要容易審閱得多。",

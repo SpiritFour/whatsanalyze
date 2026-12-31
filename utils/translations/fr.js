@@ -2366,15 +2366,10 @@ export default {
     step3Text:
       "Vérifiez l'aperçu chronologique et téléchargez votre dossier PDF prêt à être remis à votre avocat ou au juge.",
     stepsGuideLink: "Guide détaillé d'exportation WhatsApp",
-    quotesTitle: "Témoignages d'utilisateurs",
-    quote1Text:
-      "J'ai utilisé le PDF comme preuve dans une affaire de harcèlement. La chronologie claire des messages et des appels a facilité le travail de mon avocat.",
-    quote2Text:
-      "Nous devions prouver que notre mariage est réel : des messages quotidiens pendant des années. L'export en disait plus que n'importe quel certificat.",
     faqTitle: "Foire aux questions",
     faq1Q: "Le document PDF est-il recevable en justice ?",
     faq1A:
-      "Oui, les transcriptions chronologiques complètes avec horodatages et expéditeurs constituent des pièces écrites valables et reconnues pour étayer vos déclarations.",
+      "C'est au tribunal d'en décider. Les exigences varient selon le tribunal et le pays : vérifiez toujours auprès de votre avocat. Le PDF présente vos messages dans l'ordre et indique qui a écrit quoi, et quand.",
     faq2Q: "Mes messages sont-ils conservés par WhatsAnalyze ?",
     faq2A:
       "Non. Tout est exécuté localement dans la mémoire de votre navigateur. Rien n'est stocké ni transmis à distance.",
@@ -2396,8 +2391,6 @@ export default {
       "100 % confidentiel dans votre navigateur · Sans compte · Aperçu gratuit",
     disclaimer:
       "WhatsAnalyze est un projet indépendant et open source, sans lien avec WhatsApp ou Meta.",
-    quote2Attribution: "Utilisateur de WhatsAnalyze, entretien de visa",
-    quote1Attribution: "Utilisateur de WhatsAnalyze, affaire de harcèlement",
     caseLinkText: "En savoir plus",
     case4Text:
       "Les accords verbaux vivent souvent dans les chats. Transformez-les en un document que vous pouvez remettre.",

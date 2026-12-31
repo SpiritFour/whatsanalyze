@@ -522,8 +522,7 @@ export default {
       "La portada incluye la huella de tu archivo de exportación y de cada adjunto, para que cualquiera compruebe que nada se ha modificado.",
     casesEyebrow: "Hecho para situaciones serias",
     casesTitle: "Cuando un chat se convierte en prueba.",
-    casesText:
-      "Usuarios ya han presentado PDFs de WhatsAnalyze en procedimientos reales.",
+    casesText: "El PDF pone cada mensaje en orden, con su remitente y su hora.",
     case1Title: "Acoso y amenazas",
     case1Text:
       "Documenta mensajes y llamadas repetidas para una orden de protección o una denuncia.",
@@ -552,17 +551,10 @@ export default {
     step3Text:
       "Vista previa gratuita del documento y descarga del chat completo en PDF.",
     stepsGuideLink: "Guía de exportación paso a paso",
-    quotesTitle: "Ya usado en casos reales.",
-    quote1Text:
-      "Usé el PDF como prueba en un caso de acoso. La línea de tiempo clara de mensajes y llamadas hizo fácil el trabajo de mi abogado.",
-    quote1Attribution: "Usuario de WhatsAnalyze, caso de acoso",
-    quote2Text:
-      "Tuvimos que demostrar que nuestro matrimonio es real: mensajes diarios durante años. La exportación dijo más que cualquier certificado.",
-    quote2Attribution: "Usuario de WhatsAnalyze, entrevista de visado",
     faqTitle: "Preguntas, respondidas.",
     faq1Q: "¿Un juzgado aceptará este PDF?",
     faq1A:
-      "Usuarios han presentado exportaciones de WhatsAnalyze con éxito en procedimientos de acoso, familia y visados. Los requisitos varían según el juzgado y el país, así que confírmalo siempre con tu abogado. La exportación conserva lo que los tribunales suelen pedir: quién escribió qué y cuándo.",
+      "Eso lo decide el juzgado. Los requisitos varían según el juzgado y el país, así que confírmalo siempre con tu abogado. El PDF muestra tus mensajes en orden, con quién escribió qué y cuándo.",
     faq2Q: "¿No bastan las capturas de pantalla?",
     faq2A:
       "Las capturas son difíciles de leer, fáciles de sacar de contexto y tediosas de ordenar. Un único documento cronológico con remitentes y marcas de tiempo es mucho más fácil de revisar para abogados y jueces.",

@@ -519,8 +519,7 @@ export default {
       "The cover page fingerprints your export file and every attachment, so anyone can check that nothing was changed.",
     casesEyebrow: "Built for serious situations",
     casesTitle: "When a chat becomes evidence.",
-    casesText:
-      "Users have already submitted WhatsAnalyze PDFs in real proceedings.",
+    casesText: "The PDF puts every message in order, with its sender and time.",
     case1Title: "Harassment and threats",
     case1Text:
       "Document repeated messages and calls for a restraining order or criminal complaint.",
@@ -549,17 +548,10 @@ export default {
     step3Text:
       "Preview the document for free and download the complete chat as a PDF.",
     stepsGuideLink: "Step-by-step export guide",
-    quotesTitle: "Already used in real cases.",
-    quote1Text:
-      "I used the PDF as evidence in a harassment case. The clear timeline of messages and calls made it easy for my lawyer to work with.",
-    quote1Attribution: "WhatsAnalyze user, harassment case",
-    quote2Text:
-      "We had to show that our marriage is real — daily messages over years. The export said more than any certificate.",
-    quote2Attribution: "WhatsAnalyze user, visa interview",
     faqTitle: "Questions, answered.",
     faq1Q: "Will a court accept this PDF?",
     faq1A:
-      "Users have successfully submitted WhatsAnalyze exports in harassment, family, and visa proceedings. Requirements differ by court and country, so always confirm with your lawyer. The export preserves what courts typically ask for: who wrote what, and when.",
+      "That is up to the court. Requirements differ by court and country, so always confirm with your lawyer. The PDF lists your messages in order and shows who wrote what, and when.",
     faq2Q: "Aren't screenshots enough?",
     faq2A:
       "Screenshots are hard to read, easy to take out of context, and tedious to put in order. A single chronological document with senders and timestamps is far easier for lawyers and judges to review.",

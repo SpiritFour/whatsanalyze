@@ -30,7 +30,7 @@ All tools pages are indexable, carry per-locale SEO meta and JSON-LD, and are cr
 - `LandingSection` — themed section (`light`/`white`/`dark`) with scroll reveal
 - `LandingCards` — feature/use-case card grid (cards can be links)
 - `LandingSteps` — numbered 3-step explainer
-- `LandingQuotes` — testimonial cards
+- `LandingQuotes` — quote cards (the press quotes on the home page)
 - `LandingFaq` — `<details>`-based FAQ
 - `LandingCta` — final dark CTA with note + legal disclaimer
 - `LandingButton` — pill CTA button
@@ -86,9 +86,9 @@ Ranked by expected search volume × conversion fit:
 
 ## Open items before/after launch
 
-- [ ] Testimonials on `/court-evidence` are anonymized paraphrases of real
-      customer reports — replace with verified, attributable quotes if
-      possible.
+- [x] The testimonials on `/tools/court-evidence` were paraphrases, not
+      literal quotes, and are removed. Add customer quotes only when they are
+      literal and we have the original and permission.
 - [ ] Consider a real (blurred) PDF screenshot for the hero once the mockup
       has been validated.
 - [ ] Track conversions per landing page (gtag events on the CTA buttons).

@@ -526,7 +526,7 @@ export default {
     casesEyebrow: "Für ernste Situationen gebaut",
     casesTitle: "Wenn ein Chat zum Beweis wird.",
     casesText:
-      "Nutzer:innen haben WhatsAnalyze-PDFs bereits in echten Verfahren eingereicht.",
+      "Das PDF bringt jede Nachricht in die richtige Reihenfolge, mit Absender und Uhrzeit.",
     case1Title: "Belästigung und Drohungen",
     case1Text:
       "Dokumentiere wiederholte Nachrichten und Anrufe – für eine Gewaltschutzanordnung oder Anzeige.",
@@ -555,17 +555,10 @@ export default {
     step3Text:
       "Sieh dir das Dokument kostenlos in der Vorschau an und lade den kompletten Chat als PDF.",
     stepsGuideLink: "Ausführliche Export-Anleitung",
-    quotesTitle: "Schon in echten Verfahren verwendet.",
-    quote1Text:
-      "Ich habe das PDF als Beweis in einem Belästigungsfall verwendet. Mit der klaren Zeitleiste aus Nachrichten und Anrufen konnte meine Anwältin sofort arbeiten.",
-    quote1Attribution: "WhatsAnalyze-Nutzerin, Belästigungsfall",
-    quote2Text:
-      "Wir mussten zeigen, dass unsere Ehe echt ist – tägliche Nachrichten über Jahre. Der Export hat mehr gesagt als jede Urkunde.",
-    quote2Attribution: "WhatsAnalyze-Nutzer, Visumstermin",
     faqTitle: "Fragen, beantwortet.",
     faq1Q: "Akzeptiert ein Gericht dieses PDF?",
     faq1A:
-      "Nutzer:innen haben WhatsAnalyze-Exporte bereits erfolgreich in Belästigungs-, Familien- und Visumsverfahren eingereicht. Die Anforderungen unterscheiden sich je nach Gericht und Land – kläre das immer mit deiner Anwältin oder deinem Anwalt. Der Export enthält, was Gerichte typischerweise verlangen: wer wann was geschrieben hat.",
+      "Das entscheidet das Gericht. Die Anforderungen unterscheiden sich je nach Gericht und Land – kläre das immer mit deiner Anwältin oder deinem Anwalt. Das PDF listet deine Nachrichten der Reihe nach auf und zeigt, wer wann was geschrieben hat.",
     faq2Q: "Reichen Screenshots nicht aus?",
     faq2A:
       "Screenshots sind schwer zu lesen, leicht aus dem Zusammenhang zu reißen und mühsam zu ordnen. Ein einziges chronologisches Dokument mit Absendern und Zeitstempeln ist für Anwälte und Richter deutlich einfacher zu prüfen.",

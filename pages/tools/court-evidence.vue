@@ -100,11 +100,7 @@
       </p>
     </LandingSection>
 
-    <LandingSection theme="white" :title="t('courtEvidence.quotesTitle')">
-      <LandingQuotes :quotes="quotes" />
-    </LandingSection>
-
-    <LandingSection theme="light" :title="t('courtEvidence.faqTitle')">
+    <LandingSection theme="white" :title="t('courtEvidence.faqTitle')">
       <LandingFaq :items="faq" />
     </LandingSection>
 
@@ -244,13 +240,6 @@ export default {
       })),
     );
 
-    const quotes = computed(() =>
-      [1, 2].map((i) => ({
-        text: t(`courtEvidence.quote${i}Text`),
-        attribution: t(`courtEvidence.quote${i}Attribution`),
-      })),
-    );
-
     // The last crumb is the tool's name from the shared catalogue
     // (composables/useSiteNav.ts), the same string the /tools index, the footer
     // and the header use. Each page used to name itself differently here.
@@ -268,7 +257,6 @@ export default {
       docFeatures,
       useCases,
       steps,
-      quotes,
       faq,
       courtPdf: ref(null),
       trackBottomCta,
