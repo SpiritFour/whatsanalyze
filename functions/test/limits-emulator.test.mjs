@@ -150,3 +150,40 @@ local("nobody can queue reminder mails from outside", async () => {
   );
   assert.equal(res.status, 403);
 });
+
+local("a login can start its days at the first use", async () => {
+  const add = async (fields) => {
+    const subscriptionId = `sub_${randomUUID()}`;
+    const ref = db.collection("subscriptions").doc(randomUUID());
+    await ref.set({ email: "max@example.com", subscriptionId, ...fields });
+    return { ref, use: (email) => lookupSubscription(email, subscriptionId) };
+  };
+  const right = "max@example.com";
+  const login = await add({ daysFromFirstUse: 14 });
+  const unused = await add({ daysFromFirstUse: 14 });
+
+  // A wrong email is no use.
+  assert.equal((await login.use("eve@example.com")).isValid, false);
+  assert.equal((await login.ref.get()).get("expiresAt"), undefined);
+
+  const before = Date.now();
+  const uses = await Promise.all([login.use(right), login.use(right)]);
+  uses.push(await login.use(right));
+  const [end, ...others] = uses.map((use) => use.expiresAt);
+  assert.ok(uses.every((use) => use.isValid && use.plan === "pro"));
+  assert.deepEqual(others, [end, end]);
+  const days = (Date.parse(end) - before) / 86_400_000;
+  assert.ok(days >= 14 && days < 14.001, `${days} days`);
+  assert.equal((await unused.ref.get()).get("expiresAt"), undefined);
+
+  // Over, or switched off before anyone used it: it doesn't start again.
+  for (const { ref, use } of [login, unused]) {
+    await ref.update({ expiresAt: new Date(Date.now() - 1000) });
+    assert.match((await use(right)).message, /expired/);
+  }
+
+  // A payment whose webhook hasn't written the end yet still has to wait.
+  const paying = await add({});
+  assert.equal((await paying.use(right)).isValid, false);
+  assert.equal((await paying.ref.get()).get("expiresAt"), undefined);
+});

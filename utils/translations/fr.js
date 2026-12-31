@@ -753,8 +753,33 @@ export default {
       "Cela n'a pas fonctionné. Réessayez ou envoyez votre rétractation par e-mail à {email}. Elle est tout aussi valable.",
     cancelNote:
       "Vous voulez seulement éviter le prochain paiement ? Résiliez alors votre abonnement. Vous gardez l'accès jusqu'à la fin de la période payée.",
-    cancelLink: "Voir votre abonnement",
     infoLink: "Lire les informations sur la rétractation",
+  },
+  cancellation: {
+    button: "Résilier vos contrats ici",
+    title: "Résilier votre contrat",
+    metaDescription:
+      "Résiliez WhatsAnalyze Pro ou Ultra en ligne, sans vous connecter. Vous recevez aussitôt une confirmation par e-mail.",
+    contractLabel: "Quel contrat voulez-vous résilier ?",
+    referenceLabel: "ID d'abonnement (facultatif)",
+    emailLabel: "Adresse e-mail",
+    emailHint:
+      "De préférence celle utilisée pour payer. La confirmation y est aussi envoyée.",
+    kindLabel: "Type de résiliation",
+    ordinary: "Résiliation ordinaire",
+    goodCause: "Résiliation extraordinaire pour motif grave",
+    reasonLabel: "Motif de la résiliation",
+    endLabel: "Quand le contrat doit-il prendre fin ?",
+    earliest: "Dès que possible",
+    onDate: "À une date précise",
+    dateLabel: "Date",
+    confirm: "résilier maintenant",
+    doneTitle: "Nous avons reçu votre résiliation",
+    doneText:
+      "Reçue le {time}. Nous envoyons la confirmation avec la date de fin à {email}.",
+    save: "Enregistrer la résiliation",
+    error:
+      "Cela n'a pas fonctionné. Réessayez ou envoyez votre résiliation par e-mail à {email}. Elle est tout aussi valable.",
   },
   checkoutConsent: {
     missing: "Veuillez cocher cette case pour continuer.",
@@ -932,6 +957,7 @@ export default {
     "Chargement de vos <span>images</span>, <span>vidéos</span> et <span>documents</span>",
   downloadFreePreviewPDF: "Télécharger un <b>aperçu gratuit</b> du PDF",
   downloadFullChatPDF: "Télécharger le <b>PDF complet</b> de la conversation",
+  downloadExcerptPDF: "Télécharger l'<b>extrait</b> en PDF",
   popupTitle: "Débloquer le PDF complet",
   popupSubtitle:
     "Abonnez-vous pour toutes vos discussions, ou payez une fois pour celle-ci.",
@@ -2356,6 +2382,24 @@ export default {
     ctaNote: "Gratuit sur votre appareil · Sans compte · Sans verdict",
     disclaimer:
       "WhatsAnalyze est indépendant et n'est pas affilié à WhatsApp ni à Meta. Une analyse par IA est un point de vue pour prendre du recul, pas une thérapie ni un conseil professionnel.",
+  },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "De quelle partie avez-vous besoin ?",
+    whole: "Toute la discussion",
+    period: "Une période",
+    tip: "Ajoutez quelques jours avant et après. Cela montre le contexte.",
+    count: "{count} messages",
+    countOne: "1 message",
+    pages: "{messages}, environ {pages} pages",
+    reversed: "Le premier jour est après le dernier.",
+    empty:
+      "Aucun message dans cette période. La discussion va du {from} au {to}.",
+    all: "Cette période couvre toute la discussion.",
+    excerptNote:
+      "Le document précise qu'il s'agit d'un extrait. Les numéros des messages sont ceux de la discussion complète.",
+    language: "Langue du document",
+    languageHint: "Les messages restent dans leur langue d'origine.",
   },
   courtEvidence: {
     videoLabel: "Comment une discussion WhatsApp devient un PDF numéroté",

@@ -396,7 +396,7 @@
             "
           >
             <IconDownload />
-            <span v-html="$t('downloadFullChatPDF')"></span>
+            <span v-html="$t(fullPdfLabel)"></span>
           </UiButton>
 
           <UiDialog v-model="showDownloadPopup" width="550">
@@ -748,7 +748,7 @@
               "
             >
               <IconDownload />
-              <span v-html="$t('downloadFullChatPDF')"></span>
+              <span v-html="$t(fullPdfLabel)"></span>
             </UiButton>
             <p class="pricing-card__price">
               {{ oneTimePrice }}
@@ -874,6 +874,7 @@ import { defaultPaper } from "~/utils/pdf/paperDefault";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import PdfAnalyticsCapture from "~/components/pdf/AnalyticsCapture.vue";
 import { resolveStyle } from "~/utils/pdf/chatDesign";
+import { courtFileName, courtLanguage } from "~/utils/courtDocument";
 import {
   formatExactTimestamp,
   formatFileSize,
@@ -893,12 +894,19 @@ export default {
     court: { type: Boolean, default: false },
     // the court transcript's paper: "a4" or "letter"
     courtPaper: { type: String, default: "a4" },
+    // the court transcript's language (utils/courtDocument)
+    courtLanguage: { type: String, default: "en" },
+    // an excerpt instead of the whole chat: utils/courtPeriod.js's selection.
+    // Access stays tied to the whole chat, which is what `chat` always is.
+    courtPeriod: { type: Object, default: null },
     // the chat as on a phone, as designed in the WhatsApp to PDF tool:
     // { options, title, labels(printed, total), locale, assets } — see
     // utils/pdf/chatPdf.ts. Without it (the analyzer) the same PDF is made in
     // its default look.
     chatView: { type: Object, default: null },
   },
+  // whether a PDF is being made: what it is made of can't change meanwhile
+  emits: ["building"],
   setup() {
     return {
       oneTimePurchase: useOneTimePurchase(),
@@ -957,6 +965,12 @@ export default {
     };
   },
   computed: {
+    /** What the paid button gives: with a period chosen, not the full chat. */
+    fullPdfLabel() {
+      return this.court && this.courtPeriod
+        ? "downloadExcerptPDF"
+        : "downloadFullChatPDF";
+    },
     statusText() {
       if (this.phase === "charts") return this.$t("pdfStatusCharts");
       if (this.progress >= 100) return this.$t("pdfAssembling");
@@ -1162,9 +1176,18 @@ export default {
       if (this.chatView) return "pdf_full_chat";
       return this.court ? "pdf_full_court" : "pdf_full";
     },
+    /** What the court transcript is made as, for noticing a change. */
+    courtDocument() {
+      const { from, to } = this.courtPeriod ?? {};
+      return [this.courtPaper, this.courtLanguage, from, to].join(" ");
+    },
     fileName() {
       if (this.court) {
-        return `WhatsAnalyze Court Transcript - ${String(this.ego).trim()}.pdf`;
+        return courtFileName({
+          language: this.courtLanguage,
+          name: String(this.ego).trim(),
+          period: this.courtPeriod,
+        });
       }
       // Named after the chat, like its cover: the other person or the group.
       const participants = Object.keys(toRaw(this.chat).personColorMap || {});
@@ -1199,8 +1222,9 @@ export default {
     printedNames() {
       return pdfPrintedNames(
         this.chat,
-        // the court transcript is in English
-        this.court ? "Person" : this.$t("person"),
+        this.court
+          ? courtLanguage(this.courtLanguage).t("person")
+          : this.$t("person"),
       );
     },
     /** The chat for the PDF's charts, with its people named as in the PDF. */
@@ -1235,6 +1259,13 @@ export default {
     },
   },
   watch: {
+    isLoading(building) {
+      this.$emit("building", building);
+    },
+    // Another court document: one made for saving earlier is stale.
+    courtDocument() {
+      this.releaseSave();
+    },
     // The buyer's status card says what this one does.
     statusText(status) {
       if (this.purchaseDelivery?.stage !== "building") return;
@@ -1742,6 +1773,8 @@ export default {
               source: toRaw(this.source),
               onProgress,
               paper: this.courtPaper,
+              language: this.courtLanguage,
+              period: this.courtPeriod,
             });
         if (blob) this.recordPdf(chat, view, isSample);
         return this.isUnmounted ? null : blob;
@@ -1764,7 +1797,9 @@ export default {
             view.options,
             Object.keys(chat.personColorMap || {}),
           )
-        : messages;
+        : this.courtPeriod
+          ? messages.slice(this.courtPeriod.first, this.courtPeriod.last + 1)
+          : messages;
       const day = (message) => (message ? +new Date(message.date) : null);
       const tool = !this.court
         ? "pdf"
@@ -1829,7 +1864,13 @@ export default {
               analysis: printed.analysis,
             }
           : undefined,
-        { where: this.pdfPlace, durationMs },
+        {
+          where: this.pdfPlace,
+          durationMs,
+          mode: this.court
+            ? `${this.courtPeriod ? "excerpt" : "whole"}_${this.courtLanguage}`
+            : undefined,
+        },
       );
       return true;
     },

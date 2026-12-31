@@ -475,6 +475,24 @@ export default {
     errorPortalMissing: "E-Mail oder Abo-ID fehlt.",
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Welchen Teil brauchst du?",
+    whole: "Den ganzen Chat",
+    period: "Einen Zeitraum",
+    tip: "Nimm ein paar Tage davor und danach dazu. Das zeigt den Zusammenhang.",
+    count: "{count} Nachrichten",
+    countOne: "1 Nachricht",
+    pages: "{messages}, etwa {pages} Seiten",
+    reversed: "Der erste Tag liegt nach dem letzten.",
+    empty:
+      "Keine Nachrichten in diesem Zeitraum. Der Chat geht vom {from} bis zum {to}.",
+    all: "Dieser Zeitraum umfasst den ganzen Chat.",
+    excerptNote:
+      "Im Dokument steht, dass es ein Auszug ist. Die Nummern der Nachrichten sind die des ganzen Chats.",
+    language: "Sprache des Dokuments",
+    languageHint: "Die Nachrichten bleiben in ihrer Originalsprache.",
+  },
   courtEvidence: {
     videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
     videoNote:
@@ -1147,8 +1165,33 @@ export default {
       "Das hat nicht geklappt. Versuch es noch einmal oder schick deinen Widerruf per E-Mail an {email}. Das gilt genauso.",
     cancelNote:
       "Willst du nur die nächste Zahlung stoppen? Dann kündige dein Abo. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
-    cancelLink: "Zu deinem Abo",
     infoLink: "Widerrufsbelehrung lesen",
+  },
+  cancellation: {
+    button: "Verträge hier kündigen",
+    title: "Vertrag kündigen",
+    metaDescription:
+      "WhatsAnalyze Pro oder Ultra online kündigen, ohne Anmeldung. Die Bestätigung kommt sofort per E-Mail.",
+    contractLabel: "Welchen Vertrag möchtest du kündigen?",
+    referenceLabel: "Abo-ID (freiwillig)",
+    emailLabel: "E-Mail-Adresse",
+    emailHint:
+      "Am besten die, mit der du bezahlt hast. Dorthin geht auch die Bestätigung.",
+    kindLabel: "Art der Kündigung",
+    ordinary: "Ordentliche Kündigung",
+    goodCause: "Außerordentliche Kündigung aus wichtigem Grund",
+    reasonLabel: "Kündigungsgrund",
+    endLabel: "Wann soll der Vertrag enden?",
+    earliest: "Zum nächstmöglichen Zeitpunkt",
+    onDate: "An einem bestimmten Datum",
+    dateLabel: "Datum",
+    confirm: "jetzt kündigen",
+    doneTitle: "Deine Kündigung ist eingegangen",
+    doneText:
+      "Eingegangen am {time}. Wir schicken die Bestätigung mit dem Vertragsende an {email}.",
+    save: "Kündigung speichern",
+    error:
+      "Das hat nicht geklappt. Versuch es noch einmal oder schick deine Kündigung per E-Mail an {email}. Das gilt genauso.",
   },
   checkoutConsent: {
     missing: "Bitte setz hier das Häkchen, um fortzufahren.",
@@ -1326,6 +1369,7 @@ export default {
     "Wir laden deine <span>Bilder</span>, <span>Videos</span> und <span>Dokumente</span>",
   downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
   downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
+  downloadExcerptPDF: "<b>Auszug</b> als PDF herunterladen",
   popupTitle: "Vollständiges PDF freischalten",
   popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
   popupInfo:

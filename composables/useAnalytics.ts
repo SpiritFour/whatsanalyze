@@ -407,6 +407,22 @@ export const analyticsEcommerce = {
     trackEvent("withdrawal_form", { step, reason: reason?.slice(0, 60) });
   },
 
+  /**
+   * The cancel form (/cancel): sent, or not sent and why. `mode` is the kind
+   * of cancellation. Never what was typed.
+   */
+  cancellationForm(
+    step: "sent" | "failed",
+    mode: "ordinary" | "good_cause",
+    reason?: string,
+  ) {
+    trackEvent("cancellation_form", {
+      step,
+      mode,
+      reason: reason?.slice(0, 60),
+    });
+  },
+
   // No `purchase` here on purpose. It is sent from the Stripe webhook
   // (`functions/src/analytics/measurementProtocol.ts`), which sees every
   // paid cent plus the renewals no browser is around for. GA4 does not
@@ -1294,7 +1310,12 @@ export const analyticsChat = {
       avatars: boolean;
       analysis: boolean;
     },
-    build: { where?: PdfPlace; durationMs?: number } = {},
+    build: {
+      where?: PdfPlace;
+      durationMs?: number;
+      /** Court: "whole_en", "excerpt_de": how much, in which language. */
+      mode?: string;
+    } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
@@ -1303,6 +1324,7 @@ export const analyticsChat = {
         build.durationMs === undefined
           ? undefined
           : Math.round(build.durationMs),
+      ...(build.mode ? { mode: build.mode } : {}),
       ...(design
         ? {
             pdf_style: design.style,

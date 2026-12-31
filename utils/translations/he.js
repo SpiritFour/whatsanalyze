@@ -455,6 +455,23 @@ export default {
     errorPortalMissing: "חסר אימייל או מזהה מנוי.",
     errorPortalFailed: "לא ניתן לפתוח את פורטל הלקוח.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "איזה חלק דרוש לך?",
+    whole: "כל הצ'אט",
+    period: "תקופה מסוימת",
+    tip: "כדאי לכלול כמה ימים לפני ואחרי. כך רואים את ההקשר.",
+    count: "{count} הודעות",
+    countOne: "הודעה אחת",
+    pages: "{messages}, כ-{pages} עמודים",
+    reversed: "היום הראשון מאוחר מהיום האחרון.",
+    empty: "אין הודעות בתקופה הזו. הצ'אט נמשך מ-{from} עד {to}.",
+    all: "התקופה הזו כוללת את כל הצ'אט.",
+    excerptNote:
+      "במסמך כתוב שהוא קטע מתוך הצ'אט. מספרי ההודעות הם אלה של הצ'אט המלא.",
+    language: "שפת המסמך",
+    languageHint: "ההודעות נשארות בשפת המקור.",
+  },
   courtEvidence: {
     videoLabel: "כך צ'אט WhatsApp הופך ל-PDF ממוספר",
     videoNote:
@@ -1084,8 +1101,31 @@ export default {
       "זה לא הצליח. אפשר לנסות שוב או לשלוח את הודעת הביטול באימייל אל {email}. היא תקפה באותה מידה.",
     cancelNote:
       "רוצים רק לעצור את התשלום הבא? אפשר לבטל את חידוש המנוי. הגישה נשמרת עד סוף התקופה ששולמה.",
-    cancelLink: "אל המנוי שלך",
     infoLink: "לקריאת המידע על ביטול עסקה",
+  },
+  cancellation: {
+    button: "לסיום המנוי כאן",
+    title: "סיום המנוי",
+    metaDescription:
+      "אפשר לסיים את WhatsAnalyze Pro או Ultra אונליין, בלי להתחבר. אישור נשלח מיד באימייל.",
+    contractLabel: "איזה חוזה לסיים?",
+    referenceLabel: "מזהה מנוי (לא חובה)",
+    emailLabel: "כתובת אימייל",
+    emailHint: "עדיף הכתובת ששימשה לתשלום. גם האישור יישלח אליה.",
+    kindLabel: "סוג הסיום",
+    ordinary: "סיום רגיל",
+    goodCause: "סיום חריג מסיבה מוצדקת",
+    reasonLabel: "סיבת הסיום",
+    endLabel: "מתי החוזה צריך להסתיים?",
+    earliest: "בהקדם האפשרי",
+    onDate: "בתאריך מסוים",
+    dateLabel: "תאריך",
+    confirm: "לסיים עכשיו",
+    doneTitle: "קיבלנו את הודעת סיום המנוי שלך",
+    doneText: "התקבל בתאריך {time}. אישור עם תאריך הסיום נשלח אל {email}.",
+    save: "שמירת הודעת הסיום",
+    error:
+      "זה לא הצליח. אפשר לנסות שוב או לשלוח את הודעת הסיום באימייל אל {email}. היא תקפה באותה מידה.",
   },
   checkoutConsent: {
     missing: "יש לסמן את התיבה כדי להמשיך.",
@@ -1252,6 +1292,7 @@ export default {
     "טוענים את ה<span>תמונות</span>, <span>הסרטונים</span> וה<span>מסמכים</span> שלכם",
   downloadFreePreviewPDF: "הורידו <b>תצוגה מקדימה חינמית</b> של PDF",
   downloadFullChatPDF: "הורידו את <b>הצ'אט המלא</b> כ-PDF",
+  downloadExcerptPDF: "הורידו את <b>הקטע</b> כ-PDF",
   popupTitle: "פתחו את ה-PDF המלא",
   popupSubtitle: "הירשמו לכל צ'אט, או שלמו פעם אחת עבור הצ'אט הזה.",
   popupInfo: "תשלום מאובטח דרך Stripe. ה-PDF יורד ברגע שהתשלום מאושר.",

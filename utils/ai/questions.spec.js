@@ -2,6 +2,7 @@ import { messages } from "../translations";
 import {
   ALL_QUESTIONS,
   SEASONAL_QUESTIONS,
+  freeFirst,
   inSeason,
   isProQuestion,
   isSeasonalQuestion,
@@ -82,6 +83,15 @@ describe("Pro questions", () => {
     }
     expect(isProQuestion("custom")).toBe(false);
     expect(isProQuestion(null)).toBe(false);
+  });
+
+  it("come after the free ones, which keep their order", () => {
+    expect(["newyear", "into", "effort", "custom"].sort(freeFirst)).toEqual([
+      "into",
+      "effort",
+      "custom",
+      "newyear",
+    ]);
   });
 
   it("every language has the Pro gate's texts and the resolutions' heading", () => {

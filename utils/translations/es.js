@@ -473,6 +473,23 @@ export default {
     errorPortalMissing: "Falta el correo o el ID de suscripción.",
     errorPortalFailed: "No se ha podido abrir el portal de clientes.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "¿Qué parte necesitas?",
+    whole: "Todo el chat",
+    period: "Un período",
+    tip: "Incluye unos días antes y después. Así se ve el contexto.",
+    count: "{count} mensajes",
+    countOne: "1 mensaje",
+    pages: "{messages}, unas {pages} páginas",
+    reversed: "El primer día es posterior al último.",
+    empty: "No hay mensajes en este período. El chat va del {from} al {to}.",
+    all: "Este período abarca todo el chat.",
+    excerptNote:
+      "El documento indica que es un extracto. Los números de los mensajes son los del chat completo.",
+    language: "Idioma del documento",
+    languageHint: "Los mensajes se quedan en su idioma original.",
+  },
   courtEvidence: {
     videoLabel: "Cómo un chat de WhatsApp se convierte en un PDF numerado",
     videoNote:
@@ -1138,8 +1155,33 @@ export default {
       "No ha funcionado. Inténtalo de nuevo o envía tu desistimiento por correo a {email}. Es igual de válido.",
     cancelNote:
       "¿Solo quieres evitar el próximo cobro? Entonces cancela tu suscripción. Conservas el acceso hasta el final del periodo pagado.",
-    cancelLink: "Ir a tu suscripción",
     infoLink: "Leer la información sobre el desistimiento",
+  },
+  cancellation: {
+    button: "Cancelar contratos aquí",
+    title: "Cancelar tu contrato",
+    metaDescription:
+      "Cancela WhatsAnalyze Pro o Ultra en línea, sin iniciar sesión. Recibirás enseguida una confirmación por correo.",
+    contractLabel: "¿Qué contrato quieres cancelar?",
+    referenceLabel: "ID de suscripción (opcional)",
+    emailLabel: "Correo electrónico",
+    emailHint:
+      "Mejor el que usaste para pagar. La confirmación también se envía ahí.",
+    kindLabel: "Tipo de cancelación",
+    ordinary: "Cancelación ordinaria",
+    goodCause: "Cancelación extraordinaria por causa justificada",
+    reasonLabel: "Motivo de la cancelación",
+    endLabel: "¿Cuándo debe terminar el contrato?",
+    earliest: "Lo antes posible",
+    onDate: "En una fecha concreta",
+    dateLabel: "Fecha",
+    confirm: "cancelar ahora",
+    doneTitle: "Hemos recibido tu cancelación",
+    doneText:
+      "Recibida el {time}. Enviamos la confirmación con la fecha de fin a {email}.",
+    save: "Guardar cancelación",
+    error:
+      "No ha funcionado. Inténtalo de nuevo o envía tu cancelación por correo a {email}. Es igual de válida.",
   },
   checkoutConsent: {
     missing: "Marca esta casilla para continuar.",
@@ -1309,6 +1351,7 @@ export default {
     "Cargando tus <span>imágenes</span>, <span>videos</span> y <span>documentos</span>",
   downloadFreePreviewPDF: "Descargar <b>vista previa gratuita</b> del PDF",
   downloadFullChatPDF: "Descargar <b>PDF completo</b> del chat",
+  downloadExcerptPDF: "Descargar <b>extracto</b> en PDF",
   popupTitle: "Desbloquea el PDF completo",
   popupSubtitle: "Suscríbete para todos tus chats, o paga una vez por este.",
   popupInfo:

@@ -62,7 +62,7 @@ export async function endWithPeriod(
     await stripe.subscriptionSchedules.release(
       typeof schedule === "string" ? schedule : schedule.id,
     );
-  await stripe.subscriptions.update(subscription.id, {
+  return stripe.subscriptions.update(subscription.id, {
     cancel_at_period_end: true,
   });
 }

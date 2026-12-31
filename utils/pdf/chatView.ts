@@ -1,3 +1,4 @@
+import { isoDay } from "~/utils/chatDays";
 import { isSystemMessage } from "~/utils/courtEvidence";
 import { initials } from "~/utils/initials";
 import {
@@ -310,12 +311,6 @@ function monthLabel(date: Date | string, locale: string): string {
   } catch {
     return monthKey(date);
   }
-}
-
-/** A message's day as YYYY-MM-DD, in the local time zone like the export. */
-function isoDay(date: Date | string): string {
-  const value = new Date(date);
-  return `${monthKey(value)}-${String(value.getDate()).padStart(2, "0")}`;
 }
 
 /**

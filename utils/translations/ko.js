@@ -460,6 +460,24 @@ export default {
     errorPortalMissing: "이메일 또는 구독 ID가 없어요.",
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "어느 부분이 필요한가요?",
+    whole: "대화 전체",
+    period: "기간 선택",
+    tip: "앞뒤로 며칠을 더 포함하세요. 맥락이 드러납니다.",
+    count: "메시지 {count}개",
+    countOne: "메시지 1개",
+    pages: "{messages}, 약 {pages}페이지",
+    reversed: "시작일이 종료일보다 늦습니다.",
+    empty:
+      "이 기간에는 메시지가 없습니다. 대화 기간은 {from}부터 {to}까지입니다.",
+    all: "이 기간은 대화 전체를 포함합니다.",
+    excerptNote:
+      "문서에 발췌본이라고 표시됩니다. 메시지 번호는 전체 대화의 번호 그대로입니다.",
+    language: "문서 언어",
+    languageHint: "메시지는 원래 언어 그대로 유지됩니다.",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
     videoNote:
@@ -1107,8 +1125,33 @@ export default {
       "전송하지 못했어요. 다시 시도하거나 {email} 주소로 철회 의사를 메일로 보내주세요. 효력은 같아요.",
     cancelNote:
       "다음 결제만 막고 싶나요? 그렇다면 구독을 해지하세요. 결제한 기간이 끝날 때까지 이용할 수 있어요.",
-    cancelLink: "내 구독으로 이동",
     infoLink: "철회 안내 읽기",
+  },
+  cancellation: {
+    button: "여기서 계약 해지",
+    title: "계약 해지",
+    metaDescription:
+      "WhatsAnalyze Pro 또는 Ultra를 로그인 없이 온라인으로 해지하세요. 확인 메일을 바로 보내드려요.",
+    contractLabel: "어떤 계약을 해지할까요?",
+    referenceLabel: "구독 ID(선택)",
+    emailLabel: "이메일 주소",
+    emailHint:
+      "결제할 때 쓴 주소가 가장 좋아요. 확인 메일도 그 주소로 보내드려요.",
+    kindLabel: "해지 유형",
+    ordinary: "일반 해지",
+    goodCause: "중대한 사유로 인한 특별 해지",
+    reasonLabel: "해지 사유",
+    endLabel: "계약을 언제 끝낼까요?",
+    earliest: "가능한 한 빨리",
+    onDate: "날짜 지정",
+    dateLabel: "날짜",
+    confirm: "지금 해지하기",
+    doneTitle: "계약 해지가 접수되었어요",
+    doneText:
+      "접수 시각: {time}. 계약 종료일이 담긴 확인 메일을 {email} 주소로 보내드려요.",
+    save: "해지 내용 저장",
+    error:
+      "전송하지 못했어요. 다시 시도하거나 {email} 주소로 해지 의사를 메일로 보내주세요. 효력은 같아요.",
   },
   checkoutConsent: {
     missing: "계속하려면 이 칸에 체크해 주세요.",
@@ -1281,6 +1324,7 @@ export default {
     "<span>이미지</span>, <span>동영상</span>, <span>문서</span>를 불러오는 중이에요",
   downloadFreePreviewPDF: "<b>무료 미리 보기</b> PDF 다운로드",
   downloadFullChatPDF: "<b>전체 채팅</b> PDF 다운로드",
+  downloadExcerptPDF: "<b>발췌본</b> PDF 다운로드",
   popupTitle: "전체 PDF 잠금 해제",
   popupSubtitle: "모든 채팅을 위해 구독하거나, 이 채팅만 한 번 결제하세요.",
   popupInfo:

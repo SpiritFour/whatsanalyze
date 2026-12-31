@@ -470,6 +470,23 @@ export default {
     errorPortalMissing: "Missing email or subscription ID.",
     errorPortalFailed: "Failed to open customer portal.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Which part do you need?",
+    whole: "The whole chat",
+    period: "A period",
+    tip: "Include a few days before and after. It shows the context.",
+    count: "{count} messages",
+    countOne: "1 message",
+    pages: "{messages}, about {pages} pages",
+    reversed: "The first day is after the last one.",
+    empty: "No messages in this period. The chat runs from {from} to {to}.",
+    all: "This period covers the whole chat.",
+    excerptNote:
+      "The document says that it is an excerpt. Its message numbers are those of the whole chat.",
+    language: "Language of the document",
+    languageHint: "The messages stay in their original language.",
+  },
   courtEvidence: {
     videoLabel: "How a WhatsApp chat becomes a numbered PDF",
     videoNote: "AI-generated video. The person is not real.",
@@ -1128,8 +1145,32 @@ export default {
       "That didn't work. Try again, or send your withdrawal by email to {email}. That counts just the same.",
     cancelNote:
       "Only want to stop the next payment? Then cancel your subscription. You keep access until the end of the period you paid for.",
-    cancelLink: "Go to your subscription",
     infoLink: "Read the withdrawal information",
+  },
+  cancellation: {
+    button: "Cancel contracts here",
+    title: "Cancel your contract",
+    metaDescription:
+      "Cancel WhatsAnalyze Pro or Ultra online, without logging in. You get a confirmation by email right away.",
+    contractLabel: "Which contract do you want to cancel?",
+    referenceLabel: "Subscription ID (optional)",
+    emailLabel: "Email address",
+    emailHint: "Best the one you paid with. The confirmation goes there, too.",
+    kindLabel: "Type of cancellation",
+    ordinary: "Ordinary cancellation",
+    goodCause: "Extraordinary cancellation for good cause",
+    reasonLabel: "Reason for the cancellation",
+    endLabel: "When should the contract end?",
+    earliest: "As soon as possible",
+    onDate: "On a certain date",
+    dateLabel: "Date",
+    confirm: "cancel now",
+    doneTitle: "We received your cancellation",
+    doneText:
+      "Received on {time}. We're sending the confirmation with the end date to {email}.",
+    save: "Save cancellation",
+    error:
+      "That didn't work. Try again, or send your cancellation by email to {email}. That counts just the same.",
   },
   checkoutConsent: {
     missing: "Please tick this box to continue.",
@@ -1300,6 +1341,7 @@ export default {
     "Loading your <span>images</span>, <span>videos</span> and <span>documents</span>",
   downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
   downloadFullChatPDF: "Download <b>full chat</b> PDF",
+  downloadExcerptPDF: "Download <b>excerpt</b> as PDF",
   popupTitle: "Unlock the full PDF",
   popupSubtitle: "Subscribe for every chat, or pay once for this one.",
   popupInfo:

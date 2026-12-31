@@ -738,8 +738,32 @@ export default {
       "Non ha funzionato. Riprova o invia il tuo recesso via email a {email}. Vale allo stesso modo.",
     cancelNote:
       "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
-    cancelLink: "Vai al tuo abbonamento",
     infoLink: "Leggi le informazioni sul recesso",
+  },
+  cancellation: {
+    button: "Disdire i contratti qui",
+    title: "Disdire il contratto",
+    metaDescription:
+      "Disdici WhatsAnalyze Pro o Ultra online, senza accedere. Ricevi subito una conferma via email.",
+    contractLabel: "Quale contratto vuoi disdire?",
+    referenceLabel: "ID abbonamento (facoltativo)",
+    emailLabel: "Indirizzo email",
+    emailHint: "Meglio quello usato per pagare. Anche la conferma arriva lì.",
+    kindLabel: "Tipo di disdetta",
+    ordinary: "Disdetta ordinaria",
+    goodCause: "Disdetta straordinaria per giusta causa",
+    reasonLabel: "Motivo della disdetta",
+    endLabel: "Quando deve terminare il contratto?",
+    earliest: "Appena possibile",
+    onDate: "In una data precisa",
+    dateLabel: "Data",
+    confirm: "disdici ora",
+    doneTitle: "Abbiamo ricevuto la tua disdetta",
+    doneText:
+      "Ricevuta il {time}. Stiamo inviando la conferma con la data di fine a {email}.",
+    save: "Salva la disdetta",
+    error:
+      "Non ha funzionato. Riprova o invia la tua disdetta via email a {email}. Vale allo stesso modo.",
   },
   checkoutConsent: {
     missing: "Seleziona questa casella per continuare.",
@@ -914,6 +938,7 @@ export default {
     "Caricamento dei tuoi <span>immagini</span>, <span>video</span> e <span>documenti</span>",
   downloadFreePreviewPDF: "Scarica <b>anteprima gratuita</b> PDF",
   downloadFullChatPDF: "Scarica <b>l'intera chat</b> in PDF",
+  downloadExcerptPDF: "Scarica l'<b>estratto</b> in PDF",
   popupTitle: "Sblocca il PDF completo",
   popupSubtitle: "Abbonati per tutte le chat, o paga una volta per questa.",
   popupInfo:
@@ -2322,6 +2347,23 @@ export default {
     ctaNote: "Gratis sul tuo dispositivo · Senza account · Senza verdetti",
     disclaimer:
       "WhatsAnalyze è indipendente e non è affiliato a WhatsApp o Meta. Un'analisi con IA è una prospettiva su cui riflettere, non terapia né consulenza professionale.",
+  },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Quale parte ti serve?",
+    whole: "Tutta la chat",
+    period: "Un periodo",
+    tip: "Includi qualche giorno prima e dopo. Mostra il contesto.",
+    count: "{count} messaggi",
+    countOne: "1 messaggio",
+    pages: "{messages}, circa {pages} pagine",
+    reversed: "Il primo giorno è successivo all'ultimo.",
+    empty: "Nessun messaggio in questo periodo. La chat va dal {from} al {to}.",
+    all: "Questo periodo comprende tutta la chat.",
+    excerptNote:
+      "Il documento dice che è un estratto. I numeri dei messaggi sono quelli della chat completa.",
+    language: "Lingua del documento",
+    languageHint: "I messaggi restano nella loro lingua originale.",
   },
   courtEvidence: {
     videoLabel: "Come una chat WhatsApp diventa un PDF numerato",

@@ -739,8 +739,33 @@ export default {
       "Não deu certo. Tente de novo ou envie sua retratação por e-mail para {email}. Ela vale do mesmo jeito.",
     cancelNote:
       "Só quer evitar a próxima cobrança? Então cancele sua assinatura. Você mantém o acesso até o fim do período pago.",
-    cancelLink: "Ir para sua assinatura",
     infoLink: "Ler as informações sobre a retratação",
+  },
+  cancellation: {
+    button: "Cancelar contratos aqui",
+    title: "Cancelar seu contrato",
+    metaDescription:
+      "Cancele o WhatsAnalyze Pro ou Ultra on-line, sem fazer login. A confirmação chega na hora por e-mail.",
+    contractLabel: "Qual contrato você quer cancelar?",
+    referenceLabel: "ID da assinatura (opcional)",
+    emailLabel: "E-mail",
+    emailHint:
+      "De preferência o que você usou para pagar. A confirmação também vai para ele.",
+    kindLabel: "Tipo de cancelamento",
+    ordinary: "Cancelamento comum",
+    goodCause: "Cancelamento extraordinário por justa causa",
+    reasonLabel: "Motivo do cancelamento",
+    endLabel: "Quando o contrato deve terminar?",
+    earliest: "O mais cedo possível",
+    onDate: "Em uma data específica",
+    dateLabel: "Data",
+    confirm: "cancelar agora",
+    doneTitle: "Recebemos seu cancelamento",
+    doneText:
+      "Recebido em {time}. Estamos enviando a confirmação com a data de término para {email}.",
+    save: "Salvar cancelamento",
+    error:
+      "Não deu certo. Tente de novo ou envie seu cancelamento por e-mail para {email}. Ele vale do mesmo jeito.",
   },
   checkoutConsent: {
     missing: "Marque esta caixa para continuar.",
@@ -918,6 +943,7 @@ export default {
     "Carregando suas <span>imagens</span>, <span>vídeos</span> e <span>documentos</span>",
   downloadFreePreviewPDF: "Baixar <b>prévia gratuita</b> do PDF",
   downloadFullChatPDF: "Baixar <b>PDF completo</b> do chat",
+  downloadExcerptPDF: "Baixar <b>trecho</b> em PDF",
   popupTitle: "Desbloqueie o PDF completo",
   popupSubtitle: "Assine para todas as conversas, ou pague uma vez por esta.",
   popupInfo:
@@ -2323,6 +2349,23 @@ export default {
     ctaNote: "Grátis no seu dispositivo · Sem conta · Sem veredictos",
     disclaimer:
       "O WhatsAnalyze é independente e não está associado ao WhatsApp nem à Meta. Uma análise com IA é uma perspetiva para refletir, não terapia nem aconselhamento profissional.",
+  },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "De que parte você precisa?",
+    whole: "A conversa inteira",
+    period: "Um período",
+    tip: "Inclua alguns dias antes e depois. Isso mostra o contexto.",
+    count: "{count} mensagens",
+    countOne: "1 mensagem",
+    pages: "{messages}, cerca de {pages} páginas",
+    reversed: "O primeiro dia é depois do último.",
+    empty: "Nenhuma mensagem neste período. A conversa vai de {from} a {to}.",
+    all: "Este período abrange a conversa inteira.",
+    excerptNote:
+      "O documento diz que é um trecho. Os números das mensagens são os da conversa completa.",
+    language: "Idioma do documento",
+    languageHint: "As mensagens ficam no idioma original.",
   },
   courtEvidence: {
     videoLabel: "Como uma conversa do WhatsApp vira um PDF numerado",

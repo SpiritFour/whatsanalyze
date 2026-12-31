@@ -468,6 +468,24 @@ export default {
       "メールアドレスまたはサブスクリプションIDがありません。",
     errorPortalFailed: "お客様ポータルを開けませんでした。",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "どの部分が必要ですか？",
+    whole: "チャット全体",
+    period: "期間を指定",
+    tip: "前後の数日も含めると、話の流れが伝わります。",
+    count: "{count}件のメッセージ",
+    countOne: "1件のメッセージ",
+    pages: "{messages}、約{pages}ページ",
+    reversed: "開始日が終了日より後になっています。",
+    empty:
+      "この期間にメッセージはありません。このチャットは{from}から{to}までです。",
+    all: "この期間はチャット全体を含みます。",
+    excerptNote:
+      "文書には抜粋であることが記載されます。メッセージの番号はチャット全体の番号のままです。",
+    language: "文書の言語",
+    languageHint: "メッセージは元の言語のままです。",
+  },
   courtEvidence: {
     videoLabel: "WhatsAppのチャットが行番号付きPDFになるまで",
     videoNote:
@@ -1120,8 +1138,33 @@ export default {
       "送信できませんでした。もう一度お試しいただくか、{email} 宛てにメールで撤回をお知らせください。メールでも同じように有効です。",
     cancelNote:
       "次回の支払いを止めたいだけですか？その場合はサブスクリプションを解約してください。支払い済みの期間が終わるまで利用できます。",
-    cancelLink: "サブスクリプションを見る",
     infoLink: "契約撤回に関する説明を読む",
+  },
+  cancellation: {
+    button: "契約の解約はこちら",
+    title: "契約の解約",
+    metaDescription:
+      "WhatsAnalyze ProまたはUltraを、ログインなしでオンライン解約できます。確認メールがすぐに届きます。",
+    contractLabel: "どの契約を解約しますか？",
+    referenceLabel: "サブスクリプションID（任意）",
+    emailLabel: "メールアドレス",
+    emailHint:
+      "お支払いに使ったアドレスをおすすめします。確認メールもこちらに届きます。",
+    kindLabel: "解約の種類",
+    ordinary: "通常の解約",
+    goodCause: "やむを得ない事由による特別解約",
+    reasonLabel: "解約の理由",
+    endLabel: "契約をいつ終了しますか？",
+    earliest: "できるだけ早く",
+    onDate: "日付を指定する",
+    dateLabel: "日付",
+    confirm: "今すぐ解約する",
+    doneTitle: "解約を受け付けました",
+    doneText:
+      "受付日時：{time}。契約終了日を記載した確認メールを {email} にお送りします。",
+    save: "解約の内容を保存",
+    error:
+      "送信できませんでした。もう一度お試しいただくか、{email} 宛てにメールで解約をお知らせください。メールでも同じように有効です。",
   },
   checkoutConsent: {
     missing: "続けるにはチェックを入れてください。",
@@ -1299,6 +1342,7 @@ export default {
     "<span>画像</span>、<span>動画</span>、<span>ドキュメント</span>を読み込んでいます",
   downloadFreePreviewPDF: "<b>無料プレビュー</b>のPDFをダウンロード",
   downloadFullChatPDF: "<b>チャット全体</b>のPDFをダウンロード",
+  downloadExcerptPDF: "<b>抜粋</b>をPDFでダウンロード",
   popupTitle: "PDFの全体をロック解除",
   popupSubtitle:
     "すべてのチャットに使えるサブスクリプション、またはこのチャットだけの一回払いを選べます。",

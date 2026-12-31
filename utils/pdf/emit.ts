@@ -119,6 +119,8 @@ export interface WriterOptions {
   backgroundImage?: ChapterValue;
   /** Fonts beyond the default the document's text uses. */
   fonts?: PdfFont[];
+  /** The document's language ("de"), for screen readers. */
+  language?: string;
 }
 
 export class PdfWriter {
@@ -137,7 +139,13 @@ export class PdfWriter {
   private emojiPng = new Map<string, string>();
   private fonts: PdfFont[];
 
-  constructor({ geometry, background, backgroundImage, fonts }: WriterOptions) {
+  constructor({
+    geometry,
+    background,
+    backgroundImage,
+    fonts,
+    language,
+  }: WriterOptions) {
     this.geometry = geometry;
     this.fonts = fonts ?? [];
     this.background = background;
@@ -153,6 +161,7 @@ export class PdfWriter {
       compress: true,
     });
     registerPdfFonts(this.doc, [DEFAULT_FONT, ...(fonts ?? [])]);
+    if (language) this.doc.setLanguage(language as "en" | "de");
   }
 
   private get chapter(): string | null {
@@ -382,6 +391,16 @@ export class PdfWriter {
 
       this.cursor += sliceEnd - consumed;
       consumed = sliceEnd;
+
+      // Only the padding below the last line is left: nothing to continue
+      // overleaf, where the marker would land on the next row.
+      const hasMore = block.items.some(
+        (item) =>
+          item.kind !== "rect" &&
+          item.kind !== "link" &&
+          itemTop(item) - block.top >= consumed,
+      );
+      if (!hasMore && block.items.some(({ kind }) => kind !== "rect")) return;
 
       if (consumed < block.height) this.continuePage(block.chapter, table);
     }

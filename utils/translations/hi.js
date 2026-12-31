@@ -461,6 +461,23 @@ export default {
     errorPortalMissing: "ईमेल या सब्सक्रिप्शन ID नहीं है।",
     errorPortalFailed: "ग्राहक पोर्टल नहीं खुल सका।",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "आपको कौन-सा हिस्सा चाहिए?",
+    whole: "पूरी चैट",
+    period: "एक अवधि",
+    tip: "पहले और बाद के कुछ दिन भी शामिल करें। इससे संदर्भ दिखता है।",
+    count: "{count} मैसेज",
+    countOne: "1 मैसेज",
+    pages: "{messages}, लगभग {pages} पेज",
+    reversed: "पहला दिन आख़िरी दिन के बाद का है।",
+    empty: "इस अवधि में कोई मैसेज नहीं है। चैट {from} से {to} तक की है।",
+    all: "इस अवधि में पूरी चैट आ जाती है।",
+    excerptNote:
+      "दस्तावेज़ में लिखा होता है कि यह एक अंश है। मैसेज के नंबर पूरी चैट वाले ही रहते हैं।",
+    language: "दस्तावेज़ की भाषा",
+    languageHint: "मैसेज अपनी मूल भाषा में ही रहते हैं।",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp चैट नंबर वाली PDF कैसे बनती है",
     videoNote:
@@ -1125,8 +1142,33 @@ export default {
       "यह नहीं हो पाया। फिर से कोशिश करें या {email} पर ईमेल करके अनुबंध वापस लें। वह भी उतना ही मान्य है।",
     cancelNote:
       "सिर्फ़ अगला भुगतान रोकना है? तो अपना सब्सक्रिप्शन रद्द करें। जिस अवधि का भुगतान किया है, उसके अंत तक एक्सेस बना रहेगा।",
-    cancelLink: "अपने सब्सक्रिप्शन पर जाएँ",
     infoLink: "अनुबंध वापसी की जानकारी पढ़ें",
+  },
+  cancellation: {
+    button: "यहाँ अनुबंध रद्द करें",
+    title: "अनुबंध रद्द करें",
+    metaDescription:
+      "WhatsAnalyze Pro या Ultra को बिना लॉगिन ऑनलाइन रद्द करें। पुष्टि तुरंत ईमेल से मिलेगी।",
+    contractLabel: "आप कौन सा अनुबंध रद्द करना चाहते हैं?",
+    referenceLabel: "सब्सक्रिप्शन ID (वैकल्पिक)",
+    emailLabel: "ईमेल पता",
+    emailHint:
+      "बेहतर है वही पता दें जिससे आपने भुगतान किया था। पुष्टि भी वहीं भेजी जाएगी।",
+    kindLabel: "रद्दीकरण का प्रकार",
+    ordinary: "सामान्य रद्दीकरण",
+    goodCause: "गंभीर कारण से असाधारण रद्दीकरण",
+    reasonLabel: "रद्द करने का कारण",
+    endLabel: "अनुबंध कब समाप्त होना चाहिए?",
+    earliest: "जितनी जल्दी हो सके",
+    onDate: "किसी तय तारीख को",
+    dateLabel: "तारीख",
+    confirm: "अभी रद्द करें",
+    doneTitle: "हमें आपका रद्दीकरण मिल गया है",
+    doneText:
+      "मिलने का समय: {time}। समाप्ति की तारीख वाली पुष्टि हम {email} पर भेज रहे हैं।",
+    save: "रद्दीकरण सहेजें",
+    error:
+      "यह नहीं हो पाया। फिर से कोशिश करें या {email} पर ईमेल करके रद्द करें। वह भी उतना ही मान्य है।",
   },
   checkoutConsent: {
     missing: "आगे बढ़ने के लिए इस बॉक्स पर टिक करें।",
@@ -1297,6 +1339,7 @@ export default {
     "आपकी <span>तस्वीरें</span>, <span>वीडियो</span> और <span>दस्तावेज़</span> लोड हो रहे हैं",
   downloadFreePreviewPDF: "<b>मुफ़्त झलक</b> PDF डाउनलोड करें",
   downloadFullChatPDF: "<b>पूरी चैट</b> PDF डाउनलोड करें",
+  downloadExcerptPDF: "<b>चुना हुआ अंश</b> PDF में डाउनलोड करें",
   popupTitle: "पूरी PDF अनलॉक करें",
   popupSubtitle:
     "हर चैट के लिए सब्सक्राइब करें, या इस एक चैट के लिए एक बार भुगतान करें।",

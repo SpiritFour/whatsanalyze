@@ -1,7 +1,7 @@
 <template>
   <!-- Two pages of the court transcript (utils/pdf/court.ts) as they print:
-       the cover's integrity record behind a page of the transcript. English
-       in every locale, like the PDF itself. `wide` is for a light section's
+       the cover's integrity record behind a page of the transcript. In
+       English on every page, the document's default language. `wide` is for a light section's
        full width: there the two pages lie side by side. -->
   <figure :class="['doc-mock', { 'doc-mock--wide': wide }]">
     <div class="doc-mock__pages" aria-hidden="true">

@@ -40,10 +40,24 @@ engine writes the file — which removes the main argument for the print dialog.
 | `emit.ts` | Replays those instructions as vector PDF operators, and paginates. |
 | `emoji.ts` | Twemoji artwork: SVG for layout, rasterised PNG for the PDF. |
 | `fonts.ts` | Registers one TTF with both jsPDF and the layout document. |
-| `court.ts` | The court transcript: audit record, roster, numbered transcript, annexes. |
+| `court.ts` | The court transcript: audit record, roster, numbered transcript, annexes. Its words are in `utils/courtDocument/`, one file per language of the document; which messages an excerpt holds is decided in `utils/courtPeriod.js`. |
 | `chatStyles.ts`, `chatView.ts`, `chatPdf.ts` | The chat PDF: the chat as on a phone, in a chosen style. |
 | `chatPages.ts`, `chatAnalysis.ts`, `chatLabels.ts` | Its cover, outro and analysis pages, and their words (shared by the tool and the analyzer). |
 | `index.ts` | Public entry points: `renderCourtPdf`, `renderChatViewPdf`. |
+
+### The court transcript's language and period
+
+The document's language is chosen on the page and is not the page's own, so
+its texts are not in `utils/translations`, which loads only the reader's
+language. To add a language: a file in `utils/courtDocument/` with every key of
+`en.js`, its entry in `index.js`, and a qualified person's review of the
+declaration and the integrity section.
+
+An excerpt is one unbroken run of the chat. Message numbers, exhibit labels
+and the SHA-256 of the source file stay those of the complete chat, and it has
+its own title, integrity section and declaration (the `…Excerpt` keys). The
+purchase stays tied to the complete chat: `PdfDownloadPopup` always gets the
+whole chat, and the period next to it.
 
 ### Pagination
 

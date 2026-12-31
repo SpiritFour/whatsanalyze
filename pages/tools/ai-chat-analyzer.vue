@@ -153,6 +153,7 @@
                 @click="pickQuestion(preset.id)"
               >
                 {{ preset.label }}
+                <ProBadge v-if="isProQuestion(preset.id)" />
               </button>
             </div>
             <textarea
@@ -810,6 +811,7 @@ import { participantMessages } from "~/utils/utils";
 import {
   AI_QUESTIONS,
   SEASONAL_QUESTIONS,
+  freeFirst,
   isProQuestion,
   isSeasonalQuestion,
 } from "~/utils/ai/questions";
@@ -1024,17 +1026,20 @@ const background = ref("");
 
 /**
  * Ready-made questions; some only make sense once we know who "I" is. A
- * seasonal one leads while it is in season, or when a link asked it.
+ * seasonal one joins while it is in season, or when a link asked it. Free
+ * ones come before those for subscribers only.
  */
 const inSeason = useSeasonalQuestions();
 const linkedSeasonal = ref<string | null>(null);
-const presets = computed(() => [
-  ...SEASONAL_QUESTIONS.filter(
-    (q) => inSeason.value.includes(q.id) || q.id === linkedSeasonal.value,
-  ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
-  ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
-  { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
-]);
+const presets = computed(() =>
+  [
+    ...SEASONAL_QUESTIONS.filter(
+      (q) => inSeason.value.includes(q.id) || q.id === linkedSeasonal.value,
+    ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
+    ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
+    { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
+  ].sort((a, b) => freeFirst(a.id, b.id)),
+);
 /** A seasonal question named by a link opens even out of season. */
 const offerLinked = (id: unknown) => {
   if (typeof id === "string" && isSeasonalQuestion(id)) {
