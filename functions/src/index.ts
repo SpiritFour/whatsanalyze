@@ -23,6 +23,7 @@ export { resendSubscriptionId } from "./stripe/resendSubscriptionId";
 export { submitWithdrawal } from "./withdrawal/submitWithdrawal";
 export { submitCancellation } from "./cancellation/submitCancellation";
 export { deleteExpiredWithdrawals } from "./withdrawal/retention";
+export { testerFeedback } from "./tester/testerFeedback";
 
 export { verifyPaypalSubscription } from "./paypal/verifyPaypalSubscription";
 

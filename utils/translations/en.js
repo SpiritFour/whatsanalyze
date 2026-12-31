@@ -2145,6 +2145,12 @@ export default {
       "Your graphics driver wouldn't start the on-device AI. Restarting the browser can help; the cloud AI works right away.",
     localUnsupportedStorage:
       "The on-device AI needs about {gb} GB of free storage, and this device doesn't have that right now. Free up space, or use the cloud AI.",
+    fallbackSends:
+      "The on-device AI sent nothing from your chat. If you tap this button, messages from your chat leave your device and go to our cloud AI (Anthropic or OpenAI).",
+    localRetry: "Try again on this device",
+    computerText:
+      "Rather keep it private? Try it on a laptop or computer. You'd open WhatsAnalyze there and load your chat again. It needs a recent Chrome, Edge or Safari, about 1.5 GB of free space and a capable graphics chip, so it won't work on every computer.",
+    computerLink: "Send the link to my computer",
     fallbackPreview: "Try the free cloud preview instead",
     fallbackCloud: "Analyze in the cloud instead",
     dataUseCloud: "Use the cloud AI instead",

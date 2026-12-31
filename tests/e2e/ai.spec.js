@@ -1,6 +1,8 @@
 const {
   EXAMPLE_CHAT,
+  analyzeChat,
   expect,
+  expectSending,
   gaEvents,
   stubCallable,
   stubCallableFailure,
@@ -312,6 +314,17 @@ test.describe("AI chat analyzer: getting to a report", () => {
     );
     await expect(local).toContainText("Built with Llama");
 
+    // What the cloud means for the chat is said, and nothing went there yet.
+    await expect(local).toContainText(
+      "messages from your chat leave your device and go to our cloud AI (Anthropic or OpenAI)",
+    );
+    expect(aiCalls).toHaveLength(0);
+    // Already on a computer: trying again here, not "use a computer".
+    await expect(
+      local.getByRole("button", { name: "Try again on this device" }),
+    ).toBeVisible();
+    await expect(page.getByTestId("ai-on-computer")).toHaveCount(0);
+
     await page
       .getByRole("button", { name: "Try the free cloud preview instead" })
       .click();
@@ -392,6 +405,83 @@ test.describe("AI chat analyzer: getting to a report", () => {
     await expect(
       page.locator("#ai-report").getByText("ANALYZED ON YOUR DEVICE"),
     ).toBeVisible();
+  });
+
+  test("explains a run that took the page down, and offers a computer on a phone @mobile @phone-only", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    // What iOS leaves behind when it kills the page while the model runs.
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        "whatsanalyze_ai_running",
+        JSON.stringify({
+          model: "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+          phase: "read",
+        }),
+      );
+      sessionStorage.setItem("ai-chose-local", "effort");
+      navigator.share = async (data) => {
+        window.__shared = data;
+      };
+    });
+    const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await openWithChat(page);
+
+    await expect(
+      page.getByText("this device ran out of memory running the on-device AI"),
+    ).toBeInViewport();
+    await expect(
+      page.getByRole("button", { name: "Try the free cloud preview instead" }),
+    ).toBeInViewport();
+
+    // The question they had picked, for whichever way they go on.
+    await expect(page.locator("#ai-cloud .mode-card__asked")).toContainText(
+      "Who puts more effort into this chat?",
+    );
+
+    const computer = page.getByTestId("ai-on-computer");
+    await expect(computer).toContainText("load your chat again");
+    await computer
+      .getByRole("button", { name: "Send the link to my computer" })
+      .click();
+    // The address alone: nothing of the chat, no email, no subscription.
+    expect(await page.evaluate(() => window.__shared)).toEqual({
+      url: expect.stringMatching(
+        /^https:\/\/[^/?#]+\/tools\/ai-chat-analyzer\/?$/,
+      ),
+    });
+    expect(aiCalls).toHaveLength(0);
+  });
+
+  test("never counts down to the cloud after the on-device AI was picked, not even after a reload", async ({
+    page,
+  }) => {
+    await fakeGpu(page);
+    await freeStorage(page, 50 * GB);
+    await drivenWorker(page);
+    const aiCalls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto("/");
+    await analyzeChat(page);
+    await page
+      .getByRole("link", { name: "Who puts more effort into this chat?" })
+      .click();
+    await expectSending(page, "Who puts more effort into this chat?", {
+      cancel: true,
+    });
+    await openPrivateMode(page);
+    const requested = modelRequested(page);
+    await page.getByRole("button", { name: "Analyze on this device" }).click();
+    await requested;
+
+    await page.reload();
+    const flow = page.getByTestId("ai-flow");
+    await expect(flow.locator("#ai-choose")).toBeVisible();
+    // Past the countdown.
+    await page.waitForTimeout(6000);
+    await expect(flow.locator("#ai-send")).toHaveCount(0);
+    expect(aiCalls).toHaveLength(0);
   });
 
   test("downloads a model again whose cached copy is broken", async ({

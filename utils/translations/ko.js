@@ -2117,6 +2117,12 @@ export default {
       "그래픽 드라이버 때문에 온디바이스 AI를 시작할 수 없었어요. 브라우저를 다시 시작하면 도움이 될 수 있어요. 클라우드 AI는 바로 사용할 수 있어요.",
     localUnsupportedStorage:
       "온디바이스 AI에는 약 {gb}GB의 여유 저장 공간이 필요한데, 지금 이 기기에는 충분하지 않아요. 공간을 확보하거나 클라우드 AI를 사용하세요.",
+    fallbackSends:
+      "온디바이스 AI는 채팅 내용을 아무것도 전송하지 않았어요. 이 버튼을 누르면 채팅의 메시지가 기기를 떠나 클라우드 AI(Anthropic 또는 OpenAI)로 전송돼요.",
+    localRetry: "이 기기에서 다시 시도하기",
+    computerText:
+      "비공개로 유지하고 싶으신가요? 노트북이나 컴퓨터에서 시도해 보세요. 그곳에서 WhatsAnalyze를 열고 채팅을 다시 불러와야 해요. 최신 Chrome, Edge 또는 Safari와 약 1.5GB의 여유 공간, 충분한 성능의 그래픽 칩이 필요해서 모든 컴퓨터에서 되지는 않아요.",
+    computerLink: "내 컴퓨터로 링크 보내기",
     fallbackPreview: "대신 무료 클라우드 미리 보기 시도하기",
     fallbackCloud: "대신 클라우드에서 분석하기",
     dataUseCloud: "대신 클라우드 AI 사용하기",

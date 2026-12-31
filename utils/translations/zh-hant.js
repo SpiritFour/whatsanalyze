@@ -2001,6 +2001,12 @@ export default {
       "你的顯示卡驅動程式無法啟動裝置端 AI。重新啟動瀏覽器可能有幫助；雲端 AI 則可立即使用。",
     localUnsupportedStorage:
       "裝置端 AI 需要約 {gb} GB 的可用儲存空間，而此裝置目前沒有足夠空間。請釋出空間，或改用雲端 AI。",
+    fallbackSends:
+      "裝置端 AI 沒有傳送你聊天中的任何內容。如果你按下這個按鈕，聊天中的訊息會離開你的裝置，傳送給我們的雲端 AI（Anthropic 或 OpenAI）。",
+    localRetry: "在這台裝置上再試一次",
+    computerText:
+      "想保持私密嗎？可以改用筆電或電腦試試。你需要在那裡開啟 WhatsAnalyze，並重新載入聊天。它需要最新版的 Chrome、Edge 或 Safari、約 1.5 GB 可用空間，以及效能足夠的顯示晶片，因此並非每台電腦都能執行。",
+    computerLink: "把連結傳到我的電腦",
     fallbackPreview: "改試免費的雲端預覽",
     fallbackCloud: "改在雲端分析",
     dataUseCloud: "改用雲端 AI",
