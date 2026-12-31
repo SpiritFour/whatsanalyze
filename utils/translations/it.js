@@ -595,8 +595,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Trascrizione sobria in bianco e nero con hash di integrità, indice degli allegati e spazio per la firma: per tribunali e autorità.",
-  pdfStyleCourtFeature1:
-    "Righe numerate con marche temporali esatte (AAAA-MM-GG HH:mm:ss)",
+  pdfStyleCourtFeature1: "Righe numerate con marche temporali esatte",
   pdfStyleCourtFeature2: "Impronta SHA-256 del file esportato sulla copertina",
   pdfStyleCourtFeature3: "Indice degli allegati con l'hash di ogni file",
   pdfStyleCourtFeature4:
@@ -2299,7 +2298,7 @@ export default {
       "I messaggi compaiono esattamente come sono stati inviati, dal primo all'ultimo giorno.",
     docCard2Title: "Mittente e data/ora su ogni messaggio",
     docCard2Text:
-      "Ogni voce è numerata, attribuita e con orario preciso al secondo.",
+      "Ogni voce è numerata e attribuita, con data e ora esattamente come nella tua esportazione.",
     docCard3Title: "Struttura sobria e leggibile",
     docCard3Text:
       "Senza fumetti caotici: un'impaginazione professionale pronta per la stampa o la produzione in giudizio.",

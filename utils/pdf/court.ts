@@ -68,6 +68,23 @@ export function courtGeometry(paper: "a4" | "letter" = "a4"): PageGeometry {
   return paper === "letter" ? { ...COURT_GEOMETRY, ...LETTER } : COURT_GEOMETRY;
 }
 
+/** What the document says about how precise its times are (timePrecision). */
+const TIME_PRECISION: Record<string, { cover: string; integrity: string }> = {
+  seconds: {
+    cover: "Seconds (as in the source file)",
+    integrity: "This file has hours, minutes and seconds.",
+  },
+  minutes: {
+    cover: "Minutes (as in the source file)",
+    integrity: "This file has hours and minutes, no seconds.",
+  },
+  mixed: {
+    cover: "Seconds where the source file has them, otherwise minutes",
+    integrity:
+      "Some times in this file have seconds, others only hours and minutes.",
+  },
+};
+
 const SAMPLE_MESSAGE_COUNT = 100;
 const ROWS_PER_BATCH = 150;
 const CHAPTER = "court";
@@ -346,6 +363,8 @@ export async function renderCourtPdf(
       "Transcript period",
       stats.start && stats.end ? `${stats.start}  to  ${stats.end}` : "—",
     );
+    const precision = TIME_PRECISION[stats.timePrecision];
+    html += keyValue("Precision of times", precision.cover);
     html += keyValue(
       "Messages in transcript",
       `${stats.total} (including ${stats.system} system ${
@@ -398,8 +417,9 @@ export async function renderCourtPdf(
         "inside the browser of the person who exported it. Messages are reproduced in full, " +
         "unabridged and in their original order, including system notices and notices about " +
         "deleted messages. No message was added, removed, shortened or reworded, and no content " +
-        "was translated or corrected. Timestamps are printed to the second in the time zone stated " +
-        "above, as recorded in the export. The SHA-256 values in this document identify the source " +
+        "was translated or corrected. Times are printed in the time zone stated above, exactly as " +
+        `precise as the source file has them. ${precision.integrity} ` +
+        "The SHA-256 values in this document identify the source " +
         "file and every attachment; recomputing them over the same files reproduces the same values.",
     );
     await builder.add(html);

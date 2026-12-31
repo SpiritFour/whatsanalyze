@@ -513,7 +513,8 @@ export default {
     docCard1Text:
       "Los mensajes aparecen tal y como ocurrieron, del primer día al último.",
     docCard2Title: "Remitente y hora en cada mensaje",
-    docCard2Text: "Cada entrada está numerada, atribuida y fechada al segundo.",
+    docCard2Text:
+      "Cada entrada está numerada y atribuida, con la fecha y la hora exactamente como en tu exportación.",
     docCard3Title: "Páginas A4 listas para imprimir",
     docCard3Text:
       "Un PDF paginado, fácil de imprimir, archivar y citar en una audiencia.",
@@ -985,8 +986,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Transcripción sobria en blanco y negro con hash de integridad, índice de anexos y espacio para la firma: para juzgados y autoridades.",
-  pdfStyleCourtFeature1:
-    "Líneas numeradas con marcas de tiempo exactas (AAAA-MM-DD HH:mm:ss)",
+  pdfStyleCourtFeature1: "Líneas numeradas con marcas de tiempo exactas",
   pdfStyleCourtFeature2:
     "Huella SHA-256 de tu archivo de exportación en la portada",
   pdfStyleCourtFeature3: "Índice de anexos con el hash de cada archivo adjunto",

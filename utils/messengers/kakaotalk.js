@@ -92,25 +92,28 @@ const STAMPS = [
   ),
 ];
 
-function dateFrom(groups) {
+/** When a message was sent, and whether the export says it to the second. */
+function timeFrom(groups) {
   const clock = parseClock(groups.t);
   if (!clock) return null;
   const month = groups.mon ? monthNumber(groups.mon) : Number(groups.mo);
-  return localDate(
+  const date = localDate(
     Number(groups.y),
     month,
     Number(groups.d),
     clock.hours,
     clock.minutes,
+    clock.seconds,
   );
+  return date && { date, hasSeconds: clock.seconds !== undefined };
 }
 
 function readStamp(line) {
   for (const pattern of STAMPS) {
     const match = pattern.exec(line);
     if (!match) continue;
-    const date = dateFrom(match.groups);
-    if (date) return { date, rest: match.groups.rest };
+    const time = timeFrom(match.groups);
+    if (time) return { time, rest: match.groups.rest };
   }
   return null;
 }
@@ -150,18 +153,18 @@ const MEDIA = [
 const DELETED_TEXT =
   /^(?:삭제된 메시지입니다|메시지가 삭제되었습니다|this message (?:has been|was) deleted|message deleted)\.?$/i;
 
-function messageOf(date, author, text) {
+function messageOf(time, author, text) {
   const body = text.trim();
-  if (DELETED_TEXT.test(body)) return { date, author, message: DELETED };
+  if (DELETED_TEXT.test(body)) return { ...time, author, message: DELETED };
   if (ATTACHMENT_NAME.test(body))
     return {
-      date,
+      ...time,
       author,
       message: `<attached: ${body}>`,
       attachment: { fileName: body },
     };
   const kind = MEDIA.find(([, pattern]) => pattern.test(body));
-  return { date, author, message: kind ? MEDIA_MARKERS[kind[0]] : text };
+  return { ...time, author, message: kind ? MEDIA_MARKERS[kind[0]] : text };
 }
 
 /** A CSV with quoted fields that may hold commas, quotes and line breaks. */
@@ -199,9 +202,10 @@ function parseCsv(text) {
   return csvRows(text)
     .slice(1)
     .flatMap(([stamp, user, message]) => {
-      const match = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/.exec(
-        stamp ?? "",
-      );
+      const match =
+        /^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(
+          stamp ?? "",
+        );
       if (!match || message === undefined) return [];
       const date = localDate(
         +match[1],
@@ -209,11 +213,13 @@ function parseCsv(text) {
         +match[3],
         +match[4],
         +match[5],
+        +(match[6] ?? 0),
       );
       if (!date) return [];
+      const time = { date, hasSeconds: match[6] !== undefined };
       return user?.trim()
-        ? [messageOf(date, user.trim(), message)]
-        : [{ date, author: SYSTEM_AUTHOR, message }];
+        ? [messageOf(time, user.trim(), message)]
+        : [{ ...time, author: SYSTEM_AUTHOR, message }];
     });
 }
 
@@ -241,11 +247,11 @@ function parseText(lines) {
       current =
         split > 0
           ? messageOf(
-              stamp.date,
+              stamp.time,
               body.slice(0, split).trim(),
               body.slice(split + 3),
             )
-          : { date: stamp.date, author: SYSTEM_AUTHOR, message: body };
+          : { ...stamp.time, author: SYSTEM_AUTHOR, message: body };
       messages.push(current);
       if (current.author === SYSTEM_AUTHOR) current = null;
       continue;
@@ -262,15 +268,18 @@ function parseText(lines) {
     const clock = pc && parseClock(pc[2]);
     if (clock) {
       const date = new Date(day);
-      date.setHours(clock.hours, clock.minutes);
-      current = messageOf(date, pc[1].trim(), pc[3]);
+      date.setHours(clock.hours, clock.minutes, clock.seconds ?? 0);
+      const time = { date, hasSeconds: clock.seconds !== undefined };
+      current = messageOf(time, pc[1].trim(), pc[3]);
       messages.push(current);
       continue;
     }
     if (day && PC_NOTICE.test(line.trim())) {
       const last = messages[messages.length - 1];
+      const follows = last && last.date >= day;
       messages.push({
-        date: last && last.date >= day ? last.date : new Date(day),
+        date: follows ? last.date : new Date(day),
+        hasSeconds: follows ? last.hasSeconds : false,
         author: SYSTEM_AUTHOR,
         message: line.trim(),
       });

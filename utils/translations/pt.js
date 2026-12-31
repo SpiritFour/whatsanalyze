@@ -588,8 +588,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Transcrição sóbria a preto e branco com hash de integridade, índice de anexos e campo de assinatura: para tribunais e autoridades.",
-  pdfStyleCourtFeature1:
-    "Linhas numeradas com data e hora exatas (AAAA-MM-DD HH:mm:ss)",
+  pdfStyleCourtFeature1: "Linhas numeradas com data e hora exatas",
   pdfStyleCourtFeature2:
     "Impressão SHA-256 do seu ficheiro de exportação na capa",
   pdfStyleCourtFeature3: "Índice de anexos com o hash de cada ficheiro",
@@ -2299,7 +2298,7 @@ export default {
       "As mensagens aparecem exatamente como ocorreram, do primeiro ao último dia.",
     docCard2Title: "Remetente e horário em cada mensagem",
     docCard2Text:
-      "Cada entrada é numerada, com remetente e data e hora exatas ao segundo.",
+      "Cada entrada é numerada, com o remetente e a data e hora exatamente como na sua exportação.",
     docCard3Title: "Estrutura limpa e legível",
     docCard3Text:
       "Sem balões de conversa confusos — um relatório profissional pronto para impressão.",

@@ -479,7 +479,8 @@ export default {
     docCard1Title: "依時間順序",
     docCard1Text: "訊息會完全依照發生的先後順序排列，從第一天到最後一天。",
     docCard2Title: "每則訊息都有發送者與時間",
-    docCard2Text: "每一筆都有編號、標明發送者，並精確到秒的時間戳記。",
+    docCard2Text:
+      "每一筆都有編號並標明發送者，日期和時間與你的匯出檔完全一致。",
     docCard3Title: "適合列印的 A4 頁面",
     docCard3Text: "分頁的 PDF，方便列印、歸檔，並在聆訊時引用。",
     docCard4Title: "可用 SHA-256 驗證",
@@ -911,7 +912,7 @@ export default {
   },
   pdfStyleCourtHint:
     "樸素的黑白逐字稿，附帶完整性雜湊、附件索引與簽名頁，專為法院與主管機關設計。",
-  pdfStyleCourtFeature1: "附有精確時間戳記的編號行（YYYY-MM-DD HH:mm:ss）",
+  pdfStyleCourtFeature1: "附有精確時間戳記的編號行",
   pdfStyleCourtFeature2: "封面頁上附有匯出檔的 SHA-256 指紋",
   pdfStyleCourtFeature3: "附件索引列出每個附件及其各自的雜湊值",
   pdfStyleCourtFeature4: "裝訂邊、「第 X 頁，共 Y 頁」頁碼與簽名區塊",
@@ -2205,8 +2206,8 @@ export default {
     methodologyEyebrow: "方法與精確度",
     methodologyTitle: "沉寂與輪流發言如何計算",
     methodologyText:
-      "與 WhatsApp 基本的上線狀態不同，匯出的聊天紀錄能提供精確到毫秒的對話歷史。",
-    methodCard1Title: "精確到毫秒的沉默計算",
+      "與 WhatsApp 基本的上線狀態不同，匯出的聊天紀錄能提供精確到分鐘的對話歷史。",
+    methodCard1Title: "精確到分鐘的沉默計算",
     methodCard1Text:
       "沉默時間從最後一則訊息的時間戳記開始，精確計算到分鐘，藉此區分正在進行的互動與歷史上的沉寂。",
     methodCard2Title: "輪流發言的回覆延遲",

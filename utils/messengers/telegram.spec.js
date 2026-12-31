@@ -63,6 +63,7 @@ test("reads rich text, Unix dates, service messages and media references from Te
   expect(result.messages).toEqual([
     {
       date: new Date("2025-12-01T12:00:00Z"),
+      hasSeconds: true,
       absolute_id: 0,
       author: "Mia",
       message: "Meet at noon 🥾 <This message was edited>",
