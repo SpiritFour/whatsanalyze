@@ -241,7 +241,7 @@ onUnmounted(() => observer.disconnect());
 
 .tools-group__track {
   // Fractional columns hint at the next card only when the row overflows.
-  --columns: min(var(--tool-count), 4.45);
+  --columns: min(var(--tool-count), 5.35);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: calc((100% + 1rem) / var(--columns) - 1rem);
@@ -260,7 +260,15 @@ onUnmounted(() => observer.disconnect());
     scroll-behavior: smooth;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1159px) {
+    --columns: min(var(--tool-count), 4.4);
+  }
+
+  @media (max-width: 979px) {
+    --columns: min(var(--tool-count), 3.4);
+  }
+
+  @media (max-width: 819px) {
     --columns: 2.4;
   }
 
@@ -387,6 +395,21 @@ onUnmounted(() => observer.disconnect());
 
   &--court {
     color: #a5b4fc;
+  }
+}
+
+@media (max-width: 700px) {
+  .tools-group {
+    gap: 0.6rem;
+  }
+
+  .tool-card {
+    padding: 1rem;
+  }
+
+  .tool-card__header,
+  .tool-card__desc {
+    margin-bottom: 0.5rem;
   }
 }
 </style>

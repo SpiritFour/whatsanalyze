@@ -232,6 +232,24 @@ const steps = computed(() => [
   width: 100%;
 }
 
+@media (max-width: 700px) {
+  :deep(.landing-hero) {
+    padding-block: 1rem 1.5rem;
+  }
+  :deep(.landing-hero__eyebrow) {
+    margin-bottom: 0.3rem;
+  }
+  :deep(.landing-hero__subtitle) {
+    margin-top: 0.4rem;
+  }
+  :deep(.landing-hero__visual) {
+    margin-top: 1rem;
+  }
+  .tools-directory {
+    gap: 1.25rem;
+  }
+}
+
 .landing-page__guide-link {
   margin-top: 2rem;
   text-align: center;

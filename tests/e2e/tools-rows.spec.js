@@ -13,7 +13,7 @@ test("tool rows preview the next card and let the keyboard reach both ends @mobi
     await group.scrollIntoViewIfNeeded();
     const cards = group.locator(".tool-card");
     const count = await cards.count();
-    const columns = isMobile ? 1 : Math.min(count, 4);
+    const columns = isMobile ? 1 : Math.min(count, 5);
     expect(
       await cards.evaluateAll(
         (links) => new Set(links.map((a) => a.offsetTop)).size,
@@ -21,10 +21,10 @@ test("tool rows preview the next card and let the keyboard reach both ends @mobi
     ).toBe(1);
     const title = await group.locator("h2").boundingBox();
     expect((await cards.first().boundingBox()).x).toBeCloseTo(title.x);
+    await expect(cards.nth(columns - 1)).toBeInViewport({ ratio: 0.99 });
     const buttons = group.getByRole("button");
     if (count === columns) {
       await expect(buttons).toHaveCount(0);
-      await expect(cards.last()).toBeInViewport({ ratio: 0.99 });
       continue;
     }
 
@@ -48,6 +48,7 @@ test("tool rows preview the next card and let the keyboard reach both ends @mobi
     }
     await expect(next).toBeHidden();
     await expect(cards.last()).toBeFocused();
+    await expect(cards.last()).toHaveCSS("outline-style", "solid");
     await previous.focus();
     for (let i = count - columns - 1; i >= 0; i--) {
       await page.keyboard.press("Enter");
@@ -55,6 +56,7 @@ test("tool rows preview the next card and let the keyboard reach both ends @mobi
     }
     await expect(previous).toBeHidden();
     await expect(cards.first()).toBeFocused();
+    await expect(cards.first()).toHaveCSS("outline-style", "solid");
 
     // Tabbing through the links scrolls the row as well.
     for (let i = 1; i < count; i++) {
@@ -76,6 +78,7 @@ test("hover reveals only available directions at the card edges", async ({
   const cards = row.locator(".tool-card");
   const next = row.getByRole("button", { name: /Next tool/ });
   const previous = row.getByRole("button", { name: /Previous tool/ });
+  await expect(cards.last()).toHaveAttribute("href", "/tools/chat-viewer/");
   await row.scrollIntoViewIfNeeded();
   await expect(next).toHaveCSS("pointer-events", "none");
   await cards.first().hover();
