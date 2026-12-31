@@ -392,6 +392,16 @@ export class PdfWriter {
       this.cursor += sliceEnd - consumed;
       consumed = sliceEnd;
 
+      // Only the padding below the last line is left: nothing to continue
+      // overleaf, where the marker would land on the next row.
+      const hasMore = block.items.some(
+        (item) =>
+          item.kind !== "rect" &&
+          item.kind !== "link" &&
+          itemTop(item) - block.top >= consumed,
+      );
+      if (!hasMore && block.items.some(({ kind }) => kind !== "rect")) return;
+
       if (consumed < block.height) this.continuePage(block.chapter, table);
     }
   }
