@@ -1247,6 +1247,9 @@ export default {
     toolHeatmapTitle: "聊天高峰時段與熱度圖",
     toolHeatmapText:
       "分析 24 小時內聊天活動的高峰時段，比較白天與夜間的對話模式。",
+    toolViewerTitle: "聊天檢視器與搜尋",
+    toolViewerText:
+      "開啟匯出的聊天，像在 App 裡一樣閱讀。可以搜尋、依人物或日期篩選，並跳到任何一天。",
     openTool: "開啟工具",
     comingSoon: "即將推出",
     sectionPillarsEyebrow: "隱私優先的設計",
@@ -1499,6 +1502,7 @@ export default {
     aiPrivateLine: "你裝置上的免費 AI · 雲端 AI 可選",
     tryNow: "立即分析你的聊天",
     titles: {
+      viewer: "開啟並閱讀你的 {messenger} 聊天",
       beforeSwitch: "換到 Signal 之前，先把 {messenger} 聊天存成 PDF",
       voice: "把你的 {messenger} 語音訊息轉成文字",
       ai: "取得你的 {messenger} AI 聊天報告",
@@ -1517,6 +1521,7 @@ export default {
       newYear: "在你的 {messenger} 聊天中找出新年新希望",
     },
     ctas: {
+      viewer: "開啟我的聊天",
       beforeSwitch: "將聊天存成 PDF",
       voice: "轉錄我的語音訊息",
       ai: "用 AI 分析聊天",
@@ -2970,4 +2975,74 @@ export default {
   pageNameMessages: "WhatsApp 訊息與行數統計",
   pageNameWords: "WhatsApp 字數與詞彙統計",
   pageNameHeatmap: "WhatsApp 聊天高峰時段與 24 小時熱度圖",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 聊天檢視器：開啟、閱讀並搜尋匯出的聊天",
+    seoDescription:
+      "開啟匯出的 WhatsApp 聊天（.txt 或 .zip），像在 App 裡一樣閱讀。搜尋所有訊息，依人物或日期篩選。免費，全在你的裝置上處理。",
+    heroTitle: "開啟並閱讀匯出的 WhatsApp 聊天",
+    heroSubtitle:
+      "放上 .txt 或 .zip 檔案。像在 App 裡一樣閱讀、搜尋，並跳到任何一天。",
+    chatLabel: "這個聊天的訊息",
+    search: "搜尋這個聊天",
+    clearSearch: "清除搜尋",
+    searching: "搜尋中…",
+    hits: "第 {current} 個，共 {total} 個",
+    noHits: "沒有符合的結果",
+    next: "下一個結果",
+    previous: "上一個結果",
+    showList: "顯示清單",
+    hideList: "隱藏清單",
+    results: "搜尋結果",
+    filter: "篩選",
+    person: "人物",
+    everyone: "所有人",
+    from: "從",
+    to: "到",
+    media: "照片和影片",
+    links: "連結",
+    voice: "語音訊息",
+    documents: "文件",
+    show: "顯示訊息",
+    clearFilters: "清除篩選",
+    jump: "跳到日期",
+    count: "{count} 則訊息",
+    countFiltered: "{total} 則訊息中的 {count} 則",
+    wholeChat: "整個聊天匯出為",
+    pdf: "PDF",
+    court: "法庭用",
+    nothing: "沒有包含「{query}」的訊息",
+    nothingFiltered: "沒有符合這些篩選條件的訊息",
+    filtersOn: "只搜尋了篩選後的訊息。",
+    voiceNotSearched:
+      "有 1 則語音訊息沒有搜尋：只能搜尋文字。 | 有 {n} 則語音訊息沒有搜尋：只能搜尋文字。",
+    featuresTitle: "你可以做什麼",
+    feature1Title: "像在 App 裡一樣閱讀",
+    feature1Text:
+      "訊息以對話泡泡顯示，並標出日期。如果匯出時包含媒體，也能看到照片和語音訊息。",
+    feature2Title: "找到那則訊息",
+    feature2Text:
+      "每個結果都會標示出來，並連同傳送者和日期列在清單中。點一下就能跳過去。",
+    feature3Title: "縮小範圍",
+    feature3Text:
+      "只顯示某個人、某段時間，或只顯示照片、連結、語音訊息或文件。",
+    faqTitle: "關於開啟聊天的問題",
+    faq1Q: "如何開啟 WhatsApp 聊天的 .txt 檔案？",
+    faq1A: "在上方選擇 .txt 檔案，或 WhatsApp 儲存的 .zip 檔案。不需要解壓縮。",
+    faq2Q: "可以看到照片和語音訊息嗎？",
+    faq2A:
+      "可以，只要匯出聊天時包含媒體。請選擇 .zip 檔案，照片和語音訊息都在裡面。不含媒體的匯出檔只有文字。",
+    faq3Q: "我的聊天會上傳嗎？",
+    faq3A:
+      "不會。檔案在你的瀏覽器中讀取。聊天只儲存在這部裝置上，方便你再次開啟，你也可以隨時刪除。",
+    faq4Q: "只能開啟 WhatsApp 聊天嗎？",
+    faq4A:
+      "不是。也能開啟從 Signal、Telegram、Messenger、Instagram、LINE 和 KakaoTalk 匯出的檔案。",
+    guideLink: "如何匯出 WhatsApp 聊天",
+    ctaTitle: "找到你要找的訊息",
+    ctaButton: "開啟我的聊天",
+    ctaNote: "100% 私密 · 零伺服器上傳 · 無須註冊",
+    disclaimer:
+      "WhatsAnalyze 是獨立的開放原始碼專案，與 WhatsApp 或 Meta 無關聯，也未獲其認可或贊助。",
+  },
 };

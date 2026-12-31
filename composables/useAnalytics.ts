@@ -563,6 +563,21 @@ export const analyticsTools = {
   pdfPrint(full: boolean, where?: PdfPlace) {
     trackEvent("pdf_print", { full, where });
   },
+  /**
+   * The chat viewer: a search that has settled, and whether it found
+   * anything. Never what was searched for, nor how often it was found.
+   */
+  viewerSearch(found: boolean) {
+    trackEvent("chat_viewer_search", { outcome: found ? "found" : "nothing" });
+  },
+  /** A filter used: person, date, media, links, voice or documents. */
+  viewerFilter(mode: string) {
+    trackEvent("chat_viewer_filter", { mode });
+  },
+  /** A jump in the chat, and from what: next, previous, result, date, year. */
+  viewerJump(from: string) {
+    trackEvent("chat_viewer_jump", { from });
+  },
   hubClick(toolName: string) {
     trackEvent("tool_hub_click", { tool_name: toolName });
   },

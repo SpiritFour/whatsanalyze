@@ -271,6 +271,13 @@ useHead(() => ({
               url: "https://whatsanalyze.com/tools/whatsapp-to-pdf",
               applicationCategory: "UtilitiesApplication",
             },
+            {
+              "@type": "SoftwareApplication",
+              position: 8,
+              name: t("toolsHub.toolViewerTitle"),
+              url: "https://whatsanalyze.com/tools/chat-viewer",
+              applicationCategory: "UtilitiesApplication",
+            },
           ],
         },
       }),

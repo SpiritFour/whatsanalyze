@@ -1318,6 +1318,9 @@ export default {
     toolHeatmapTitle: "채팅 피크 시간 및 히트맵",
     toolHeatmapText:
       "24시간 동안 대화가 언제 가장 활발한지 분석하세요. 낮과 밤의 대화 패턴을 비교해 보세요.",
+    toolViewerTitle: "채팅 뷰어 및 검색",
+    toolViewerText:
+      "내보낸 채팅을 열어 앱에서처럼 읽어 보세요. 검색하고, 사람이나 날짜로 필터링하고, 원하는 날짜로 이동할 수 있어요.",
     openTool: "도구 열기",
     comingSoon: "곧 출시",
     sectionPillarsEyebrow: "설계부터 개인정보 보호",
@@ -1582,6 +1585,7 @@ export default {
     aiPrivateLine: "내 기기의 무료 AI · 클라우드 AI는 선택",
     tryNow: "지금 채팅 분석하기",
     titles: {
+      viewer: "{messenger} 채팅 열어서 읽기",
       beforeSwitch: "옮기기 전에 {messenger} 채팅을 PDF로 저장하세요",
       voice: "{messenger} 음성 메시지를 텍스트로",
       ai: "{messenger} 채팅 AI 리포트 받기",
@@ -1600,6 +1604,7 @@ export default {
       newYear: "{messenger} 대화에서 새해 다짐 찾기",
     },
     ctas: {
+      viewer: "내 채팅 열기",
       beforeSwitch: "채팅을 PDF로 저장",
       voice: "내 음성 메시지 변환하기",
       ai: "AI로 채팅 분석하기",
@@ -3125,4 +3130,75 @@ export default {
   pageNameMessages: "WhatsApp 메시지 & 줄 수 카운터",
   pageNameWords: "WhatsApp 단어 & 어휘 카운터",
   pageNameHeatmap: "WhatsApp 대화 피크 시간 & 24시간 히트맵",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp 채팅 뷰어: 내보낸 채팅 열기, 읽기, 검색",
+    seoDescription:
+      "내보낸 WhatsApp 채팅(.txt 또는 .zip)을 열어 앱에서처럼 읽어 보세요. 모든 메시지를 검색하고 사람이나 날짜로 필터링할 수 있어요. 무료이며 기기에서 처리돼요.",
+    heroTitle: "내보낸 WhatsApp 채팅 열어서 읽기",
+    heroSubtitle:
+      ".txt 또는 .zip 파일을 놓으세요. 앱에서처럼 읽고, 검색하고, 원하는 날짜로 이동할 수 있어요.",
+    chatLabel: "이 채팅의 메시지",
+    search: "채팅 검색",
+    clearSearch: "검색어 지우기",
+    searching: "검색 중…",
+    hits: "{total}개 중 {current}번째",
+    noHits: "결과 없음",
+    next: "다음 결과",
+    previous: "이전 결과",
+    showList: "목록 보기",
+    hideList: "목록 닫기",
+    results: "검색 결과",
+    filter: "필터",
+    person: "사람",
+    everyone: "모두",
+    from: "시작일",
+    to: "종료일",
+    media: "사진 및 동영상",
+    links: "링크",
+    voice: "음성 메시지",
+    documents: "문서",
+    show: "메시지 보기",
+    clearFilters: "필터 지우기",
+    jump: "날짜로 이동",
+    count: "메시지 {count}개",
+    countFiltered: "메시지 {total}개 중 {count}개",
+    wholeChat: "전체 채팅을",
+    pdf: "PDF로",
+    court: "법원 제출용으로",
+    nothing: "“{query}”이(가) 포함된 메시지가 없어요",
+    nothingFiltered: "이 필터에 맞는 메시지가 없어요",
+    filtersOn: "필터링된 메시지만 검색했어요.",
+    voiceNotSearched:
+      "음성 메시지 1개는 검색하지 않았어요. 텍스트만 검색할 수 있어요. | 음성 메시지 {n}개는 검색하지 않았어요. 텍스트만 검색할 수 있어요.",
+    featuresTitle: "할 수 있는 일",
+    feature1Title: "앱에서처럼 읽기",
+    feature1Text:
+      "메시지가 말풍선으로, 날짜별로 표시돼요. 미디어를 포함해 내보냈다면 사진과 음성 메시지도 볼 수 있어요.",
+    feature2Title: "찾던 메시지 찾기",
+    feature2Text:
+      "일치하는 부분이 표시되고, 보낸 사람과 날짜가 있는 목록에 나와요. 누르면 그 위치로 이동해요.",
+    feature3Title: "범위 좁히기",
+    feature3Text:
+      "한 사람, 특정 기간, 또는 사진, 링크, 음성 메시지, 문서만 볼 수 있어요.",
+    faqTitle: "채팅 열기에 대한 질문",
+    faq1Q: "WhatsApp 채팅 .txt 파일은 어떻게 여나요?",
+    faq1A:
+      "위에서 .txt 파일이나 WhatsApp이 저장한 .zip 파일을 그대로 선택하세요. 압축을 풀 필요가 없어요.",
+    faq2Q: "사진과 음성 메시지도 볼 수 있나요?",
+    faq2A:
+      "네, 미디어를 포함해 내보냈다면 볼 수 있어요. 사진과 음성 메시지가 들어 있는 .zip 파일을 선택하세요. 미디어 없이 내보낸 파일에는 텍스트만 있어요.",
+    faq3Q: "제 채팅이 업로드되나요?",
+    faq3A:
+      "아니요. 파일은 브라우저에서 읽어요. 다시 열 수 있도록 채팅은 이 기기에만 저장되고, 언제든지 삭제할 수 있어요.",
+    faq4Q: "WhatsApp 채팅만 열 수 있나요?",
+    faq4A:
+      "아니요. Signal, Telegram, Messenger, Instagram, LINE, KakaoTalk에서 내보낸 파일도 열 수 있어요.",
+    guideLink: "WhatsApp 채팅 내보내는 방법",
+    ctaTitle: "찾고 있는 메시지를 찾아보세요",
+    ctaButton: "내 채팅 열기",
+    ctaNote: "100% 비공개 · 서버 업로드 없음 · 회원 가입 불필요",
+    disclaimer:
+      "WhatsAnalyze는 독립적인 오픈 소스 프로젝트예요. WhatsApp 또는 Meta와 제휴하거나 이들의 승인·후원을 받지 않았어요.",
+  },
 };
