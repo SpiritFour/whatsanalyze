@@ -29,6 +29,11 @@ export interface ChatMessage {
     fileName: string;
   };
   additionalAttachments?: { fileName: string; label?: string }[];
+  /**
+   * Whether the export has this time to the second. Unknown (undefined) for
+   * a chat saved before the importers said so.
+   */
+  hasSeconds?: boolean;
   /** Position in the export, so grouping can be undone. */
   absolute_id?: number;
 }

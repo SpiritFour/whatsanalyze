@@ -516,7 +516,7 @@ export default {
       "Nachrichten erscheinen genau so, wie sie passiert sind – vom ersten bis zum letzten Tag.",
     docCard2Title: "Absender und Uhrzeit an jeder Nachricht",
     docCard2Text:
-      "Jeder Eintrag ist nummeriert, zugeordnet und sekundengenau mit Zeitstempel versehen.",
+      "Jeder Eintrag ist nummeriert und zugeordnet, mit Datum und Uhrzeit genau wie in deinem Export.",
     docCard3Title: "Druckfertige A4-Seiten",
     docCard3Text:
       "Ein paginiertes PDF, das sich leicht drucken, abheften und in einer Verhandlung zitieren lässt.",
@@ -1001,8 +1001,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Nüchternes Schwarz-Weiß-Protokoll mit Integritäts-Hash, Beweismittelverzeichnis und Unterschriftenfeld – für Gerichte und Behörden.",
-  pdfStyleCourtFeature1:
-    "Nummerierte Zeilen mit exakten Zeitstempeln (JJJJ-MM-TT HH:mm:ss)",
+  pdfStyleCourtFeature1: "Nummerierte Zeilen mit exakten Zeitstempeln",
   pdfStyleCourtFeature2:
     "SHA-256-Prüfsumme deiner Exportdatei auf dem Deckblatt",
   pdfStyleCourtFeature3:

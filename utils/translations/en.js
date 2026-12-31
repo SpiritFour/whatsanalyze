@@ -510,7 +510,7 @@ export default {
       "Messages appear exactly as they happened, from the first day to the last.",
     docCard2Title: "Sender and time on every message",
     docCard2Text:
-      "Each entry is numbered, attributed and timestamped, down to the second.",
+      "Each entry is numbered and attributed, with the date and time exactly as in your export.",
     docCard3Title: "Print-ready A4 pages",
     docCard3Text:
       "A paginated PDF that is easy to print, file, and reference in a hearing.",
@@ -988,8 +988,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Sober black-and-white transcript with integrity hash, exhibit index and signature page — made for courts and authorities.",
-  pdfStyleCourtFeature1:
-    "Numbered lines with exact timestamps (YYYY-MM-DD HH:mm:ss)",
+  pdfStyleCourtFeature1: "Numbered lines with exact timestamps",
   pdfStyleCourtFeature2:
     "SHA-256 fingerprint of your export file on the cover page",
   pdfStyleCourtFeature3:
@@ -2364,8 +2363,8 @@ export default {
     methodologyEyebrow: "Methodology & Precision",
     methodologyTitle: "How Inactivity & Turn-Taking Are Measured",
     methodologyText:
-      "Unlike WhatsApp's basic online status, exported chat logs provide millisecond-accurate conversation history.",
-    methodCard1Title: "Millisecond-Accurate Silence",
+      "Unlike WhatsApp's basic online status, exported chat logs provide a conversation history accurate to the minute.",
+    methodCard1Title: "Silence, Accurate to the Minute",
     methodCard1Text:
       "Elapsed time is calculated from the final message timestamp down to the minute, differentiating active exchanges from historical dormancies.",
     methodCard2Title: "Turn-Taking Response Latency",

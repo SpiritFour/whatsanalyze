@@ -501,7 +501,7 @@ export default {
       "메시지가 첫날부터 마지막 날까지 실제로 일어난 순서대로 나와요.",
     docCard2Title: "모든 메시지의 발신자와 시간",
     docCard2Text:
-      "각 항목에 번호가 붙고, 발신자가 표시되며, 초 단위까지 시간이 기록돼요.",
+      "각 항목에 번호가 붙고, 발신자가 표시되며, 날짜와 시간은 내보낸 파일에 있는 그대로 기록돼요.",
     docCard3Title: "인쇄용 A4 페이지",
     docCard3Text:
       "쪽 번호가 매겨진 PDF라서 인쇄, 보관, 심리에서 참조하기 쉬워요.",
@@ -973,8 +973,7 @@ export default {
   },
   pdfStyleCourtHint:
     "무결성 해시, 증거 목록과 서명 페이지가 포함된 차분한 흑백 기록본이에요. 법원과 기관을 위해 만들어졌어요.",
-  pdfStyleCourtFeature1:
-    "정확한 타임스탬프(YYYY-MM-DD HH:mm:ss)가 있는 번호 매긴 줄",
+  pdfStyleCourtFeature1: "정확한 타임스탬프가 있는 번호 매긴 줄",
   pdfStyleCourtFeature2: "표지에 있는 내보내기 파일의 SHA-256 지문",
   pdfStyleCourtFeature3: "각 첨부 파일과 해당 해시를 나열한 증거 목록",
   pdfStyleCourtFeature4: "제본 여백, “Page X of Y” 및 서명란",
@@ -2337,8 +2336,8 @@ export default {
     methodologyEyebrow: "분석 방법과 정밀도",
     methodologyTitle: "비활동과 주고받기는 이렇게 측정해요",
     methodologyText:
-      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 밀리초 단위까지 정확한 대화 이력이 담겨 있어요.",
-    methodCard1Title: "밀리초 단위의 정확한 침묵 측정",
+      "WhatsApp의 기본 온라인 상태와 달리, 내보낸 대화 기록에는 분 단위까지 정확한 대화 이력이 담겨 있어요.",
+    methodCard1Title: "분 단위의 정확한 침묵 측정",
     methodCard1Text:
       "마지막 메시지의 시간을 기준으로 분 단위까지 경과 시간을 계산해서, 활발한 주고받기와 과거의 휴면 구간을 구분해요.",
     methodCard2Title: "주고받기 응답 지연 시간",

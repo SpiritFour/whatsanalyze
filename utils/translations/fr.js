@@ -603,8 +603,7 @@ export default {
   },
   pdfStyleCourtHint:
     "Transcription sobre en noir et blanc avec empreinte d'intégrité, index des pièces et bloc de signature : pour les tribunaux et les administrations.",
-  pdfStyleCourtFeature1:
-    "Lignes numérotées avec horodatage exact (AAAA-MM-JJ HH:mm:ss)",
+  pdfStyleCourtFeature1: "Lignes numérotées avec horodatage exact",
   pdfStyleCourtFeature2:
     "Empreinte SHA-256 de votre fichier d'export sur la page de garde",
   pdfStyleCourtFeature3:
@@ -2336,7 +2335,7 @@ export default {
       "Les messages apparaissent exactement dans leur ordre d'envoi, du premier au dernier jour.",
     docCard2Title: "Expéditeur et heure sur chaque message",
     docCard2Text:
-      "Chaque intervention est numérotée et mentionne l'expéditeur ainsi que la date et l'heure à la seconde près.",
+      "Chaque intervention est numérotée et mentionne l'expéditeur ainsi que la date et l'heure, exactement comme dans votre export.",
     docCard3Title: "Présentation sobre et lisible",
     docCard3Text:
       "Pas de bulles de discussion encombrantes : une mise en page d'acte prête à être imprimée.",

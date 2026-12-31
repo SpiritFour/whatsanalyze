@@ -72,6 +72,32 @@ test("reads the Mac CSV with quoted line breaks", async () => {
   expect(pickChatFile(["photo.jpg", "Talk.csv"])).toBe("Talk.csv");
 });
 
+test("keeps the seconds an export has, and says when it has none", async () => {
+  const times = async (text) =>
+    (await importChatText(text)).messages.map((m) => [
+      m.date.getSeconds(),
+      m.hasSeconds,
+    ]);
+  expect(
+    await times(
+      'Date,User,Message\n2026-03-14 06:49:07,"Alice","hi"\n2026-03-14 06:50:00,"Bob","hey"\n',
+    ),
+  ).toEqual([
+    [7, true],
+    [0, true],
+  ]);
+  expect(
+    await times(
+      lines(
+        "Emma 님과 카카오톡 대화",
+        "저장한 날짜 : 2026. 3. 16. 오후 11:30",
+        "",
+        "2026. 3. 14. 오후 7:12, Emma : 안녕",
+      ),
+    ),
+  ).toEqual([[0, false]]);
+});
+
 test("keeps the media of an export zipped with its files", async () => {
   const zip = new JSZip();
   zip.file(

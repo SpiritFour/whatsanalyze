@@ -509,7 +509,7 @@ export default {
       "最初の日から最後の日まで、メッセージが実際に送られた順番どおりに並びます。",
     docCard2Title: "すべてのメッセージに送信者と時刻",
     docCard2Text:
-      "各項目に番号が付き、送信者が示され、秒単位のタイムスタンプが付きます。",
+      "各項目に番号が付き、送信者が示され、日時は書き出したファイルのとおりに記載されます。",
     docCard3Title: "印刷に対応したA4ページ",
     docCard3Text:
       "ページ分けされたPDFなので、印刷、ファイリング、審理での参照が簡単です。",
@@ -981,8 +981,7 @@ export default {
   },
   pdfStyleCourtHint:
     "白黒のシンプルな書き起こしで、整合性ハッシュ、証拠品の索引、署名ページ付き。裁判所や当局向けに作られています。",
-  pdfStyleCourtFeature1:
-    "正確なタイムスタンプ付きの行番号（YYYY-MM-DD HH:mm:ss）",
+  pdfStyleCourtFeature1: "正確なタイムスタンプ付きの行番号",
   pdfStyleCourtFeature2:
     "表紙に、エクスポートファイルのSHA-256フィンガープリントを記載",
   pdfStyleCourtFeature3:
@@ -2371,8 +2370,8 @@ export default {
     methodologyEyebrow: "方法と精度",
     methodologyTitle: "無反応とターンテイキングの測定方法",
     methodologyText:
-      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴にはミリ秒単位の正確なタイムスタンプが残っています。",
-    methodCard1Title: "ミリ秒単位の正確な無反応時間",
+      "WhatsApp の基本的なオンライン状態とは異なり、エクスポートしたトーク履歴には分単位の正確なタイムスタンプが残っています。",
+    methodCard1Title: "分単位の正確な無反応時間",
     methodCard1Text:
       "最後のメッセージのタイムスタンプから分単位で経過時間を計算し、活発なやり取りと過去の休眠期間を区別します。",
     methodCard2Title: "ターンテイキングの返信時間",

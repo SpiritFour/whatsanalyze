@@ -33,15 +33,16 @@ const MORNING = /^(?:am|a\.m\.|午前|上午|오전|ก่อนเที่ย�
  * A clock time in any of the forms these exports write: "21:05", "9:05 PM",
  * "PM 9:05", "午後9:05", "오후 9:05", "21:05 น.".
  *
- * @returns {{ hours: number, minutes: number } | null}
+ * @returns {{ hours: number, minutes: number, seconds?: number } | null}
+ *   `seconds` only where the export writes them
  */
 export function parseClock(value) {
   const match =
-    /^(?:([^\d\s]+)\s*)?(\d{1,2})[:：](\d{2})(?::\d{2})?(?:\s*([ap]\.?m\.?|น\.))?$/i.exec(
+    /^(?:([^\d\s]+)\s*)?(\d{1,2})[:：](\d{2})(?::(\d{2}))?(?:\s*([ap]\.?m\.?|น\.))?$/i.exec(
       normalize(value).trim(),
     );
   if (!match) return null;
-  const [, before, h, m, after] = match;
+  const [, before, h, m, s, after] = match;
   let hours = Number(h);
   const minutes = Number(m);
   const marker = after && !/^น/.test(after) ? after : before;
@@ -53,14 +54,23 @@ export function parseClock(value) {
     return null;
   }
   if (hours > 23 || minutes > 59) return null;
-  return { hours, minutes };
+  return s === undefined
+    ? { hours, minutes }
+    : { hours, minutes, seconds: Number(s) };
 }
 
 /** A local date, or null for one that doesn't exist (a 31st of April). */
-export function localDate(year, month, day, hours = 0, minutes = 0) {
+export function localDate(
+  year,
+  month,
+  day,
+  hours = 0,
+  minutes = 0,
+  seconds = 0,
+) {
   // Thai phones count years in the Buddhist era.
   const y = year > 2400 ? year - 543 : year;
-  const date = new Date(y, month - 1, day, hours, minutes);
+  const date = new Date(y, month - 1, day, hours, minutes, seconds);
   return date.getFullYear() === y &&
     date.getMonth() === month - 1 &&
     date.getDate() === day

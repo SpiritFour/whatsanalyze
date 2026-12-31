@@ -222,6 +222,7 @@ describe.each(cases)("$name", (fixture) => {
           expect(typeof m.author).toBe("string");
           expect(m.author).toBe(m.author.trim());
           expect(typeof m.message).toBe("string");
+          expect(typeof m.hasSeconds).toBe("boolean");
         }
         expect(analyzeMessages(messages).totalMessages).toBe(summary.messages);
       },

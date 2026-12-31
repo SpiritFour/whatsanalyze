@@ -16,7 +16,10 @@ import {
   isSystemMessage,
   normalizeMessageText,
   sha256Hex,
+  timePrecision,
 } from "~/utils/courtEvidence";
+import { importChatText } from "~/utils/messengers";
+import { revive, toStored } from "~/utils/library/months";
 
 // Browsers and web workers have Web Crypto as a global, jest's node
 // environment does not.
@@ -137,6 +140,75 @@ describe("buildTranscript", () => {
       start: "2023-04-01 10:00:00",
       end: "2023-04-03 09:30:00",
     });
+  });
+});
+
+describe("how precise the times are", () => {
+  const minutes = [
+    "3/14/26, 9:15 AM - Alice: Did you get my messages?",
+    "3/14/26, 9:16 PM - Bob: Yes, all of them.",
+  ].join("\n");
+  // On the minute, as a message can be: the export still has the seconds.
+  const seconds = [
+    "[3/14/26, 9:15:00 AM] Alice: Did you get my messages?",
+    "[3/14/26, 9:16:00 PM] Bob: Yes, all of them.",
+  ].join("\n");
+  const timesOf = (messages) =>
+    buildTranscript(messages, participants).rows.map((row) => row.timestamp);
+
+  it("never prints seconds the export doesn't have", async () => {
+    const { messages } = await importChatText(minutes);
+    const { rows, stats } = buildTranscript(messages, participants);
+    expect(rows.map((row) => row.timestamp)).toEqual([
+      "2026-03-14 09:15",
+      "2026-03-14 21:16",
+    ]);
+    expect(stats).toMatchObject({
+      timePrecision: "minutes",
+      start: "2026-03-14 09:15",
+      end: "2026-03-14 21:16",
+    });
+    expect(buildRoster(messages, participants)[0].first).toBe(
+      "2026-03-14 09:15",
+    );
+  });
+
+  it("prints the seconds of an export that has them, :00 included", async () => {
+    const { messages } = await importChatText(seconds);
+    expect(timesOf(messages)).toEqual([
+      "2026-03-14 09:15:00",
+      "2026-03-14 21:16:00",
+    ]);
+    expect(timePrecision(messages)).toBe("seconds");
+  });
+
+  it("prints each part of a chat made of two exports as its export has it", async () => {
+    const messages = [
+      ...(await importChatText(minutes)).messages,
+      ...(await importChatText(seconds)).messages,
+    ];
+    expect(timesOf(messages)).toEqual([
+      "2026-03-14 09:15",
+      "2026-03-14 21:16",
+      "2026-03-14 09:15:00",
+      "2026-03-14 21:16:00",
+    ]);
+    expect(timePrecision(messages)).toBe("mixed");
+  });
+
+  it("still knows after the chat was saved and opened again", async () => {
+    for (const text of [minutes, seconds]) {
+      const { messages } = await importChatText(text);
+      const opened = revive(JSON.parse(JSON.stringify(messages.map(toStored))));
+      expect(timesOf(opened)).toEqual(timesOf(messages));
+    }
+  });
+
+  it("goes by the dates of a chat saved without a note on them", () => {
+    expect(timePrecision(chat)).toBe("seconds");
+    expect(timePrecision([message("Alice", "Hi", "2023-04-01T10:01:00")])).toBe(
+      "minutes",
+    );
   });
 });
 
