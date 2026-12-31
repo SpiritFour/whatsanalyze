@@ -2289,6 +2289,24 @@ export default {
     disclaimer:
       "WhatsAnalyze est indépendant et n'est pas affilié à WhatsApp ni à Meta. Une analyse par IA est un point de vue pour prendre du recul, pas une thérapie ni un conseil professionnel.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "De quelle partie avez-vous besoin ?",
+    whole: "Toute la discussion",
+    period: "Une période",
+    tip: "Ajoutez quelques jours avant et après. Cela montre le contexte.",
+    count: "{count} messages",
+    countOne: "1 message",
+    pages: "{messages}, environ {pages} pages",
+    reversed: "Le premier jour est après le dernier.",
+    empty:
+      "Aucun message dans cette période. La discussion va du {from} au {to}.",
+    all: "Cette période couvre toute la discussion.",
+    excerptNote:
+      "Le document précise qu'il s'agit d'un extrait. Les numéros des messages sont ceux de la discussion complète.",
+    language: "Langue du document",
+    languageHint: "Les messages restent dans leur langue d'origine.",
+  },
   courtEvidence: {
     videoLabel: "Comment une discussion WhatsApp devient un PDF numéroté",
     videoNote:

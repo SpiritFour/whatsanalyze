@@ -8,6 +8,7 @@ const path = require("node:path");
 const zlib = require("node:zlib");
 const JSZip = require("jszip");
 const {
+  EXAMPLE_CHAT,
   activeSubscription,
   analyzeChat,
   expect,
@@ -903,6 +904,70 @@ test.describe("the court evidence PDF", () => {
       .click();
     const pdf = (await downloadPreview(page)).toString("latin1");
     expect(pdf).toMatch(/\/MediaBox \[0 0 612(\.\d*)? 792(\.\d*)?\]/);
+  });
+
+  test("prints a period of the chat in German, and says that it is an excerpt @mobile", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await page.goto("/de/tools/court-evidence?free=1");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(EXAMPLE_CHAT);
+
+    // The page's language is the document's, and the whole chat the default.
+    await expect(page.locator('[name="court-language"]')).toHaveValue("de");
+    await page.locator('input[name="court-part"][value="true"]').check();
+    const from = page.locator('input[name="court-from"]');
+    const to = page.locator('input[name="court-to"]');
+    const count = page.locator("[data-court-count]");
+
+    // Nothing to download without messages, or with the days swapped.
+    await from.fill("2020-03-01");
+    await to.fill("2020-05-31");
+    await expect(count).toContainText("Keine Nachrichten in diesem Zeitraum");
+    await expect(page.locator("#payButton")).toHaveAttribute("inert", "");
+    await from.fill("2020-12-20");
+    await to.fill("2020-09-15");
+    await expect(count).toContainText("Der erste Tag liegt nach dem letzten");
+
+    await from.fill("2020-09-27");
+    await to.fill("2020-12-16");
+    await expect(count).toContainText("212 Nachrichten");
+    await expect(page.locator("#payButton")).not.toHaveAttribute("inert", "");
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("[data-pdf-sample]").click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(
+      /^WhatsAnalyze Chat-Abschrift - Auszug 2020-09-27 bis 2020-12-16 - J\w+ Doe\.pdf$/,
+    );
+    const pdf = await fs.readFile(await download.path());
+    const text = pdfText(pdf).replace(/\s+/g, "");
+
+    expect(text).toContain("AUSZUGAUSEINEMWHATSAPP-CHAT");
+    expect(text).toContain("27.September2020bis16.Dezember2020");
+    expect(text).toContain("230bis441von537");
+    expect(text).toContain("229frühereNachrichtensindnichtTeildiesesAuszugs.");
+    expect(text).toContain("96spätereNachrichtensindnichtTeildiesesAuszugs.");
+    expect(text).toContain("UNVERÄNDERTEWIEDERGABE");
+    // Numbered as in the whole chat, dated in German.
+    expect(text).toMatch(/023027\.Sept\.2020,\d\d:\d\d/);
+    expect(text).not.toContain("0229");
+    // It never claims to be the whole chat, and has no English of its own.
+    expect(text).toContain("isteinAuszugundnichtdervollständigeChat");
+    expect(text).not.toContain("gibtdenChatvollständig");
+    expect(text).not.toMatch(
+      /TRANSCRIPT|Sourcefile|Pageof|Generatedclient|declare|Precisionof|excerpt/i,
+    );
+    expect(pdf.toString("latin1")).toMatch(/\/Lang \(de\)/);
+
+    // How much and in which language, but not which days.
+    const [made] = (await gaEvents(page)).filter(
+      ({ name }) => name === "pdf_generated",
+    );
+    expect(made.params.mode).toBe("excerpt_de");
+    expect(JSON.stringify(made.params)).not.toContain("2020-");
   });
 
   test("reproduces image exhibits from a zip export", async ({ page }) => {

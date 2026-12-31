@@ -443,6 +443,22 @@ export default {
     errorPortalMissing: "缺少電子郵件或訂閱編號。",
     errorPortalFailed: "無法開啟客戶入口網站。",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "你需要哪個部分？",
+    whole: "整段對話",
+    period: "一段期間",
+    tip: "請多納入前後幾天，才能看出前後脈絡。",
+    count: "{count} 則訊息",
+    countOne: "1 則訊息",
+    pages: "{messages}，約 {pages} 頁",
+    reversed: "開始日期晚於結束日期。",
+    empty: "這段期間沒有訊息。對話期間為 {from} 至 {to}。",
+    all: "這段期間涵蓋整段對話。",
+    excerptNote: "文件會註明這是節錄。訊息編號與完整對話相同。",
+    language: "文件語言",
+    languageHint: "訊息會保留原本的語言。",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp 聊天如何變成逐行編號的 PDF",
     videoNote: "AI 生成影片（英語配音、中文字幕），片中人物並非真人。",

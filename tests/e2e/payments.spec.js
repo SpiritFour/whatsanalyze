@@ -239,6 +239,39 @@ test.describe("buying the full PDF once", () => {
     });
   });
 
+  test("makes the excerpt that was chosen before paying, and unlocks the whole chat", async ({
+    page,
+  }) => {
+    await stubCallable(page, "getCheckoutSession", paidSession);
+    await stubStripeCheckout(page);
+
+    await page.goto("/tools/court-evidence");
+    await page
+      .locator("#dropzone-slot input[type=file]")
+      .setInputFiles(EXAMPLE_CHAT);
+    await page.locator('[name="court-language"]').selectOption("de");
+    await page.locator('input[name="court-part"][value="true"]').check();
+    await page.locator('input[name="court-from"]').fill("2020-09-27");
+    await page.locator('input[name="court-to"]').fill("2020-12-16");
+    await startOneTimeCheckout(page);
+
+    const downloadPromise = page.waitForEvent("download");
+    await page.goto(
+      `/tools/court-evidence?session_id=cs_test_paid&payment_success=true`,
+    );
+    expect((await downloadPromise).suggestedFilename()).toContain(
+      "Auszug 2020-09-27 bis 2020-12-16",
+    );
+
+    // Paid for once: any other period of this chat, and all of it.
+    await page.locator('input[name="court-part"][value="false"]').check();
+    const whole = page.waitForEvent("download");
+    await page.locator("[data-pdf-download]").click();
+    expect((await whole).suggestedFilename()).toMatch(
+      /^WhatsAnalyze Chat-Abschrift - J\w+ Doe\.pdf$/,
+    );
+  });
+
   test("hands the GA identifiers to checkout, so the sale can be attributed", async ({
     page,
   }) => {

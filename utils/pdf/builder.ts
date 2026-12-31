@@ -220,6 +220,8 @@ export class PdfBuilder {
     backgroundImage?: ChapterValue;
     /** Fonts beyond the default, embedded and laid out from the same bytes. */
     fonts?: PdfFont[];
+    /** The document's language, for the file: "de". */
+    language?: string;
     /** Only fetch emoji artwork when there is an emoji to draw. */
     needsEmoji: boolean;
   }): Promise<PdfBuilder> {
@@ -236,6 +238,7 @@ export class PdfBuilder {
       background: options.background,
       backgroundImage: options.backgroundImage,
       fonts: options.fonts,
+      language: options.language,
     });
     return new PdfBuilder(surface, writer, sprite, options.fonts ?? []);
   }

@@ -251,39 +251,12 @@
 
               <div class="chat-pdf__field">
                 <span>{{ t("pdfTool.dateRange") }}</span>
-                <div class="chat-pdf__dates">
-                  <input
-                    v-model="options.from"
-                    type="date"
-                    name="chat-from"
-                    :min="chatDays.first"
-                    :max="options.to || chatDays.last"
-                    :aria-label="t('pdfTool.dateFrom')"
-                  />
-                  <span aria-hidden="true">–</span>
-                  <input
-                    v-model="options.to"
-                    type="date"
-                    name="chat-to"
-                    :min="options.from || chatDays.first"
-                    :max="chatDays.last"
-                    :aria-label="t('pdfTool.dateTo')"
-                  />
-                </div>
-                <!-- The usual choices without typing a date -->
-                <div v-if="dateRanges.length > 1" class="chat-pdf__ranges">
-                  <button
-                    v-for="range in dateRanges"
-                    :key="range.months"
-                    type="button"
-                    class="chat-pdf__range"
-                    :class="{ 'is-selected': isRange(range.months) }"
-                    :aria-pressed="isRange(range.months)"
-                    @click="setRange(range.months)"
-                  >
-                    {{ t(range.label) }}
-                  </button>
-                </div>
+                <DateRange
+                  v-model:from="options.from"
+                  v-model:to="options.to"
+                  :days="chatDays"
+                  name="chat"
+                />
               </div>
             </fieldset>
           </div>
@@ -446,12 +419,14 @@ import {
 import { storeToRefs } from "pinia";
 import ChatPreview from "~/components/tools/ChatPreview.vue";
 import ChatPdfDesign from "~/components/tools/ChatPdfDesign.vue";
+import DateRange from "~/components/tools/DateRange.vue";
 import CoverPreview from "~/components/tools/CoverPreview.vue";
 import PdfDownloadPopup from "~/components/ChatVisualization/PdfDownloadPopup.vue";
 import OneTimePurchaseReturn from "~/components/ChatVisualization/OneTimePurchaseReturn.vue";
 import { Chat } from "~/utils/transformChatData";
 import PdfAnalyticsCapture from "~/components/pdf/AnalyticsCapture.vue";
 import { useSubscriptionStore } from "~/stores/subscription";
+import { chatDays as daysOf } from "~/utils/chatDays";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
   chatCoverContent,
@@ -611,15 +586,7 @@ const writtenCount = computed(
 );
 
 /** The chat's first and last day, as bounds for the date range. */
-const chatDays = computed(() => {
-  const messages = chat.value?.chatObject || [];
-  const iso = (date) => {
-    if (!date) return "";
-    const d = new Date(date);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  };
-  return { first: iso(messages[0]?.date), last: iso(messages.at(-1)?.date) };
-});
+const chatDays = computed(() => daysOf(chat.value?.chatObject));
 
 // ----- reset: everything back to how a new chat starts, the point of view
 // kept. Photos chosen earlier stay stored, unused, until picked again.
@@ -646,40 +613,6 @@ function resetDesign() {
   analyticsTools.pdfDesignReset();
   // One tap, not a change for every option it sets back.
   trackDesignFromHere();
-}
-
-// ----- date shortcuts: the last month, three months or year of the chat
-const RANGES = [
-  { months: 0, label: "pdfTool.dateReset" },
-  { months: 1, label: "pdfTool.dateLastMonth" },
-  { months: 3, label: "pdfTool.dateLast3Months" },
-  { months: 12, label: "pdfTool.dateLastYear" },
-];
-// Only the ones shorter than the chat: "last year" of a five-day chat is
-// the whole chat, and would light up next to "All days".
-const dateRanges = computed(() =>
-  RANGES.filter(
-    (range) => !range.months || rangeStart(range.months) > chatDays.value.first,
-  ),
-);
-
-/** The first day of the last `months` of the chat, as YYYY-MM-DD. */
-function rangeStart(months) {
-  const last = chatDays.value.last;
-  if (!months || !last) return "";
-  const [y, m, d] = last.split("-").map(Number);
-  const start = new Date(y, m - 1 - months, d + 1);
-  const iso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
-  return iso < chatDays.value.first ? chatDays.value.first : iso;
-}
-
-function setRange(months) {
-  options.from = rangeStart(months);
-  options.to = "";
-}
-
-function isRange(months) {
-  return options.to === "" && options.from === rangeStart(months);
 }
 
 const geometry = computed(() => chatGeometry(options.paper));
@@ -1756,29 +1689,6 @@ onBeforeUnmount(() => {
   color: $wa-ink;
 }
 
-.chat-pdf__ranges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.15rem;
-}
-
-.chat-pdf__range {
-  padding: 0.25rem 0.65rem;
-  border: 1px solid $wa-border;
-  border-radius: 999px;
-  background: $wa-surface-white;
-  color: $wa-ink;
-  font-size: 0.8rem;
-  cursor: pointer;
-
-  &.is-selected {
-    border-color: $wa-accent;
-    background: $wa-accent;
-    color: #ffffff;
-  }
-}
-
 .chat-pdf__reset {
   display: block;
   width: 100%;
@@ -1886,24 +1796,6 @@ onBeforeUnmount(() => {
 
   .pro-chip {
     margin: 0 0.3rem 0 0;
-  }
-}
-
-.chat-pdf__dates {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-
-  input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.4rem 0.5rem;
-    border: 1px solid $wa-border;
-    border-radius: $wa-radius-md;
-    background: $wa-surface-white;
-    color: $wa-ink;
-    font: inherit;
-    font-size: 0.85rem;
   }
 }
 

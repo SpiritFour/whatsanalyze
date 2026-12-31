@@ -461,6 +461,23 @@ export default {
     errorPortalMissing: "ईमेल या सब्सक्रिप्शन ID नहीं है।",
     errorPortalFailed: "ग्राहक पोर्टल नहीं खुल सका।",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "आपको कौन-सा हिस्सा चाहिए?",
+    whole: "पूरी चैट",
+    period: "एक अवधि",
+    tip: "पहले और बाद के कुछ दिन भी शामिल करें। इससे संदर्भ दिखता है।",
+    count: "{count} मैसेज",
+    countOne: "1 मैसेज",
+    pages: "{messages}, लगभग {pages} पेज",
+    reversed: "पहला दिन आख़िरी दिन के बाद का है।",
+    empty: "इस अवधि में कोई मैसेज नहीं है। चैट {from} से {to} तक की है।",
+    all: "इस अवधि में पूरी चैट आ जाती है।",
+    excerptNote:
+      "दस्तावेज़ में लिखा होता है कि यह एक अंश है। मैसेज के नंबर पूरी चैट वाले ही रहते हैं।",
+    language: "दस्तावेज़ की भाषा",
+    languageHint: "मैसेज अपनी मूल भाषा में ही रहते हैं।",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp चैट नंबर वाली PDF कैसे बनती है",
     videoNote:

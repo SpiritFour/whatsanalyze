@@ -468,6 +468,24 @@ export default {
       "メールアドレスまたはサブスクリプションIDがありません。",
     errorPortalFailed: "お客様ポータルを開けませんでした。",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "どの部分が必要ですか？",
+    whole: "チャット全体",
+    period: "期間を指定",
+    tip: "前後の数日も含めると、話の流れが伝わります。",
+    count: "{count}件のメッセージ",
+    countOne: "1件のメッセージ",
+    pages: "{messages}、約{pages}ページ",
+    reversed: "開始日が終了日より後になっています。",
+    empty:
+      "この期間にメッセージはありません。このチャットは{from}から{to}までです。",
+    all: "この期間はチャット全体を含みます。",
+    excerptNote:
+      "文書には抜粋であることが記載されます。メッセージの番号はチャット全体の番号のままです。",
+    language: "文書の言語",
+    languageHint: "メッセージは元の言語のままです。",
+  },
   courtEvidence: {
     videoLabel: "WhatsAppのチャットが行番号付きPDFになるまで",
     videoNote:

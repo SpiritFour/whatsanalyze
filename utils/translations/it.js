@@ -2257,6 +2257,23 @@ export default {
     disclaimer:
       "WhatsAnalyze è indipendente e non è affiliato a WhatsApp o Meta. Un'analisi con IA è una prospettiva su cui riflettere, non terapia né consulenza professionale.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Quale parte ti serve?",
+    whole: "Tutta la chat",
+    period: "Un periodo",
+    tip: "Includi qualche giorno prima e dopo. Mostra il contesto.",
+    count: "{count} messaggi",
+    countOne: "1 messaggio",
+    pages: "{messages}, circa {pages} pagine",
+    reversed: "Il primo giorno è successivo all'ultimo.",
+    empty: "Nessun messaggio in questo periodo. La chat va dal {from} al {to}.",
+    all: "Questo periodo comprende tutta la chat.",
+    excerptNote:
+      "Il documento dice che è un estratto. I numeri dei messaggi sono quelli della chat completa.",
+    language: "Lingua del documento",
+    languageHint: "I messaggi restano nella loro lingua originale.",
+  },
   courtEvidence: {
     videoLabel: "Come una chat WhatsApp diventa un PDF numerato",
     videoNote:

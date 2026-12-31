@@ -475,6 +475,24 @@ export default {
     errorPortalMissing: "E-Mail oder Abo-ID fehlt.",
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Welchen Teil brauchst du?",
+    whole: "Den ganzen Chat",
+    period: "Einen Zeitraum",
+    tip: "Nimm ein paar Tage davor und danach dazu. Das zeigt den Zusammenhang.",
+    count: "{count} Nachrichten",
+    countOne: "1 Nachricht",
+    pages: "{messages}, etwa {pages} Seiten",
+    reversed: "Der erste Tag liegt nach dem letzten.",
+    empty:
+      "Keine Nachrichten in diesem Zeitraum. Der Chat geht vom {from} bis zum {to}.",
+    all: "Dieser Zeitraum umfasst den ganzen Chat.",
+    excerptNote:
+      "Im Dokument steht, dass es ein Auszug ist. Die Nummern der Nachrichten sind die des ganzen Chats.",
+    language: "Sprache des Dokuments",
+    languageHint: "Die Nachrichten bleiben in ihrer Originalsprache.",
+  },
   courtEvidence: {
     videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
     videoNote:
