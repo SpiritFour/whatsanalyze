@@ -1,0 +1,1 @@
+import{W as e,p as t}from"./CfdpfdXy.js";import{t as n}from"./v7xtZ27F.js";var r={__name:`how-to-export-your-telegram-chat`,setup(r){return(r,i)=>(e(),t(n,{messenger:`telegram`}))}};export{r as default};
