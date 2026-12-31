@@ -24,6 +24,7 @@ const expectedFiles = [
   "tools/message-counter/index.html",
   "tools/word-counter/index.html",
   "tools/chat-heatmap/index.html",
+  "tools/chat-viewer/index.html",
   "tools/same-fight-again/index.html",
   "tools/new-year-resolutions/index.html",
   "tools/always-texting-first/index.html",
@@ -50,6 +51,7 @@ const expectedFiles = [
   "de/tools/message-counter/index.html",
   "de/tools/word-counter/index.html",
   "de/tools/chat-heatmap/index.html",
+  "de/tools/chat-viewer/index.html",
   "de/tools/same-fight-again/index.html",
   "de/tools/new-year-resolutions/index.html",
   "de/tools/always-texting-first/index.html",
@@ -360,6 +362,7 @@ for (const slug of [
   "message-counter",
   "word-counter",
   "chat-heatmap",
+  "chat-viewer",
   "whatsapp-to-pdf",
 ]) {
   const urlPath = `/tools/${slug}/`;

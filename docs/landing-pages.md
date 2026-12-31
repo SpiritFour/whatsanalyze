@@ -9,6 +9,7 @@ product. Each page targets a specific search intent, converts to the analyzer
 | Route | Intent | Hero visual |
 | --- | --- | --- |
 | `/tools/inactivity` | Inactivity & last message tracker | Client-side dropzone (`ToolDropzone`) |
+| `/tools/chat-viewer` | Open, read and search an exported chat | Drop box with the chat on the page (`components/chat-viewer/`), only the messages around the screen drawn |
 | `/tools/court-evidence` | Legal evidence: harassment, divorce/custody, work disputes | Video, one file per language (`static/video/`); the transcript mockup (`LandingDocMock wide`) in the section below |
 | `/tools/proof-of-relationship` | Visa/immigration: proving a genuine relationship | CSS stats mockup (`LandingStatsMock`) |
 | `/tools/same-fight-again` | The same argument again and again: understand the pattern | Drop box to the AI reading (`?ask=better`), example `AiReport` |

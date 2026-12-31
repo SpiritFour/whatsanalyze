@@ -1309,6 +1309,9 @@ export default {
     toolHeatmapTitle: "שעות שיא בצ'אט ומפת חום",
     toolHeatmapText:
       "נתחו מתי הפעילות בשיחה מגיעה לשיא לאורך 24 שעות. השוו בין דפוסי השיחה ביום ובלילה.",
+    toolViewerTitle: "צפייה וחיפוש בצ'אט",
+    toolViewerText:
+      "פתחו צ'אט שיוצא וקראו אותו כמו באפליקציה. חפשו בו, סננו לפי אדם או תאריך וקפצו לכל יום.",
     openTool: "פתיחת הכלי",
     comingSoon: "בקרוב",
     sectionPillarsEyebrow: "פרטיות מובנית",
@@ -1568,6 +1571,7 @@ export default {
     aiPrivateLine: "AI חינמי במכשיר שלכם · AI בענן לבחירה",
     tryNow: "נתחו את הצ׳אט עכשיו",
     titles: {
+      viewer: "פתחו וקראו את הצ׳אט שלכם ב־{messenger}",
       beforeSwitch: "שמרו את הצ׳אט ב־{messenger} כ־PDF לפני המעבר",
       voice: "הפכו את ההודעות הקוליות ב־{messenger} לטקסט",
       ai: "קבלו דוח AI על הצ׳אט ב־{messenger}",
@@ -1586,6 +1590,7 @@ export default {
       newYear: "מצאו החלטות לשנה החדשה בצ'אט ה־{messenger} שלכם",
     },
     ctas: {
+      viewer: "פתיחת הצ'אט שלי",
       beforeSwitch: "שמירת הצ׳אט כ־PDF",
       voice: "תמלול ההודעות הקוליות שלי",
       ai: "ניתוח הצ׳אט עם AI",
@@ -3074,4 +3079,75 @@ export default {
   pageNameMessages: "מונה הודעות ושורות ב-WhatsApp",
   pageNameWords: "מונה מילים ואוצר מילים ל-WhatsApp",
   pageNameHeatmap: "שעות השיא בצ'אטים של WhatsApp ומפת חום של 24 שעות",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "צפייה בצ'אט WhatsApp: פתיחה, קריאה וחיפוש בצ'אט שיוצא",
+    seoDescription:
+      "פתחו צ'אט WhatsApp שיוצא (.txt או .zip) וקראו אותו כמו באפליקציה. חיפוש בכל ההודעות וסינון לפי אדם או תאריך. בחינם, במכשיר שלכם.",
+    heroTitle: "פתיחה וקריאה של צ'אט WhatsApp שיוצא",
+    heroSubtitle:
+      "גררו לכאן את קובץ ה-.txt או ה-.zip. קראו את הצ'אט כמו באפליקציה, חפשו בו וקפצו לכל יום.",
+    chatLabel: "ההודעות בצ'אט הזה",
+    search: "חיפוש בצ'אט",
+    clearSearch: "ניקוי החיפוש",
+    searching: "מחפשים…",
+    hits: "{current} מתוך {total}",
+    noHits: "אין תוצאות",
+    next: "התוצאה הבאה",
+    previous: "התוצאה הקודמת",
+    showList: "הצגת הרשימה",
+    hideList: "הסתרת הרשימה",
+    results: "תוצאות החיפוש",
+    filter: "סינון",
+    person: "אדם",
+    everyone: "כולם",
+    from: "מתאריך",
+    to: "עד תאריך",
+    media: "תמונות וסרטונים",
+    links: "קישורים",
+    voice: "הודעות קוליות",
+    documents: "מסמכים",
+    show: "הצגת ההודעות",
+    clearFilters: "ניקוי הסינון",
+    jump: "קפיצה לתאריך",
+    count: "{count} הודעות",
+    countFiltered: "{count} מתוך {total} הודעות",
+    wholeChat: "כל הצ'אט בתור",
+    pdf: "PDF",
+    court: "לבית המשפט",
+    nothing: 'אין הודעה עם "{query}"',
+    nothingFiltered: "אין הודעות שמתאימות לסינון הזה",
+    filtersOn: "החיפוש כלל רק את ההודעות המסוננות.",
+    voiceNotSearched:
+      "הודעה קולית אחת לא נכללה בחיפוש: אפשר לחפש רק בטקסט. | {n} הודעות קוליות לא נכללו בחיפוש: אפשר לחפש רק בטקסט.",
+    featuresTitle: "מה אפשר לעשות",
+    feature1Title: "לקרוא כמו באפליקציה",
+    feature1Text:
+      "ההודעות מופיעות בבועות, עם היום מעליהן. אם ייצאתם את הצ'אט עם מדיה, יופיעו גם התמונות וההודעות הקוליות.",
+    feature2Title: "למצוא את ההודעה ההיא",
+    feature2Text:
+      "כל תוצאה מסומנת ומופיעה ברשימה עם השולח והתאריך. הקישו עליה כדי להגיע אליה.",
+    feature3Title: "לצמצם",
+    feature3Text:
+      "הציגו אדם אחד, תקופה, או רק תמונות, קישורים, הודעות קוליות או מסמכים.",
+    faqTitle: "שאלות על פתיחת צ'אט",
+    faq1Q: "איך פותחים קובץ .txt של צ'אט WhatsApp?",
+    faq1A:
+      "בחרו למעלה את קובץ ה-.txt, או את ה-.zip כפי ש-WhatsApp שמר אותו. אין צורך לחלץ אותו.",
+    faq2Q: "אפשר לראות את התמונות וההודעות הקוליות?",
+    faq2A:
+      "כן, אם ייצאתם את הצ'אט עם מדיה. במקרה כזה בחרו את קובץ ה-.zip: התמונות וההודעות הקוליות נמצאות בו. בייצוא בלי מדיה יש רק טקסט.",
+    faq3Q: "הצ'אט שלי מועלה לשרת?",
+    faq3A:
+      "לא. הקובץ נקרא בדפדפן שלכם. הצ'אט נשמר רק במכשיר הזה, כדי שתוכלו לפתוח אותו שוב, ואפשר למחוק אותו בכל עת.",
+    faq4Q: "אפשר לפתוח רק צ'אטים של WhatsApp?",
+    faq4A:
+      "לא. אפשר לפתוח גם ייצוא מ-Signal, Telegram, Messenger, Instagram, LINE ו-KakaoTalk.",
+    guideLink: "איך מייצאים צ'אט WhatsApp",
+    ctaTitle: "מצאו את ההודעה שאתם מחפשים",
+    ctaButton: "פתיחת הצ'אט שלי",
+    ctaNote: "100% פרטי · בלי העלאה לשרת · בלי הרשמה",
+    disclaimer:
+      "WhatsAnalyze הוא פרויקט עצמאי וקוד פתוח. הוא אינו קשור ל-WhatsApp או ל-Meta, ואינו מאושר או נתמך על ידיהן.",
+  },
 };

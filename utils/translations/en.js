@@ -1358,6 +1358,9 @@ export default {
     toolHeatmapTitle: "Peak Chat Hours & Heatmap",
     toolHeatmapText:
       "Analyze when conversation activity peaks throughout 24 hours. Compare day vs night talk patterns.",
+    toolViewerTitle: "Chat Viewer & Search",
+    toolViewerText:
+      "Open an exported chat and read it like in the app. Search it, filter by person or date and jump to any day.",
     openTool: "Open Tool",
     comingSoon: "Coming Soon",
     sectionPillarsEyebrow: "Private By Design",
@@ -1626,6 +1629,7 @@ export default {
     aiPrivateLine: "Free on-device AI · Optional cloud AI",
     tryNow: "Analyze your chat now",
     titles: {
+      viewer: "Open and read your {messenger} chat",
       beforeSwitch: "Save your {messenger} chat as a PDF before you switch",
       voice: "Turn your {messenger} voice notes into text",
       ai: "Get your {messenger} AI chat report",
@@ -1644,6 +1648,7 @@ export default {
       newYear: "Find New Year's resolutions in your {messenger} chat",
     },
     ctas: {
+      viewer: "Open my chat",
       beforeSwitch: "Save my chat as PDF",
       voice: "Transcribe my voice notes",
       ai: "Analyze my chat with AI",
@@ -3178,4 +3183,75 @@ export default {
   pageNameMessages: "WhatsApp Message & Line Counter",
   pageNameWords: "WhatsApp Word & Vocabulary Counter",
   pageNameHeatmap: "WhatsApp Peak Chat Hours & 24h Heatmap",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "WhatsApp Chat Viewer: Open, Read and Search a Chat Export",
+    seoDescription:
+      "Open an exported WhatsApp chat (.txt or .zip) and read it like in the app. Search every message, filter by person or date. Free, on your device.",
+    heroTitle: "Open and read an exported WhatsApp chat",
+    heroSubtitle:
+      "Drop the .txt or .zip. Read it like in the app, search it and jump to any day.",
+    chatLabel: "Messages in this chat",
+    search: "Search this chat",
+    clearSearch: "Clear search",
+    searching: "Searching…",
+    hits: "{current} of {total}",
+    noHits: "No matches",
+    next: "Next match",
+    previous: "Previous match",
+    showList: "Show list",
+    hideList: "Hide list",
+    results: "Search results",
+    filter: "Filter",
+    person: "Person",
+    everyone: "Everyone",
+    from: "From",
+    to: "To",
+    media: "Photos and videos",
+    links: "Links",
+    voice: "Voice messages",
+    documents: "Documents",
+    show: "Show messages",
+    clearFilters: "Clear filters",
+    jump: "Jump to a date",
+    count: "{count} messages",
+    countFiltered: "{count} of {total} messages",
+    wholeChat: "The whole chat as",
+    pdf: "PDF",
+    court: "For court",
+    nothing: "No message with “{query}”",
+    nothingFiltered: "No messages match these filters",
+    filtersOn: "Only the filtered messages were searched.",
+    voiceNotSearched:
+      "1 voice message wasn't searched: only text is. | {n} voice messages weren't searched: only text is.",
+    featuresTitle: "What you can do with it",
+    feature1Title: "Read it like in the app",
+    feature1Text:
+      "Messages as bubbles with the day above them. Photos and voice messages are there too, if you exported the chat with media.",
+    feature2Title: "Find that one message",
+    feature2Text:
+      "Every match is marked and listed with its sender and date. Tap one to jump there.",
+    feature3Title: "Narrow it down",
+    feature3Text:
+      "Show one person, a period, or only photos, links, voice messages or documents.",
+    faqTitle: "Questions about opening a chat",
+    faq1Q: "How do I open a WhatsApp chat .txt file?",
+    faq1A:
+      "Choose the .txt file above, or the .zip as WhatsApp saved it. You don't need to unpack it.",
+    faq2Q: "Can I see the photos and voice messages?",
+    faq2A:
+      "Yes, if you exported the chat with media. Then choose the .zip file: it contains the photos and voice messages. An export without media only has the text.",
+    faq3Q: "Is my chat uploaded?",
+    faq3A:
+      "No. The file is read in your browser. The chat is saved only on this device, so you can open it again, and you can delete it at any time.",
+    faq4Q: "Does it only open WhatsApp chats?",
+    faq4A:
+      "No. It also opens exports from Signal, Telegram, Messenger, Instagram, LINE and KakaoTalk.",
+    guideLink: "How to export a WhatsApp chat",
+    ctaTitle: "Find the message you're looking for",
+    ctaButton: "Open my chat",
+    ctaNote: "100% Private · Zero Server Upload · No Registration Required",
+    disclaimer:
+      "WhatsAnalyze is an independent open-source project and is not affiliated with, endorsed by, or sponsored by WhatsApp or Meta.",
+  },
 };

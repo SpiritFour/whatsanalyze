@@ -1555,7 +1555,7 @@ test.describe("wrapped", () => {
 });
 
 test.describe("tools and navigation", () => {
-  test("shows three separated groups and all 12 tools in the directory", async ({
+  test("shows three separated groups and all 13 tools in the directory", async ({
     page,
   }) => {
     await page.goto("/tools");
@@ -1567,8 +1567,8 @@ test.describe("tools and navigation", () => {
     await expect(groups.nth(0).locator(".tool-card")).toHaveCount(
       newYearSeason() ? 5 : 4,
     );
-    // Chat Analytics, the AI analyzer included
-    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(5);
+    // Chat Analytics, the AI analyzer and the chat viewer included
+    await expect(groups.nth(1).locator(".tool-card")).toHaveCount(6);
     // The PDF tools: WhatsApp to PDF, then the two court documents
     const pdfCards = groups.nth(2).locator(".tool-card");
     await expect(pdfCards).toHaveCount(3);

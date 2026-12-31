@@ -956,6 +956,9 @@ export default {
     toolHeatmapTitle: "Orari di punta e mappa termica",
     toolHeatmapText:
       "Analizza quando l'attività raggiunge il picco nell'arco delle 24 ore e confronta i ritmi giorno/notte.",
+    toolViewerTitle: "Lettore e ricerca nelle chat",
+    toolViewerText:
+      "Apri una chat esportata e leggila come nell'app. Cerca, filtra per persona o data e vai a qualsiasi giorno.",
     openTool: "Apri strumento",
     comingSoon: "In arrivo",
     sectionPillarsEyebrow: "Privacy fin dalla progettazione",
@@ -1225,6 +1228,7 @@ export default {
     aiPrivateLine: "IA gratuita sul tuo dispositivo · IA cloud facoltativa",
     tryNow: "Analizza la tua chat ora",
     titles: {
+      viewer: "Apri e leggi la tua chat {messenger}",
       beforeSwitch: "Salva la tua chat {messenger} in PDF prima di cambiare",
       voice: "Trasforma i tuoi vocali {messenger} in testo",
       ai: "Ottieni il tuo report IA di {messenger}",
@@ -1243,6 +1247,7 @@ export default {
       newYear: "Trova i buoni propositi nella tua chat {messenger}",
     },
     ctas: {
+      viewer: "Apri la mia chat",
       beforeSwitch: "Salva la chat in PDF",
       voice: "Trascrivi i miei vocali",
       ai: "Analizza con l’IA",
@@ -3216,4 +3221,76 @@ export default {
   cardText:
     "Hai un feedback per noi? Qualcosa non ha funzionato? Hai suggerimenti per migliorare? Faccelo sapere!",
   writeUs: "Scrivici!",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "Lettore di chat WhatsApp: apri, leggi e cerca nella chat",
+    seoDescription:
+      "Apri una chat WhatsApp esportata (.txt o .zip) e leggila come nell'app. Cerca in tutti i messaggi, filtra per persona o data. Gratis, sul tuo dispositivo.",
+    heroTitle: "Apri e leggi una chat WhatsApp esportata",
+    heroSubtitle:
+      "Trascina qui il file .txt o .zip. Leggi la chat come nell'app, cerca e vai a qualsiasi giorno.",
+    chatLabel: "Messaggi di questa chat",
+    search: "Cerca nella chat",
+    clearSearch: "Cancella la ricerca",
+    searching: "Ricerca in corso…",
+    hits: "{current} di {total}",
+    noHits: "Nessun risultato",
+    next: "Risultato successivo",
+    previous: "Risultato precedente",
+    showList: "Mostra elenco",
+    hideList: "Nascondi elenco",
+    results: "Risultati della ricerca",
+    filter: "Filtra",
+    person: "Persona",
+    everyone: "Tutti",
+    from: "Dal",
+    to: "Al",
+    media: "Foto e video",
+    links: "Link",
+    voice: "Messaggi vocali",
+    documents: "Documenti",
+    show: "Mostra i messaggi",
+    clearFilters: "Togli i filtri",
+    jump: "Vai a una data",
+    count: "{count} messaggi",
+    countFiltered: "{count} di {total} messaggi",
+    wholeChat: "Tutta la chat in",
+    pdf: "PDF",
+    court: "Per il tribunale",
+    nothing: "Nessun messaggio con “{query}”",
+    nothingFiltered: "Nessun messaggio corrisponde a questi filtri",
+    filtersOn: "La ricerca ha incluso solo i messaggi filtrati.",
+    voiceNotSearched:
+      "1 messaggio vocale è rimasto fuori: la ricerca trova solo testo. | {n} messaggi vocali sono rimasti fuori: la ricerca trova solo testo.",
+    featuresTitle: "Che cosa puoi fare",
+    feature1Title: "Leggere come nell'app",
+    feature1Text:
+      "I messaggi nelle nuvolette, con il giorno sopra. Ci sono anche foto e messaggi vocali, se hai esportato la chat con i media.",
+    feature2Title: "Trovare proprio quel messaggio",
+    feature2Text:
+      "Ogni risultato è evidenziato ed elencato con autore e data. Toccalo per andarci.",
+    feature3Title: "Restringere",
+    feature3Text:
+      "Mostra una persona, un periodo o solo foto, link, messaggi vocali o documenti.",
+    faqTitle: "Domande su come aprire una chat",
+    faq1Q: "Come apro il file .txt di una chat WhatsApp?",
+    faq1A:
+      "Scegli qui sopra il file .txt, oppure lo .zip così come l'ha salvato WhatsApp. Non serve estrarlo.",
+    faq2Q: "Posso vedere le foto e i messaggi vocali?",
+    faq2A:
+      "Sì, se hai esportato la chat con i media. In quel caso scegli lo .zip: contiene le foto e i messaggi vocali. Un'esportazione senza media ha solo il testo.",
+    faq3Q: "La mia chat viene caricata online?",
+    faq3A:
+      "No. Il file viene letto nel tuo browser. La chat è salvata solo su questo dispositivo, così puoi riaprirla, e puoi eliminarla quando vuoi.",
+    faq4Q: "Apre solo chat WhatsApp?",
+    faq4A:
+      "No. Apre anche le esportazioni di Signal, Telegram, Messenger, Instagram, LINE e KakaoTalk.",
+    guideLink: "Come esportare una chat WhatsApp",
+    ctaTitle: "Trova il messaggio che cerchi",
+    ctaButton: "Apri la mia chat",
+    ctaNote:
+      "100% privato · Nessun caricamento su server · Nessuna registrazione",
+    disclaimer:
+      "WhatsAnalyze è un progetto open source indipendente e non è affiliato, approvato o sponsorizzato da WhatsApp o Meta.",
+  },
 };

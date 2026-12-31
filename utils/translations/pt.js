@@ -960,6 +960,9 @@ export default {
     toolHeatmapTitle: "Horários de pico e mapa de calor",
     toolHeatmapText:
       "Analise em quais horários a conversa tem mais picos nas 24 horas do dia.",
+    toolViewerTitle: "Leitor e pesquisa de conversas",
+    toolViewerText:
+      "Abra uma conversa exportada e leia como no app. Pesquise, filtre por pessoa ou data e vá para qualquer dia.",
     openTool: "Abrir ferramenta",
     comingSoon: "Em breve",
     sectionPillarsEyebrow: "Privacidade por padrão",
@@ -1229,6 +1232,7 @@ export default {
     aiPrivateLine: "IA grátis no seu dispositivo · IA na nuvem opcional",
     tryNow: "Analise seu chat agora",
     titles: {
+      viewer: "Abra e leia sua conversa do {messenger}",
       beforeSwitch:
         "Guarda a tua conversa do {messenger} em PDF antes de mudares",
       voice: "Transforma as tuas mensagens de voz do {messenger} em texto",
@@ -1249,6 +1253,7 @@ export default {
       newYear: "Encontre resoluções de Ano Novo no seu chat do {messenger}",
     },
     ctas: {
+      viewer: "Abrir minha conversa",
       beforeSwitch: "Guardar a conversa em PDF",
       voice: "Transcrever as minhas mensagens",
       ai: "Analisar com IA",
@@ -3222,4 +3227,75 @@ export default {
   cardText:
     "Tem algum feedback para nós? Algo não funcionou? Tem sugestões de melhoria? Conte para nós!",
   writeUs: "Escreva-nos!",
+  // The chat viewer (pages/tools/chat-viewer.vue)
+  toolsChatViewer: {
+    seoTitle: "Leitor de conversa do WhatsApp: abrir, ler e pesquisar",
+    seoDescription:
+      "Abra uma conversa exportada do WhatsApp (.txt ou .zip) e leia como no app. Pesquise em todas as mensagens e filtre por pessoa ou data. Grátis, no seu aparelho.",
+    heroTitle: "Abra e leia uma conversa exportada do WhatsApp",
+    heroSubtitle:
+      "Solte o .txt ou o .zip. Leia como no app, pesquise e vá para qualquer dia.",
+    chatLabel: "Mensagens desta conversa",
+    search: "Pesquisar nesta conversa",
+    clearSearch: "Limpar pesquisa",
+    searching: "Pesquisando…",
+    hits: "{current} de {total}",
+    noHits: "Nenhum resultado",
+    next: "Próximo resultado",
+    previous: "Resultado anterior",
+    showList: "Ver lista",
+    hideList: "Ocultar lista",
+    results: "Resultados da pesquisa",
+    filter: "Filtrar",
+    person: "Pessoa",
+    everyone: "Todos",
+    from: "De",
+    to: "Até",
+    media: "Fotos e vídeos",
+    links: "Links",
+    voice: "Mensagens de voz",
+    documents: "Documentos",
+    show: "Ver mensagens",
+    clearFilters: "Limpar filtros",
+    jump: "Ir para uma data",
+    count: "{count} mensagens",
+    countFiltered: "{count} de {total} mensagens",
+    wholeChat: "A conversa inteira em",
+    pdf: "PDF",
+    court: "Para a justiça",
+    nothing: "Nenhuma mensagem com “{query}”",
+    nothingFiltered: "Nenhuma mensagem corresponde a estes filtros",
+    filtersOn: "A pesquisa só incluiu as mensagens filtradas.",
+    voiceNotSearched:
+      "1 mensagem de voz ficou fora da pesquisa: ela só encontra texto. | {n} mensagens de voz ficaram fora da pesquisa: ela só encontra texto.",
+    featuresTitle: "O que você pode fazer",
+    feature1Title: "Ler como no app",
+    feature1Text:
+      "As mensagens em balões, com o dia acima. Fotos e mensagens de voz também aparecem, se você exportou a conversa com mídia.",
+    feature2Title: "Encontrar aquela mensagem",
+    feature2Text:
+      "Cada resultado fica marcado e aparece numa lista com autor e data. Toque para ir até ele.",
+    feature3Title: "Refinar",
+    feature3Text:
+      "Mostre uma pessoa, um período ou só fotos, links, mensagens de voz ou documentos.",
+    faqTitle: "Perguntas sobre abrir uma conversa",
+    faq1Q: "Como abro o arquivo .txt de uma conversa do WhatsApp?",
+    faq1A:
+      "Escolha acima o arquivo .txt, ou o .zip como o WhatsApp salvou. Não é preciso descompactar.",
+    faq2Q: "Posso ver as fotos e as mensagens de voz?",
+    faq2A:
+      "Sim, se você exportou a conversa com mídia. Nesse caso, escolha o .zip: ele contém as fotos e as mensagens de voz. Uma exportação sem mídia só tem o texto.",
+    faq3Q: "Minha conversa é enviada para algum lugar?",
+    faq3A:
+      "Não. O arquivo é lido no seu navegador. A conversa fica salva só neste aparelho, para você abrir de novo, e você pode apagá-la quando quiser.",
+    faq4Q: "Só abre conversas do WhatsApp?",
+    faq4A:
+      "Não. Também abre exportações do Signal, Telegram, Messenger, Instagram, LINE e KakaoTalk.",
+    guideLink: "Como exportar uma conversa do WhatsApp",
+    ctaTitle: "Encontre a mensagem que você procura",
+    ctaButton: "Abrir minha conversa",
+    ctaNote: "100% privado · Zero upload para servidor · Sem cadastro",
+    disclaimer:
+      "O WhatsAnalyze é um projeto de código aberto independente e não tem vínculo com o WhatsApp ou a Meta.",
+  },
 };
