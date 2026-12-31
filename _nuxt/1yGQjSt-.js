@@ -1,0 +1,1 @@
+import{W as e,p as t}from"./CfdpfdXy.js";import{t as n}from"./IiHPPgzQ.js";var r={__name:`telegram-chat-analyzer`,setup(r){return(r,i)=>(e(),t(n,{messenger:`telegram`,"fallback-title":`Telegram Chat Analyzer`}))}};export{r as default};
