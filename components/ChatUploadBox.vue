@@ -248,6 +248,7 @@ import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import type { WrongFile } from "~/utils/wrongFile";
+import { UPLOAD_QUERY } from "~/utils/questionFirst";
 
 const props = withDefaults(
   defineProps<{
@@ -415,6 +416,17 @@ function openFlow(step: 1 | 2, messenger = helpMessenger.value.id) {
   flowMessenger.value = messenger;
   flowStep.value = step;
 }
+
+// "Question first" has the flow's step in the address: a reload, or the
+// browser's forward button, opens it there again.
+const route = useRoute();
+watch(
+  () => props.askFirst && !!route.query[UPLOAD_QUERY],
+  (open) => {
+    if (open && !flowStep.value) openFlow(1);
+  },
+  { immediate: true },
+);
 
 /**
  * The export steps after a wrong file, for the app it came from. An export

@@ -95,18 +95,35 @@ export function freeState({ total, day }, today = utcDay()) {
 
 /** The same in words. */
 export function freeNote({ total, day }, today) {
-  const left = FREE_TOTAL - total;
+  const last = FREE_TOTAL - total === 1;
   switch (freeState({ total, day }, today)) {
     case "pro":
-      return `You've used your ${FREE_TOTAL} free questions, the next one needs Pro.`;
+      return `You've used your ${FREE_TOTAL} free answers, the next one needs Pro.`;
     case "tomorrow":
-      return `Your next free question is tomorrow. You have ${left} left.`;
+      return last
+        ? "Your last free answer is tomorrow."
+        : "Your next free answer is tomorrow.";
     default:
+      if (last) return "One answer is free today, your last free one.";
       return total
-        ? `One question a day is free. You have ${left} left.`
-        : `One question a day is free, ${FREE_TOTAL} in total.`;
+        ? "One answer is free today, and one more tomorrow."
+        : "One answer is free today, the next one tomorrow and the last one the day after.";
   }
 }
+
+/**
+ * What leaves the device, as buildDigest (utils/ai/digest.js) does it: the
+ * writers' names go, but not those of others they write about.
+ */
+export const REPLACED =
+  "Before that, your device replaces the names of everyone writing in it, phone numbers, emails and links.";
+export const FILE_PRIVACY = `Your file is read on this device. Only if you ask the AI is text from the chat sent. ${REPLACED}`;
+export const AI_PRIVACY = `${REPLACED} We don't store your chat, and the provider doesn't train on it.`;
+
+/** The upload flow's step in the address, so the browser's Back goes one back. */
+export const UPLOAD_QUERY = "upload";
+/** Their names there: who (-1), what (0), then the flow's own 1 to 3. */
+export const UPLOAD_STEPS = ["who", "what", "app", "export", "file"];
 
 export const HEADING = "Want to understand someone better?";
 

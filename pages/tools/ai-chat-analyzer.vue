@@ -97,14 +97,14 @@
       theme="light"
       :eyebrow="t('toolsAi.chooseEyebrow')"
       :title="t('toolsAi.chooseTitle')"
-      :text="t('toolsAi.chooseText')"
+      :text="chooseText"
     >
       <!-- Arriving with a question picked (the analyzer's "Ask AI" chips):
            that question and the button that answers it come first, and
            the rest of "Make it personal" waits behind one toggle -->
       <div class="choose" :class="{ 'choose--asked': askedFirst }">
         <button
-          v-if="askedFirst && !askBlocked"
+          v-if="askedFirst && (!askBlocked || questionFirst.on.value)"
           type="button"
           class="ask-toggle"
           :aria-expanded="askOpen"
@@ -121,7 +121,9 @@
         </button>
         <!-- Optional: who the reader is and what they want to know -->
         <div
-          v-show="!askedFirst || askOpen || askBlocked"
+          v-show="
+            !askedFirst || askOpen || (askBlocked && !questionFirst.on.value)
+          "
           id="ai-ask"
           class="ask"
         >
@@ -268,6 +270,41 @@
                   {{ con }}
                 </li>
               </ul>
+
+              <!-- "Question first": what the button waits for, right here -->
+              <div
+                v-if="questionFirst.on.value && askBlocked && !mode.unavailable"
+                class="ask__group"
+                data-testid="ai-needs-me"
+              >
+                <p class="ask__label">{{ t("toolsAi.askNeedsMe") }}</p>
+                <div class="ask__chips">
+                  <button
+                    v-for="person in people"
+                    :key="person"
+                    type="button"
+                    class="chip"
+                    @click="me = person"
+                  >
+                    {{ person }}
+                  </button>
+                </div>
+              </div>
+              <div
+                v-else-if="questionFirst.on.value && sampleNeedsOwnChat"
+                class="ask__group"
+                data-testid="ai-needs-own-chat"
+              >
+                <p class="ask__label">
+                  This question needs your own chat: the sample's answers were
+                  written in advance.
+                </p>
+                <div class="ask__chips">
+                  <button type="button" class="chip" @click="chooseOwnChat">
+                    Choose my chat file
+                  </button>
+                </div>
+              </div>
 
               <p v-if="mode.unavailable" class="mode-card__note">
                 {{ mode.unavailable }}
@@ -421,7 +458,10 @@
                 {{ mode.crashed }}
               </p>
               <!-- On-device failed: the cloud is a click away, not a card away -->
-              <div v-if="mode.offerCloud" class="mode-card__fallback">
+              <div
+                v-if="mode.offerCloud && !freeBlocked"
+                class="mode-card__fallback"
+              >
                 <button
                   type="button"
                   class="mode-card__btn"
@@ -503,6 +543,7 @@
             {{ t("toolsAi.dataContinue") }}
           </button>
           <button
+            v-if="!freeBlocked"
             type="button"
             class="data-dialog__continue"
             :disabled="askBlocked || cloudSpent"
@@ -779,7 +820,7 @@ import {
   useQuestionFirst,
   type ShownQuestion,
 } from "~/composables/useQuestionFirst";
-import { questionTarget } from "~/utils/questionFirst";
+import { AI_PRIVACY, questionTarget } from "~/utils/questionFirst";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -1094,8 +1135,6 @@ onMounted(() => {
       if (asked && props.ask === questionTarget(asked.id, props.chat?.sample)) {
         mine.value = asked;
         if (props.ask === "custom") customQuestion.value = mine.value.text;
-        // The sample's readings are from one side, and nobody says which.
-        if (props.chat?.sample) me.value = SAMPLE_READER;
       }
       autoArmed = autoArmed && aiFlow.tapped.value;
       aiFlow.tapped.value = false;
@@ -1661,11 +1700,23 @@ const knownTexts = computed(() => known.value.map((fact) => fact.text));
 /** The earlier findings the reading being saved was sent with, names in. */
 let sentKnown: string[] = [];
 /** Before a cloud request: what is replaced, and what is sent along. */
-const cloudConsent = computed(() =>
-  knownTexts.value.length
-    ? `${t("toolsAi.cloudConsent")} ${t("toolsAi.cloudConsentKnown")}`
-    : t("toolsAi.cloudConsent"),
-);
+const cloudConsent = computed(() => {
+  const consent = questionFirst.on.value
+    ? `Text from the chat is sent to the AI (Anthropic or OpenAI). ${AI_PRIVACY}`
+    : t("toolsAi.cloudConsent");
+  return knownTexts.value.length
+    ? `${consent} ${t("toolsAi.cloudConsentKnown")}`
+    : consent;
+});
+/** "Question first" points to private mode only where it runs. */
+const chooseText = computed(() => {
+  if (!questionFirst.on.value) return t("toolsAi.chooseText");
+  const cloud =
+    "The cloud AI works on any phone and gives the deepest answers.";
+  return localModel.value
+    ? `${cloud} Prefer that nothing leaves your device? Use private mode below.`
+    : cloud;
+});
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
@@ -1918,6 +1969,8 @@ async function onChatLoaded(payload: {
     if (mine.value) askAsReading(mine.value.text);
   }
   await restoreReport();
+  // The sample's readings are from one side, and nobody says which.
+  if (questionFirst.on.value && isSample.value) me.value = SAMPLE_READER;
   if (props.embedded && mine.value) showOnlyMine();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;

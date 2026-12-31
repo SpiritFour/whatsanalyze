@@ -97,15 +97,21 @@ describe("the switch", () => {
 describe("what is free, in words", () => {
   const today = utcDay();
   it.each([
-    [0, "", "One question a day is free, 3 in total."],
-    [1, "", "One question a day is free. You have 2 left."],
-    [2, today, "Your next free question is tomorrow. You have 1 left."],
+    [
+      0,
+      "",
+      "One answer is free today, the next one tomorrow and the last one the day after.",
+    ],
+    [1, "", "One answer is free today, and one more tomorrow."],
+    [2, "", "One answer is free today, your last free one."],
     // Turned away by the function: someone else on this connection asked.
-    [0, today, "Your next free question is tomorrow. You have 3 left."],
+    [0, today, "Your next free answer is tomorrow."],
+    [1, today, "Your next free answer is tomorrow."],
+    [2, today, "Your last free answer is tomorrow."],
     [
       FREE_TOTAL,
       "",
-      "You've used your 3 free questions, the next one needs Pro.",
+      "You've used your 3 free answers, the next one needs Pro.",
     ],
   ])("%i used, last on %j", (total, day, text) => {
     expect(freeNote({ total, day }, today)).toBe(text);

@@ -378,8 +378,10 @@ export function useLibrary() {
    */
   function dropQuestions() {
     useState("question_first_asked").value = null;
+    useState("question_first_draft").value = null;
     try {
       sessionStorage.removeItem("whatsanalyze_questions");
+      sessionStorage.removeItem("whatsanalyze_questions_draft");
     } catch {
       // Storage blocked: there is nothing in it either.
     }

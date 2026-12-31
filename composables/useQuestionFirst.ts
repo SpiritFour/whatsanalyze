@@ -39,7 +39,20 @@ interface Asked {
   asking?: string;
 }
 
+/** How far someone got in the upload flow, to go on from there. */
+export interface UploadDraft {
+  /** A RELATIONSHIPS id. */
+  who: string;
+  picked: string[];
+  topic: string;
+  own: string;
+  /** A SUPPORTED_MESSENGERS id. */
+  app: string;
+  step: number;
+}
+
 const KEY = "whatsanalyze_questions";
+const DRAFT_KEY = "whatsanalyze_questions_draft";
 
 /**
  * "Question first" (utils/questionFirst.js): whether this device sees it, and
@@ -51,6 +64,11 @@ const KEY = "whatsanalyze_questions";
 export function useQuestionFirst() {
   const on = useState("question_first", () => false);
   const asked = useState<Asked | null>("question_first_asked", () => null);
+  /** In the tab only, until their own chat is uploaded. */
+  const draft = useState<UploadDraft | null>(
+    "question_first_draft",
+    () => null,
+  );
   const used = useState("question_first_free", () => ({
     total: 0,
     day: "",
@@ -68,10 +86,21 @@ export function useQuestionFirst() {
     }
   }
 
+  function keepDraft(next: UploadDraft | null) {
+    draft.value = next;
+    try {
+      if (next) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      else sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Storage blocked: kept until the page goes.
+    }
+  }
+
   /** What an earlier page of this tab kept. */
   function restore() {
     try {
       asked.value = JSON.parse(sessionStorage.getItem(KEY) ?? "null");
+      draft.value = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
     } catch {
       // Unreadable or blocked: start without.
     }
@@ -83,7 +112,9 @@ export function useQuestionFirst() {
 
   /** The chat uploaded next is the one they were asked about. */
   function bind(messages: ChatMessage[], sample = false) {
-    if (!on.value || !asked.value) return;
+    if (!on.value) return;
+    if (!sample) keepDraft(null);
+    if (!asked.value) return;
     if (asked.value.chat && !asked.value.sample) return;
     keep({
       questions: asked.value.questions.map((q) => ({ ...q, answered: false })),
@@ -166,6 +197,8 @@ export function useQuestionFirst() {
   return {
     on,
     all,
+    draft,
+    keepDraft,
     restore,
     choose,
     bind,

@@ -18,11 +18,7 @@
         <span class="home-sample-bar__label">{{
           $t("homeLanding.sampleResultsTitle")
         }}</span>
-        <button
-          type="button"
-          class="home-sample-bar__button"
-          @click="clearSample"
-        >
+        <button type="button" class="home-sample-bar__button" @click="ownChat">
           {{ $t("homeLanding.sampleOwnChat") }}
         </button>
       </div>
@@ -132,7 +128,7 @@
           :is-valid-subscription="isSubscriptionValid"
           :ask="ask"
           @rendered="preparing = false"
-          @own-chat="clearSample"
+          @own-chat="ownChat"
           @another-chat="$refs.fileHandler?.chooseFile()"
         />
       </div>
@@ -342,6 +338,7 @@ import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import { AI_FLOW_QUERY } from "~/composables/useAiFlow";
 import { HEADING as QUESTION_FIRST_HEADING } from "~/utils/questionFirst";
 import { useSharedChat } from "~/composables/useChatTool";
 import { withKeptMedia } from "~/composables/useKeptMedia";
@@ -656,6 +653,26 @@ export default {
     /** The reader, answered after the chat went on screen. */
     setMe(name) {
       if (this.chat) this.chat.me = name;
+    },
+    /**
+     * From the sample to their own chat. What they said before looking at it
+     * is kept ("question first"): on to the file, not from the start.
+     */
+    async ownChat() {
+      // The AI flow over the sample is still closing, one history entry back.
+      if (this.$route.query[AI_FLOW_QUERY])
+        await new Promise((resolve) => {
+          const stop = this.$watch(
+            () => this.$route.query[AI_FLOW_QUERY],
+            () => {
+              stop();
+              resolve();
+            },
+          );
+        });
+      await this.clearSample();
+      if (this.questionFirst.on.value && this.questionFirst.draft.value)
+        this.$refs.fileHandler?.chooseFile();
     },
     async clearSample() {
       if (!this.isSample) return;

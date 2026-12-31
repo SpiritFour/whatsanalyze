@@ -30,7 +30,21 @@
       <p class="my-question__note">{{ CAPTIONS[chart].note }}</p>
     </figure>
 
-    <p class="my-question__text">
+    <template v-if="needsOwnChat(first)">
+      <p class="my-question__text">
+        This one needs your own chat: the sample's answers were written in
+        advance.
+      </p>
+      <button
+        type="button"
+        class="my-question__button"
+        data-testid="my-question-own-chat"
+        @click="ownChat"
+      >
+        Choose my chat file
+      </button>
+    </template>
+    <p v-else class="my-question__text">
       {{
         chart
           ? "This alone doesn't answer your question. The AI also reads what you two wrote."
@@ -38,7 +52,7 @@
       }}
     </p>
     <NuxtLink
-      v-if="canOpen(first)"
+      v-if="!needsOwnChat(first) && canOpen(first)"
       :to="aiFlow.to(target(first))"
       class="my-question__button"
       data-testid="my-question-ask"
@@ -47,7 +61,7 @@
       {{ buttonText }}
     </NuxtLink>
     <NuxtLink
-      v-else
+      v-else-if="!needsOwnChat(first)"
       :to="subscribeLink"
       class="my-question__button"
       data-testid="my-question-pro"
@@ -59,7 +73,7 @@
       {{
         chatData.sample
           ? t("toolsAi.sampleNote")
-          : `Asking sends the chat to the AI (Anthropic or OpenAI). ${t("toolsAi.cloudConsent")}`
+          : `Asking sends text from the chat to the AI (Anthropic or OpenAI). ${AI_PRIVACY}`
       }}
     </p>
 
@@ -67,8 +81,12 @@
       <p class="my-question__label">Also on your list</p>
       <ul>
         <li v-for="question in others" :key="question.id">
+          <button v-if="needsOwnChat(question)" type="button" @click="ownChat">
+            <span>{{ question.shown }}</span>
+            <strong>Needs your chat</strong>
+          </button>
           <NuxtLink
-            v-if="canOpen(question)"
+            v-else-if="canOpen(question)"
             :to="aiFlow.to(target(question))"
             @click="ask(question)"
           >
@@ -78,6 +96,22 @@
           <NuxtLink v-else :to="subscribeLink" @click="toPro(question)">
             <span>{{ question.shown }}</span>
             <strong>{{ free === "pro" ? "With Pro" : "Free tomorrow" }}</strong>
+          </NuxtLink>
+        </li>
+      </ul>
+    </div>
+    <!-- What the sample can answer instead -->
+    <div
+      v-if="needsOwnChat(first)"
+      class="my-question__others"
+      data-testid="my-question-sample"
+    >
+      <p class="my-question__label">The sample can answer</p>
+      <ul>
+        <li v-for="id in sampleQuestions" :key="id">
+          <NuxtLink :to="aiFlow.to(id)" @click="handOver">
+            <span>{{ t(`toolsAi.ask_${id}`) }}</span>
+            <strong>See answer</strong>
           </NuxtLink>
         </li>
       </ul>
@@ -108,7 +142,12 @@ import { useSubscriptionStore } from "~/stores/subscription";
 import { SAMPLE_READER } from "~/utils/ai/sample";
 import { chatTrend } from "~/utils/chatTrends";
 import { formatDuration } from "~/utils/inactivity";
-import { callName, chartFor, questionTarget } from "~/utils/questionFirst";
+import {
+  AI_PRIVACY,
+  callName,
+  chartFor,
+  questionTarget,
+} from "~/utils/questionFirst";
 
 const props = defineProps<{
   questions: ShownQuestion[];
@@ -116,6 +155,8 @@ const props = defineProps<{
   chat: any;
   chatData: SharedChatState;
 }>();
+
+const emit = defineEmits<{ ownChat: [] }>();
 
 type Chart = "messages" | "starts" | "replies";
 const CAPTIONS: Record<Chart, { title: string; note: string }> = {
@@ -200,16 +241,31 @@ const canOpen = (question: ShownQuestion) =>
   question.answered || !limited.value || free.value === "free";
 /** Some question here goes to the AI when tapped; an answered one just opens. */
 const sends = computed(() =>
-  props.questions.some((q) => !q.answered && canOpen(q)),
+  props.questions.some((q) => !q.answered && !needsOwnChat(q) && canOpen(q)),
 );
+/** The sample has readings for a few ready-made questions, and no others. */
+const needsOwnChat = (question: ShownQuestion) =>
+  !!props.chatData.sample && target(question) === "custom";
+/** Two of those, about any two people. */
+const sampleQuestions = computed(() =>
+  ["better", "effort"].filter(
+    (id) => !props.questions.some((q) => target(q) === id),
+  ),
+);
+function ownChat() {
+  analyticsTools.ctaClick("ai_sample", "hero_dropzone");
+  emit("ownChat");
+}
 const showsFree = computed(
   () => limited.value && props.questions.some((q) => !q.answered),
 );
 function openText(question: ShownQuestion) {
   if (question.answered) return "See answer";
-  if (props.chatData.sample && target(question) === "custom")
-    return "For your own chat";
-  return isSubscriptionValid.value ? "Ask" : "Ask for free";
+  if (isSubscriptionValid.value || props.chatData.sample) return "Ask";
+  // One a day is free: with several open, this one or another.
+  return props.questions.filter((q) => !q.answered).length > 1
+    ? "Ask this one today"
+    : "Ask for free";
 }
 
 const target = (question: ShownQuestion) =>
@@ -218,6 +274,9 @@ const target = (question: ShownQuestion) =>
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function ask(question: ShownQuestion) {
   questionFirst.ask(question.id);
+  handOver();
+}
+function handOver() {
   sharedChat.value = props.chatData;
   aiFlow.tapped.value = true;
   analyticsTools.ctaClick("results", "ai");
@@ -282,6 +341,7 @@ function toPro(question: ShownQuestion) {
 
   &__button {
     display: block;
+    width: 100%;
     padding: 0.85em 1.5em;
     border-radius: 999px;
     background: #147a67;
@@ -310,8 +370,11 @@ function toPro(question: ShownQuestion) {
       list-style: none;
     }
 
-    a {
+    a,
+    button {
       display: flex;
+      width: 100%;
+      text-align: left;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;

@@ -18,7 +18,7 @@
         class="upload-flow__icon"
         :aria-label="t('uploadFlow.back')"
         :disabled="position === 1"
-        @click="step = order[position - 2]"
+        @click="back"
       >
         <AppIcon name="mdi-arrow-left" size="22" />
       </button>
@@ -211,6 +211,22 @@
       <h2 :id="titleId" class="upload-flow__title">
         {{ t("uploadFlow.pickTitle") }}
       </h2>
+      <!-- Kept from the steps before, or from an earlier visit in this tab -->
+      <p
+        v-if="askFirst && questionFirst.all.value.length"
+        class="upload-flow__asked"
+        data-testid="upload-flow-asked"
+      >
+        <span
+          >You want to know:
+          <strong>{{
+            questionFirst.all.value.map((q) => q.text).join(" ")
+          }}</strong></span
+        >
+        <button type="button" class="upload-flow__skip" @click="go(WHAT)">
+          Change
+        </button>
+      </p>
       <p class="upload-flow__text">{{ t("uploadFlow.pickText") }}</p>
       <div
         class="upload-flow__drop"
@@ -253,31 +269,42 @@
           </button>
         </div>
       </div>
-      <button type="button" class="upload-flow__link" @click="step = 2">
+      <button type="button" class="upload-flow__link" @click="go(2)">
         <AppIcon name="mdi-arrow-left" size="16" />
         {{ t("uploadFlow.stepsAgain") }}
       </button>
       <p class="upload-flow__privacy">
         <AppIcon name="mdi-lock-outline" size="16" />
-        {{ t("uploadFlow.privacy") }}
+        {{ askFirst ? FILE_PRIVACY : t("uploadFlow.privacy") }}
       </p>
     </div>
   </UiFlowSheet>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch, useId } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+  useId,
+} from "vue";
 import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import {
+  FILE_PRIVACY,
   MAX_PICKS,
   OWN,
   OWN_LABEL,
   QUESTIONS,
   RELATIONSHIPS,
+  UPLOAD_QUERY,
+  UPLOAD_STEPS,
   questionText,
   togglePick,
 } from "~/utils/questionFirst";
@@ -327,16 +354,20 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const titleId = useId();
 const panel = ref<{ focus: () => void } | null>(null);
+const questionFirst = useQuestionFirst();
+/** Where an earlier try in this tab got to. */
+const draft = props.askFirst ? questionFirst.draft.value : null;
 const step = ref<number>(
-  props.askFirst && props.startAt === 1 ? WHO : props.startAt,
+  props.askFirst && props.startAt === 1 ? (draft?.step ?? WHO) : props.startAt,
 );
 
-const questionFirst = useQuestionFirst();
 type Relationship = (typeof RELATIONSHIPS)[number];
-const who = ref<Relationship>(RELATIONSHIPS[0]);
-const picked = ref<string[]>([]);
-const topic = ref("");
-const own = ref("");
+const who = ref<Relationship>(
+  RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? RELATIONSHIPS[0],
+);
+const picked = ref<string[]>(draft?.picked ?? []);
+const topic = ref(draft?.topic ?? "");
+const own = ref(draft?.own ?? "");
 const questions = computed(() =>
   picked.value.map((id) => ({
     id,
@@ -353,15 +384,99 @@ const order = computed(() => {
 });
 const position = computed(() => order.value.indexOf(step.value) + 1);
 
+// With "question first" each step is a history entry of its own (?upload=),
+// so the browser's Back goes one step back, not off the site.
+const route = useRoute();
+const router = useRouter();
+const nameOf = (one: number) => UPLOAD_STEPS[one - WHO];
+/** The entry's place in the history before the flow opened; null after a reload. */
+let openedFrom: number | null = null;
+
+function go(next: number) {
+  if (!props.askFirst) {
+    step.value = next;
+    return;
+  }
+  void router.push({
+    query: { ...route.query, [UPLOAD_QUERY]: nameOf(next) },
+    hash: route.hash,
+  });
+}
+
+function back() {
+  const before = order.value[position.value - 2];
+  if (!props.askFirst) {
+    step.value = before;
+    return;
+  }
+  const to = {
+    query: { ...route.query, [UPLOAD_QUERY]: nameOf(before) },
+    hash: route.hash,
+  };
+  if (window.history.state?.back === router.resolve(to).fullPath) router.back();
+  else void router.replace(to);
+}
+
+if (props.askFirst) {
+  onMounted(() => {
+    if (route.query[UPLOAD_QUERY] === nameOf(step.value)) return;
+    if (route.query[UPLOAD_QUERY]) {
+      // Reloaded, or forward again, on a step this tab hasn't come to.
+      void router.replace({
+        query: { ...route.query, [UPLOAD_QUERY]: nameOf(step.value) },
+        hash: route.hash,
+      });
+      return;
+    }
+    openedFrom = window.history.state?.position ?? null;
+    go(step.value);
+  });
+  watch(
+    () => route.query[UPLOAD_QUERY],
+    (name) => {
+      const at = UPLOAD_STEPS.indexOf(String(name ?? ""));
+      if (at === -1) emit("close");
+      else step.value = at + WHO;
+    },
+  );
+  // Closed, or a chat is here: the steps go from the history with it.
+  onBeforeUnmount(() => {
+    const { query: now, hash } = router.currentRoute.value;
+    if (!now[UPLOAD_QUERY]) return;
+    const steps =
+      openedFrom === null
+        ? 0
+        : (window.history.state?.position ?? 0) - openedFrom;
+    if (steps > 0) {
+      router.go(-steps);
+      return;
+    }
+    const query = { ...now };
+    delete query[UPLOAD_QUERY];
+    void router.replace({ query, hash });
+  });
+}
+
+/** For going on after a look at the sample, a reload or closing the flow. */
+const keepDraft = (at = step.value) =>
+  questionFirst.keepDraft({
+    who: who.value.id,
+    picked: picked.value,
+    topic: topic.value,
+    own: own.value,
+    app: chosen.value.id,
+    step: at,
+  });
+
 function pickWho(one: Relationship) {
   if (who.value.id !== one.id) picked.value = [];
   who.value = one;
   if (one.questions.length) {
-    step.value = WHAT;
+    go(WHAT);
     return;
   }
   questionFirst.choose([]);
-  step.value = 1;
+  go(1);
 }
 
 /** Counted without saying which: what they ask tells who it is about. */
@@ -370,12 +485,18 @@ function toApps() {
   analyticsSite.uploadFlow("questions", chosen.value.id, props.surface, {
     count: questions.value.length,
   });
-  step.value = 1;
+  go(1);
 }
 const dragging = ref(false);
 
 const preselected = computed(() => getSupportedMessenger(props.messenger));
-const chosen = ref<Messenger>(preselected.value);
+const chosen = ref<Messenger>(
+  draft && props.startAt === 1
+    ? getSupportedMessenger(draft.app)
+    : preselected.value,
+);
+if (props.askFirst)
+  watch([step, who, picked, topic, own, chosen], () => keepDraft());
 
 /** Always the order the apps are used in the visitor's country. */
 const apps = computed(() =>
@@ -390,14 +511,14 @@ function pickApp(app: Messenger) {
   analyticsSite.uploadFlow("app", app.id, props.surface, {
     preselected: app.id === preselected.value.id,
   });
-  step.value = 2;
+  go(2);
 }
 
 function toUpload() {
   analyticsSite.uploadFlow("steps_done", chosen.value.id, props.surface);
   // The export help's own "pick" count, as before the flow.
   analyticsSite.exportHelp("pick", chosen.value.id, props.surface);
-  step.value = 3;
+  go(3);
 }
 
 function skipToUpload() {
@@ -406,11 +527,13 @@ function skipToUpload() {
   });
   // Skipped before the questions were done: none, not the last visit's.
   if (step.value < 1) questionFirst.choose([]);
-  step.value = 3;
+  go(3);
 }
 
 function openSample(from: "steps" | "upload") {
   analyticsSite.uploadFlow("sample", chosen.value.id, props.surface, { from });
+  // After the sample their own chat is next: straight to the file.
+  if (props.askFirst) keepDraft(STEPS);
   emit("sample");
 }
 
@@ -628,6 +751,18 @@ onMounted(() => {
     background: $wa-accent-dark;
     color: #ffffff;
   }
+}
+
+.upload-flow__asked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.6rem 0.7rem 1rem;
+  border-radius: 12px;
+  background: $wa-surface-light;
+  overflow-wrap: anywhere;
 }
 
 .upload-flow__typed {

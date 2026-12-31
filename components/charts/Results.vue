@@ -85,6 +85,7 @@
           :chat-data="chatData"
           data-html2canvas-ignore
           remove-height-in-html2-canvas
+          @own-chat="$emit('own-chat')"
         />
         <AiAskAiCard
           v-else-if="!shared && chat?.chatObject"

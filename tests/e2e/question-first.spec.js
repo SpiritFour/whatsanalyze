@@ -149,9 +149,7 @@ test.describe("question first", () => {
       /Does the pigeon matter\?\s*Open/,
       /Are they losing interest\?\s*Open/,
     ]);
-    await expect(mine).toContainText(
-      "Your next free question is tomorrow. You have 2 left.",
-    );
+    await expect(mine).toContainText("Your next free answer is tomorrow.");
   });
 
   test("one question a day is free, also on coming back, by the other's name @mobile", async ({
@@ -180,7 +178,7 @@ test.describe("question first", () => {
     await expect(card(page)).toContainText("Is Leo into me?");
     const row = (tab, name) => card(tab).getByRole("link", { name });
     await expect(row(page, "Is Leo losing interest?")).toContainText(
-      "Ask for free",
+      "Ask this one today",
     );
 
     const ask = async (tab, link) => {
@@ -196,10 +194,10 @@ test.describe("question first", () => {
     );
     const note = (tab) => tab.getByTestId("my-question-free");
     await expect(note(page)).toHaveText(
-      "Your next free question is tomorrow. You have 2 left. With Pro you can ask now.",
+      "Your next free answer is tomorrow. With Pro you can ask now.",
     );
     // The answered one only opens, and no other can be sent.
-    await expect(card(page)).not.toContainText("Asking sends the chat");
+    await expect(card(page)).not.toContainText("Asking sends");
     await row(page, "Is Leo losing interest?").click();
     const mine = page.getByTestId("my-questions");
     await expect(mine.locator("li")).toHaveText([
@@ -226,7 +224,7 @@ test.describe("question first", () => {
       "See my answer",
     );
     await expect(note(second)).toHaveText(
-      "One question a day is free. You have 2 left.",
+      "One answer is free today, and one more tomorrow.",
     );
     await ask(second, row(second, "Is Leo losing interest?"));
     await expect(row(second, "Is Leo losing interest?")).toContainText(
@@ -254,7 +252,7 @@ test.describe("question first", () => {
     ]);
     await expect(page.getByTestId("my-question-ask")).toHaveCount(0);
     await expect(page.getByTestId("my-question-free")).toHaveText(
-      "You've used your 3 free questions, the next one needs Pro.",
+      "You've used your 3 free answers, the next one needs Pro.",
     );
     await expect(card(page).getByRole("listitem")).toContainText("With Pro");
     // Nor by another way to the AI, on the saved chat.
@@ -265,7 +263,7 @@ test.describe("question first", () => {
       location.href = url;
     });
     await expect(page.locator("#ai-cloud")).toContainText(
-      "You've used your 3 free questions",
+      "You've used your 3 free answers",
     );
     await expect(
       page.locator("#ai-cloud").getByRole("button").first(),
@@ -274,7 +272,7 @@ test.describe("question first", () => {
     await page.getByTestId("ai-flow-close").click();
     await page.getByTestId("my-question-pro").click();
     await expect(page.getByTestId("my-questions")).toContainText(
-      "You've used your 3 free questions, the next one needs Pro.",
+      "You've used your 3 free answers, the next one needs Pro.",
     );
   });
 
@@ -292,7 +290,7 @@ test.describe("question first", () => {
     await page.getByTestId("ai-flow-close").click();
     await expect(page.getByTestId("my-question-pro")).toBeVisible();
     await expect(page.getByTestId("my-question-free")).toHaveText(
-      "Your next free question is tomorrow. You have 3 left. With Pro you can ask now.",
+      "Your next free answer is tomorrow. With Pro you can ask now.",
     );
   });
 
@@ -412,6 +410,137 @@ test.describe("question first", () => {
     await page.getByTestId("my-question-ask").click();
     await expect(page.locator("#ai-report")).toBeVisible({ timeout: 20000 });
     expect(calls).toHaveLength(0);
+  });
+
+  test("the sample knows who you are, whichever question is tapped @mobile", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    await page.getByRole("button", { name: "See a sample chat" }).click();
+    await page
+      .locator("#ask-ai")
+      .getByRole("link", { name: "Is the other person into me?" })
+      .click();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 20000 });
+    expect(calls).toHaveLength(0);
+  });
+
+  test("a question that needs to know who you are asks at the button @mobile", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    // Without questions of their own, and "Which one is you?" skipped.
+    await page.locator("#uploadmytextfile").setInputFiles(CHAT);
+    await page
+      .locator("#ask-ai")
+      .getByRole("link", { name: "Is the other person into me?" })
+      .click();
+    const cloud = page.getByTestId("ai-flow").locator("#ai-cloud");
+    const run = cloud.locator(".mode-card__btn").first();
+    await expect(run).toBeDisabled();
+    await cloud
+      .getByTestId("ai-needs-me")
+      .getByRole("button", { name: "Emma" })
+      .click();
+    await expect(run).toBeInViewport();
+    await run.click();
+    await expect(page.getByTestId("ai-flow")).toContainText(
+      "Yes, though it shows less.",
+    );
+    expect(calls).toHaveLength(1);
+  });
+
+  test("an own question says in the sample that it needs an own chat, and takes it along @mobile", async ({
+    page,
+  }) => {
+    await page.goto(ON);
+    await box(page).getByTestId("upload-try-now").click();
+    await option(page, "My crush").click();
+    await option(page, "Ask your own question").click();
+    await flow(page).locator("textarea").fill("Does the pigeon matter?");
+    await flow(page).getByTestId("ask-continue").click();
+    await flow(page)
+      .locator('.upload-flow__app[data-messenger="whatsapp"]')
+      .click();
+    await flow(page).getByTestId("upload-flow-steps-sample").click();
+    await expect(card(page)).toContainText("This one needs your own chat");
+    await expect(page.getByTestId("my-question-ask")).toHaveCount(0);
+
+    // Something it can answer, one tap away.
+    await page
+      .getByTestId("my-question-sample")
+      .getByRole("link", { name: "How could we communicate better?" })
+      .click();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 20000 });
+    await page.getByTestId("ai-flow").locator("#sample-yours button").click();
+
+    // On to the file, with the question.
+    await expect(flow(page)).toContainText("5 of 5");
+    await expect(page).toHaveURL(/upload=file/);
+    await expect(page.getByTestId("ai-flow")).toHaveCount(0);
+    await expect(flow(page).getByTestId("upload-flow-asked")).toContainText(
+      "Does the pigeon matter?",
+    );
+    await page.locator("#uploadmytextfile").setInputFiles(CHAT);
+    await expect(card(page)).toContainText("Does the pigeon matter?");
+    await expect(page.getByTestId("my-question-ask")).toBeVisible();
+    await expect(page).not.toHaveURL(/upload=/);
+  });
+
+  test("the browser's Back goes one step back, and the picks stay @mobile", async ({
+    page,
+  }) => {
+    await page.goto("/subscribe");
+    await page.goto(ON);
+    await box(page).getByTestId("upload-try-now").click();
+    await option(page, "My crush").click();
+    await option(page, "Are they into me?").click();
+    await flow(page).getByTestId("ask-continue").click();
+    await expect(flow(page)).toContainText("3 of 5");
+
+    await page.goBack();
+    await expect(flow(page)).toContainText("2 of 5");
+    await expect(option(page, "Are they into me?")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.goBack();
+    await expect(flow(page)).toContainText("1 of 5");
+    await page.goBack();
+    await expect(flow(page)).toHaveCount(0);
+    await expect(box(page)).toBeVisible();
+
+    // Closed, reloaded and off the site: on from where it was.
+    await box(page).getByTestId("upload-try-now").click();
+    await option(page, "My crush").click();
+    await flow(page).getByTestId("ask-continue").click();
+    await expect(flow(page)).toContainText("3 of 5");
+    await page.reload();
+    await expect(flow(page)).toContainText("3 of 5");
+    await page.getByTestId("upload-flow-close").click();
+    await expect(flow(page)).toHaveCount(0);
+    await expect(page).not.toHaveURL(/upload=/);
+    await page.goto("/subscribe");
+    await page.goto("/");
+    await box(page).getByTestId("upload-try-now").click();
+    await expect(flow(page)).toContainText("3 of 5");
+    await flow(page).getByRole("button", { name: "Back" }).click();
+    await expect(option(page, "Are they into me?")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  test("the file step says what the AI gets", async ({ page }) => {
+    await page.goto(ON);
+    await box(page).getByTestId("upload-try-now").click();
+    await flow(page).getByTestId("upload-flow-skip").click();
+    await expect(flow(page)).toContainText(
+      "Only if you ask the AI is text from the chat sent.",
+    );
+    await expect(flow(page)).not.toContainText("Nothing is uploaded");
   });
 
   test("Pro asks the next question from the same card", async ({ page }) => {
