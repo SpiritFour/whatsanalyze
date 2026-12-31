@@ -466,6 +466,23 @@ export default {
     errorPortalMissing: "חסר אימייל או מזהה מנוי.",
     errorPortalFailed: "לא ניתן לפתוח את פורטל הלקוח.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "איזה חלק דרוש לך?",
+    whole: "כל הצ'אט",
+    period: "תקופה מסוימת",
+    tip: "כדאי לכלול כמה ימים לפני ואחרי. כך רואים את ההקשר.",
+    count: "{count} הודעות",
+    countOne: "הודעה אחת",
+    pages: "{messages}, כ-{pages} עמודים",
+    reversed: "היום הראשון מאוחר מהיום האחרון.",
+    empty: "אין הודעות בתקופה הזו. הצ'אט נמשך מ-{from} עד {to}.",
+    all: "התקופה הזו כוללת את כל הצ'אט.",
+    excerptNote:
+      "במסמך כתוב שהוא קטע מתוך הצ'אט. מספרי ההודעות הם אלה של הצ'אט המלא.",
+    language: "שפת המסמך",
+    languageHint: "ההודעות נשארות בשפת המקור.",
+  },
   courtEvidence: {
     videoLabel: "כך צ'אט WhatsApp הופך ל-PDF ממוספר",
     videoNote:
@@ -1286,6 +1303,7 @@ export default {
     "טוענים את ה<span>תמונות</span>, <span>הסרטונים</span> וה<span>מסמכים</span> שלכם",
   downloadFreePreviewPDF: "הורידו <b>תצוגה מקדימה חינמית</b> של PDF",
   downloadFullChatPDF: "הורידו את <b>הצ'אט המלא</b> כ-PDF",
+  downloadExcerptPDF: "הורידו את <b>הקטע</b> כ-PDF",
   popupTitle: "פתחו את ה-PDF המלא",
   popupSubtitle: "הירשמו לכל צ'אט, או שלמו פעם אחת עבור הצ'אט הזה.",
   popupInfo: "תשלום מאובטח דרך Stripe. ה-PDF יורד ברגע שהתשלום מאושר.",
@@ -2050,6 +2068,12 @@ export default {
       "מנהל ההתקן של כרטיס המסך לא הצליח להפעיל את ה-AI במכשיר. הפעלה מחדש של הדפדפן יכולה לעזור; ה-AI בענן עובד מיד.",
     localUnsupportedStorage:
       "ה-AI במכשיר צריך כ-{gb} GB של שטח אחסון פנוי, ואין לכם אותו במכשיר הזה כרגע. פנו מקום, או השתמשו ב-AI בענן.",
+    fallbackSends:
+      "ה-AI במכשיר לא שלח דבר מהצ'אט שלכם. אם תלחצו על הכפתור הזה, הודעות מהצ'אט יצאו מהמכשיר ויישלחו ל-AI שלנו בענן (Anthropic או OpenAI).",
+    localRetry: "לנסות שוב במכשיר הזה",
+    computerText:
+      "מעדיפים לשמור על פרטיות? נסו במחשב נייד או שולחני. צריך לפתוח שם את WhatsAnalyze ולטעון את הצ'אט שוב. דרושים גרסה עדכנית של Chrome, Edge או Safari, כ-1.5 GB פנויים ושבב גרפי חזק מספיק, ולכן זה לא יעבוד בכל מחשב.",
+    computerLink: "שליחת הקישור למחשב שלי",
     fallbackPreview: "נסו במקום את התצוגה המקדימה החינמית בענן",
     fallbackCloud: "נתחו בענן במקום",
     dataUseCloud: "השתמשו ב-AI בענן במקום",

@@ -59,6 +59,10 @@ export const SEASONAL_QUESTIONS = [
 export const isProQuestion = (id) =>
   ALL_QUESTIONS.some((q) => q.id === id && q.pro);
 
+/** Sorts question ids: free ones first, otherwise in the order they had. */
+export const freeFirst = (a, b) =>
+  Number(isProQuestion(a)) - Number(isProQuestion(b));
+
 /** Every question with a label of its own, seasonal ones included. */
 export const ALL_QUESTIONS = [...AI_QUESTIONS, ...SEASONAL_QUESTIONS];
 

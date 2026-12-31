@@ -454,6 +454,22 @@ export default {
     errorPortalMissing: "缺少電子郵件或訂閱編號。",
     errorPortalFailed: "無法開啟客戶入口網站。",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "你需要哪個部分？",
+    whole: "整段對話",
+    period: "一段期間",
+    tip: "請多納入前後幾天，才能看出前後脈絡。",
+    count: "{count} 則訊息",
+    countOne: "1 則訊息",
+    pages: "{messages}，約 {pages} 頁",
+    reversed: "開始日期晚於結束日期。",
+    empty: "這段期間沒有訊息。對話期間為 {from} 至 {to}。",
+    all: "這段期間涵蓋整段對話。",
+    excerptNote: "文件會註明這是節錄。訊息編號與完整對話相同。",
+    language: "文件語言",
+    languageHint: "訊息會保留原本的語言。",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp 聊天如何變成逐行編號的 PDF",
     videoNote: "AI 生成影片（英語配音、中文字幕），片中人物並非真人。",
@@ -1248,6 +1264,7 @@ export default {
     "正在載入你的<span>圖片</span>、<span>影片</span>和<span>文件</span>",
   downloadFreePreviewPDF: "下載<b>免費預覽</b> PDF",
   downloadFullChatPDF: "下載<b>完整聊天</b> PDF",
+  downloadExcerptPDF: "下載<b>節錄</b> PDF",
   popupTitle: "解鎖完整 PDF",
   popupSubtitle: "訂閱即可用於每個聊天，或只為這一個聊天一次付費。",
   popupInfo: "透過 Stripe 安全結帳。付款確認後，PDF 會立即下載。",
@@ -1994,6 +2011,12 @@ export default {
       "你的顯示卡驅動程式無法啟動裝置端 AI。重新啟動瀏覽器可能有幫助；雲端 AI 則可立即使用。",
     localUnsupportedStorage:
       "裝置端 AI 需要約 {gb} GB 的可用儲存空間，而此裝置目前沒有足夠空間。請釋出空間，或改用雲端 AI。",
+    fallbackSends:
+      "裝置端 AI 沒有傳送你聊天中的任何內容。如果你按下這個按鈕，聊天中的訊息會離開你的裝置，傳送給我們的雲端 AI（Anthropic 或 OpenAI）。",
+    localRetry: "在這台裝置上再試一次",
+    computerText:
+      "想保持私密嗎？可以改用筆電或電腦試試。你需要在那裡開啟 WhatsAnalyze，並重新載入聊天。它需要最新版的 Chrome、Edge 或 Safari、約 1.5 GB 可用空間，以及效能足夠的顯示晶片，因此並非每台電腦都能執行。",
+    computerLink: "把連結傳到我的電腦",
     fallbackPreview: "改試免費的雲端預覽",
     fallbackCloud: "改在雲端分析",
     dataUseCloud: "改用雲端 AI",

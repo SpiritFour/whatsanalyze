@@ -16,6 +16,7 @@ import {
   clearAnalyticsCookies,
   consentUpdate,
 } from "~/utils/consent";
+import { useSubscriptionStore } from "~/stores/subscription";
 
 /* eslint-disable no-unused-vars -- ambient type declaration, not a real binding */
 declare global {
@@ -80,6 +81,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     window.gtag("consent", "update", consentUpdate(GRANTED));
     window.gtag("js", new Date());
     setInternalTraffic(internal === null ? undefined : internal === "1");
+    // A tester who logged in here before is never counted, whatever the
+    // address.
+    if (useSubscriptionStore().isTester) setInternalTraffic(true);
     setFirstLanding(landingPath);
     setCameViaShare(landing);
     const initialPath = contentGroupFor(window.location.pathname);

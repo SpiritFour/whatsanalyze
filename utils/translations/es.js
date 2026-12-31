@@ -484,6 +484,23 @@ export default {
     errorPortalMissing: "Falta el correo o el ID de suscripción.",
     errorPortalFailed: "No se ha podido abrir el portal de clientes.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "¿Qué parte necesitas?",
+    whole: "Todo el chat",
+    period: "Un período",
+    tip: "Incluye unos días antes y después. Así se ve el contexto.",
+    count: "{count} mensajes",
+    countOne: "1 mensaje",
+    pages: "{messages}, unas {pages} páginas",
+    reversed: "El primer día es posterior al último.",
+    empty: "No hay mensajes en este período. El chat va del {from} al {to}.",
+    all: "Este período abarca todo el chat.",
+    excerptNote:
+      "El documento indica que es un extracto. Los números de los mensajes son los del chat completo.",
+    language: "Idioma del documento",
+    languageHint: "Los mensajes se quedan en su idioma original.",
+  },
   courtEvidence: {
     videoLabel: "Cómo un chat de WhatsApp se convierte en un PDF numerado",
     videoNote:
@@ -1345,6 +1362,7 @@ export default {
     "Cargando tus <span>imágenes</span>, <span>videos</span> y <span>documentos</span>",
   downloadFreePreviewPDF: "Descargar <b>vista previa gratuita</b> del PDF",
   downloadFullChatPDF: "Descargar <b>PDF completo</b> del chat",
+  downloadExcerptPDF: "Descargar <b>extracto</b> en PDF",
   popupTitle: "Desbloquea el PDF completo",
   popupSubtitle: "Suscríbete para todos tus chats, o paga una vez por este.",
   popupInfo:
@@ -2149,6 +2167,12 @@ export default {
       "El controlador gráfico no pudo iniciar la IA local. Reiniciar el navegador puede ayudar; la IA en la nube funciona al momento.",
     localUnsupportedStorage:
       "La IA local necesita unos {gb} GB de espacio libre y ahora mismo este dispositivo no los tiene. Libera espacio o usa la IA en la nube.",
+    fallbackSends:
+      "La IA local no ha enviado nada de tu chat. Si tocas este botón, mensajes de tu chat salen de tu dispositivo y van a nuestra IA en la nube (Anthropic u OpenAI).",
+    localRetry: "Reintentar en este dispositivo",
+    computerText:
+      "¿Prefieres que siga siendo privado? Pruébalo en un portátil u ordenador. Tendrás que abrir WhatsAnalyze allí y volver a cargar tu chat. Necesita una versión reciente de Chrome, Edge o Safari, unos 1,5 GB libres y un buen chip gráfico, así que no funciona en todos los ordenadores.",
+    computerLink: "Enviar el enlace a mi ordenador",
     fallbackPreview: "Probar la vista previa gratis en la nube",
     fallbackCloud: "Analizar en la nube en su lugar",
     dataUseCloud: "Usar la IA en la nube en su lugar",

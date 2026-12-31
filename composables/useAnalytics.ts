@@ -245,7 +245,7 @@ const INTERNAL_KEY = "wa-internal";
 
 /**
  * Tags this device's events `traffic_type: internal`, which GA4's "Internal
- * traffic" data filter drops: our own demo and interview devices. `on`
+ * traffic" data filter drops: our own demo, interview and tester devices. `on`
  * true/false remembers the choice on the device, undefined reads it back.
  * Call it before the `config` that sends the first page_view.
  */
@@ -491,8 +491,9 @@ export const analyticsEcommerce = {
   },
 
   customerPortalOpened(subscriptionId?: string) {
+    // Whether there is one, never the id itself: with the email it logs in.
     trackEvent("customer_portal_opened", {
-      subscription_id: subscriptionId || "unknown",
+      subscription_id: subscriptionId ? "known" : "unknown",
     });
   },
 
@@ -1095,6 +1096,8 @@ export const analyticsTools = {
       | "scroll_to_dropzone"
       | "upload"
       | "private_mode"
+      // On-device failed on a phone: the page's link, for a computer
+      | "computer_link"
       | "hero_dropzone"
       | "sample"
       // The sample's reading in the other mode, from the one on screen
@@ -1316,7 +1319,12 @@ export const analyticsChat = {
       avatars: boolean;
       analysis: boolean;
     },
-    build: { where?: PdfPlace; durationMs?: number } = {},
+    build: {
+      where?: PdfPlace;
+      durationMs?: number;
+      /** Court: "whole_en", "excerpt_de": how much, in which language. */
+      mode?: string;
+    } = {},
   ) {
     trackEvent("pdf_generated", {
       file_type: fileType,
@@ -1325,6 +1333,7 @@ export const analyticsChat = {
         build.durationMs === undefined
           ? undefined
           : Math.round(build.durationMs),
+      ...(build.mode ? { mode: build.mode } : {}),
       ...(design
         ? {
             pdf_style: design.style,

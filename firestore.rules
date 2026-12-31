@@ -69,6 +69,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // What testers of Pro answered (testerFeedback), read in the console.
+    match /testerFeedback/{id} {
+      allow read, write: if false;
+    }
+
     // Left over from the Trigger Email extension; nothing reads them now.
     match /mailTemplates/{id} {
       allow read, write: if false;

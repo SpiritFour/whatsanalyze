@@ -69,6 +69,7 @@
       <span class="home-feature__question">{{
         t("homeLanding.features.newYearQuestion")
       }}</span>
+      <ProBadge v-if="isProQuestion('newyear')" class="home-feature__pro" />
       <span class="home-feature__cta">
         {{ t("homeLanding.features.newYearCta") }}
         <AppIcon name="mdi-arrow-right" size="16" />
@@ -141,6 +142,7 @@
 <script setup>
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
+import { isProQuestion } from "~/utils/ai/questions";
 // A page of the PDF and the sample's charts, cut small (a few kB each).
 import pdfThumb from "~/assets/img/home-feature-pdf.webp";
 import chartsThumb from "~/assets/img/home-feature-charts.webp";
@@ -295,6 +297,14 @@ function choose(next, cta) {
   color: #ffd166;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
+}
+
+// On the card's top edge: over nothing on a narrow phone, and nothing moves
+// when it appears.
+.home-feature__pro {
+  position: absolute;
+  top: -0.75em;
+  inset-inline-end: 1rem;
 }
 
 .home-gift {

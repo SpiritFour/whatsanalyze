@@ -16,6 +16,7 @@ import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
   appCredentialSecrets,
   INTERNAL_DAILY_LIMIT,
+  notCounted,
   resolveCaller,
 } from "./credentials";
 import type { Plan } from "../stripe/common";
@@ -606,7 +607,7 @@ export const analyzeChatAi = onCall(
         model,
         preview,
         caller: caller.kind,
-        internal: caller.kind !== "preview" && caller.internal,
+        internal: notCounted(caller),
         plan: caller.kind !== "preview" ? caller.plan : undefined,
         durationMs: Date.now() - startedAt,
         effort: aiReasoningEffort.value(),
@@ -835,7 +836,7 @@ export const coachChatAi = onCall(
         kind,
         free,
         caller: caller.kind,
-        internal: caller.kind !== "preview" && caller.internal,
+        internal: notCounted(caller),
         plan: caller.kind !== "preview" ? caller.plan : undefined,
         durationMs: Date.now() - startedAt,
         inputTokens: usage.inputTokens,

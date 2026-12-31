@@ -16,6 +16,7 @@
         @click="handOver"
       >
         {{ t(id === "custom" ? "toolsAi.askCustom" : `toolsAi.ask_${id}`) }}
+        <ProBadge v-if="isProQuestion(id)" />
       </NuxtLink>
     </div>
     <!-- Picking a question sends it (components/ai/AiFlow.vue), after a
@@ -32,6 +33,7 @@ import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 import type { SharedChatState } from "~/composables/useChatTool";
+import { freeFirst, isProQuestion } from "~/utils/ai/questions";
 
 const props = defineProps<{ chatData: SharedChatState }>();
 
@@ -39,11 +41,13 @@ const props = defineProps<{ chatData: SharedChatState }>();
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
 // "worried" need to know who "I" is; the AI page asks that first.
 const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
-// A seasonal question (New Year's resolutions) leads while it is in season,
+// A seasonal question (New Year's resolutions) joins while it is in season,
 // for the reader's own chat: the sample has no reading for it.
 const inSeason = useSeasonalQuestions();
 const presets = computed(() =>
-  props.chatData?.sample ? PRESETS : [...inSeason.value, ...PRESETS],
+  props.chatData?.sample
+    ? PRESETS
+    : [...inSeason.value, ...PRESETS].sort(freeFirst),
 );
 
 const { t } = useI18n();

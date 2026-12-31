@@ -16,7 +16,12 @@
  * one of these pages never does.
  */
 const { test, expect } = require("@playwright/test");
-const { blockThirdParty, expectAnalysis } = require("./fixtures");
+const {
+  activeSubscription,
+  blockThirdParty,
+  expectAnalysis,
+  stubCallable,
+} = require("./fixtures");
 
 const RELOAD_PARAM = "_reload";
 
@@ -106,6 +111,23 @@ test.describe("a page from before a deploy", () => {
       .getByRole("button", { name: "See a sample chat" })
       .click();
     await expectAnalysis(page);
+  });
+
+  test("still logs in from a link when it has to load again", async ({
+    page,
+  }) => {
+    const documents = await servePreviousDeploy(
+      page,
+      (url) => !url.searchParams.has(RELOAD_PARAM),
+    );
+    await stubCallable(page, "verifySubscription", activeSubscription());
+
+    await page.goto("/subscribe/?token=sub_test123&email=a@example.com");
+    await expect(
+      page.getByRole("heading", { name: /your subscription is active/i }),
+    ).toBeVisible();
+    expect(documents).toHaveLength(2);
+    expect(new URL(page.url()).search).toBe("");
   });
 
   test("tries that only once @ios", async ({ page }) => {

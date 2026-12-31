@@ -45,7 +45,7 @@ export function formatExactTimestamp(date, hasSeconds = true) {
  * can come from two exports. A chat saved on the device before it did only has
  * its dates to go by: seconds if any of those has some.
  */
-function timestampsOf(messages) {
+function timestampsOf(messages, format = formatExactTimestamp) {
   const unnoted = messages.some(
     ({ hasSeconds, date }) =>
       hasSeconds === undefined && toDate(date).getSeconds() > 0,
@@ -53,8 +53,7 @@ function timestampsOf(messages) {
   const hasSeconds = (message) => message.hasSeconds ?? unnoted;
   return {
     hasSeconds,
-    format: (message) =>
-      formatExactTimestamp(message.date, hasSeconds(message)),
+    format: (message) => format(message.date, hasSeconds(message)),
   };
 }
 
@@ -139,10 +138,23 @@ export function normalizeMessageText(text) {
  * Turns the parsed chat into numbered transcript rows plus the exhibit list
  * for the annex. Both are built in one pass so the exhibit label printed next
  * to a message is guaranteed to be the one listed in the annex.
+ *
+ * For an excerpt, `messages` start at `offset` in the complete `chat`: numbers
+ * and exhibit labels stay those of the complete chat, and the precision of
+ * the times is that of the whole source file. `language` (utils/courtDocument)
+ * writes the times and the placeholders our importers left.
  */
-export function buildTranscript(messages, participants = []) {
+export function buildTranscript(
+  messages,
+  participants = [],
+  { chat = messages, offset = 0, language } = {},
+) {
   const known = new Set(participants);
-  const timestamps = timestampsOf(messages);
+  const timestamps = timestampsOf(chat, language?.time);
+  // Labels run through the complete chat, like the message numbers.
+  let exhibitNumber = chat
+    .slice(0, offset)
+    .reduce((sum, message) => sum + messageAttachments(message).length, 0);
   const rows = [];
   const exhibits = [];
   let deleted = 0;
@@ -151,7 +163,7 @@ export function buildTranscript(messages, participants = []) {
   messages.forEach((message, index) => {
     const isSystem = isSystemMessage(message, known);
     const row = {
-      lineNumber: index + 1,
+      lineNumber: offset + index + 1,
       timestamp: timestamps.format(message),
       speaker: isSystem ? SYSTEM_SPEAKER : message.author,
       text: normalizeMessageText(
@@ -162,6 +174,7 @@ export function buildTranscript(messages, participants = []) {
             .map(({ label, fileName }) => label || `<attached: ${fileName}>`),
         ]
           .filter(Boolean)
+          .map((part) => language?.placeholders?.(part) ?? part)
           .join("\n"),
       ),
       isSystem,
@@ -171,7 +184,7 @@ export function buildTranscript(messages, participants = []) {
     const labels = [];
     for (const { fileName } of messageAttachments(message)) {
       const exhibit = {
-        label: exhibitLabel(exhibits.length),
+        label: exhibitLabel(exhibitNumber++),
         lineNumber: row.lineNumber,
         timestamp: row.timestamp,
         sender: row.speaker,
@@ -200,17 +213,24 @@ export function buildTranscript(messages, participants = []) {
       deleted,
       system,
       participants: known.size,
-      timePrecision: timePrecision(messages),
+      timePrecision: timePrecision(chat),
       start: rows.length ? rows[0].timestamp : "",
       end: rows.length ? rows[rows.length - 1].timestamp : "",
     },
   };
 }
 
-/** Who is in the chat, under the name or number WhatsApp exported them as. */
-export function buildRoster(messages, participants = []) {
+/**
+ * Who is in the chat, under the name or number WhatsApp exported them as.
+ * `chat` and `language` as for buildTranscript.
+ */
+export function buildRoster(
+  messages,
+  participants = [],
+  { chat = messages, language } = {},
+) {
   const known = new Set(participants);
-  const timestamps = timestampsOf(messages);
+  const timestamps = timestampsOf(chat, language?.time);
   const roster = new Map();
 
   messages.forEach((message) => {
@@ -234,9 +254,10 @@ export function buildRoster(messages, participants = []) {
 /**
  * Messages per calendar month and person, from the first month of the chat to
  * the last. Months without a message are kept as zero rows: a gap in contact
- * is part of the record, and dropping it would hide it.
+ * is part of the record, and dropping it would hide it. For an excerpt the
+ * months are those of its `period` ({ from, to } as YYYY-MM-DD).
  */
-export function buildMonthlyCounts(messages, participants = []) {
+export function buildMonthlyCounts(messages, participants = [], period) {
   const known = new Set(participants);
   const counts = new Map();
   const people = [];
@@ -253,7 +274,12 @@ export function buildMonthlyCounts(messages, participants = []) {
     counts.set(month, row);
   });
 
-  const keys = [...counts.keys()].sort();
+  const keys = [
+    ...counts.keys(),
+    ...(counts.size && period
+      ? [period.from.slice(0, 7), period.to.slice(0, 7)]
+      : []),
+  ].sort();
   if (!keys.length) return { people, months: [] };
 
   const months = [];

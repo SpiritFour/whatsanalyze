@@ -3,10 +3,20 @@
 // Current share links carry a key in the fragment, older ones in the query.
 // Sentry copies the page URL into the request, breadcrumbs, spans and trace
 // data. Rather than chase every field, redact it across the whole event.
+// The same for a login link's values: the browser's own page-load timing keeps
+// the address as it was first opened, and the router's spans a field for each
+// query parameter ("query.token").
 export const scrubEvent = (event) =>
   JSON.parse(
     JSON.stringify(event)
-      .replace(/\b(key|iv)=[^&#\s"]*/g, "$1=[redacted]")
+      .replace(
+        /\b(key|iv|email|token|subscription_id|session_id)=[^&#\s"\\]*/g,
+        "$1=[redacted]",
+      )
+      .replace(
+        /"((?:query\.)?(?:email|token|subscription_id|session_id))":"(?:[^"\\]|\\.)*"/g,
+        '"$1":"[redacted]"',
+      )
       .replace(/#[\w\-.=%]{20,}/g, "#[redacted]"),
   );
 

@@ -153,6 +153,7 @@
                 @click="pickQuestion(preset.id)"
               >
                 {{ preset.label }}
+                <ProBadge v-if="isProQuestion(preset.id)" />
               </button>
             </div>
             <textarea
@@ -421,6 +422,7 @@
               </p>
               <!-- On-device failed: the cloud is a click away, not a card away -->
               <div v-if="mode.offerCloud" class="mode-card__fallback">
+                <p>{{ t("toolsAi.fallbackSends") }}</p>
                 <button
                   type="button"
                   class="mode-card__btn"
@@ -436,6 +438,25 @@
                 <p class="mode-card__fineprint">
                   {{ cloudConsent }}
                 </p>
+                <!-- Still private, on a phone or tablet: a computer. On a
+                 computer it is the button above, "Try again". -->
+                <div
+                  v-if="onHandheld"
+                  class="mode-card__computer"
+                  data-testid="ai-on-computer"
+                >
+                  <p>{{ t("toolsAi.computerText") }}</p>
+                  <button
+                    type="button"
+                    class="mode-card__btn mode-card__btn--secondary"
+                    @click="sendToComputer"
+                  >
+                    {{ t("toolsAi.computerLink") }}
+                  </button>
+                  <p class="mode-card__fineprint" role="status">
+                    {{ linkCopied ? t("shareLinkCopied") : computerUrl }}
+                  </p>
+                </div>
               </div>
               <!-- Required by the Llama 3.2 licence wherever it is offered -->
               <p
@@ -804,6 +825,7 @@ import { participantMessages } from "~/utils/utils";
 import {
   AI_QUESTIONS,
   SEASONAL_QUESTIONS,
+  freeFirst,
   isProQuestion,
   isSeasonalQuestion,
 } from "~/utils/ai/questions";
@@ -853,6 +875,7 @@ import {
   readingFacts,
 } from "~/utils/ai/readingFacts";
 import { PREVIEW_TEST, assignPreviewArm } from "~/utils/ai/previewTest";
+import { currentCheckoutDevice } from "~/utils/checkoutDevice";
 import { peopleOf, useWhoAreYou } from "~/composables/useWhoAreYou";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { rateWindow } from "~/utils/ai/loadProgress";
@@ -1017,17 +1040,20 @@ const background = ref("");
 
 /**
  * Ready-made questions; some only make sense once we know who "I" is. A
- * seasonal one leads while it is in season, or when a link asked it.
+ * seasonal one joins while it is in season, or when a link asked it. Free
+ * ones come before those for subscribers only.
  */
 const inSeason = useSeasonalQuestions();
 const linkedSeasonal = ref<string | null>(null);
-const presets = computed(() => [
-  ...SEASONAL_QUESTIONS.filter(
-    (q) => inSeason.value.includes(q.id) || q.id === linkedSeasonal.value,
-  ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
-  ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
-  { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
-]);
+const presets = computed(() =>
+  [
+    ...SEASONAL_QUESTIONS.filter(
+      (q) => inSeason.value.includes(q.id) || q.id === linkedSeasonal.value,
+    ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
+    ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
+    { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
+  ].sort((a, b) => freeFirst(a.id, b.id)),
+);
 /** A seasonal question named by a link opens even out of season. */
 const offerLinked = (id: unknown) => {
   if (typeof id === "string" && isSeasonalQuestion(id)) {
@@ -1067,7 +1093,7 @@ onMounted(() => {
     if (props.ask && presets.value.some((p) => p.id === props.ask)) {
       question.value = props.ask;
       linkAsked.value = true;
-      autoArmed = !props.inline;
+      autoArmed = !props.inline && choseLocal() === null;
     }
     if (props.chat?.messages?.length) {
       void onChatLoaded({
@@ -1829,6 +1855,15 @@ async function onChatLoaded(payload: {
   await restoreReport();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
+  const crash = takeCrashedRun();
+  if (crash) {
+    autoArmed = false;
+    // The question went with the page; one they typed isn't kept.
+    const asked = choseLocal();
+    if (!question.value && AI_QUESTIONS.some((q) => q.id === asked)) {
+      question.value = asked;
+    }
+  }
   maybeAutoSend();
   // requestDevice can take a moment on some drivers: scroll first.
   // The results' AI tab opens where the reader already is.
@@ -1849,15 +1884,25 @@ async function onChatLoaded(payload: {
   localModel.value = check.unavailable ? null : check.model;
   unavailableModel.value = check.unavailable ? check.model : null;
   if (check.unavailable) analyticsTools.aiLocalUnavailable(check.unavailable);
-  const crash = takeCrashedRun();
   if (crash) {
     analyticsTools.error("ai", "local:crashed");
     analyticsTools.aiFailed("local", "crashed", crash.phase);
     reportLocalFailure("crashed", crash.model, crash.phase);
     rememberLocalAiFailure({ reason: "crashed", ...crash });
   }
+  // Also when the GPU is gone since: what happened, and the way on.
+  localCrashed.value = !!crash;
+  if (crash) {
+    // Far below the cloud card on a phone: nobody scrolled there to find out
+    // why the page had reloaded.
+    void nextTick(() =>
+      find(".ai-error")?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      }),
+    );
+  }
   if (localModel.value) {
-    localCrashed.value = !!crash;
     // The tab died running the 2B model: next time, the 1B one.
     if (crash?.model === localModel.value.id) {
       localModel.value = smallerModel(localModel.value) ?? localModel.value;
@@ -2115,6 +2160,19 @@ onBeforeUnmount(() => {
  * the question changed or context added.
  */
 let autoArmed = false;
+/**
+ * Set once someone ran the on-device AI in this tab, to the preset they
+ * asked: no countdown to the cloud from then on. iOS reloading the page
+ * mid-run otherwise sent the chat they had just kept on the device.
+ */
+const CHOSE_LOCAL_KEY = "ai-chose-local";
+function choseLocal() {
+  try {
+    return sessionStorage.getItem(CHOSE_LOCAL_KEY);
+  } catch {
+    return null;
+  }
+}
 /** The countdown's seconds left; null when it isn't counting. */
 const autoLeft = ref<number | null>(null);
 /** The countdown ran out and sent it: the answer comes here, not the choices. */
@@ -2206,7 +2264,14 @@ async function run(mode: Mode, via?: "fallback") {
     return;
   }
   // Still in the click: Firefox asks the visitor, and only then.
-  if (mode === "local") keepModelCached();
+  if (mode === "local") {
+    keepModelCached();
+    try {
+      sessionStorage.setItem(CHOSE_LOCAL_KEY, askedPreset.value ?? "");
+    } catch {
+      // Storage blocked: the crash marker is blocked with it.
+    }
+  }
   // "Which one are you?" before the reading, once per chat, so it talks to
   // them and the next steps are theirs: unless the saved chat knows, or it
   // was just asked after the upload.
@@ -2431,9 +2496,10 @@ async function run(mode: Mode, via?: "fallback") {
         errorKey.value === "local_memory" && localModel.value
           ? smallerModel(localModel.value)
           : null;
-      if (smaller) {
-        localModel.value = smaller;
-        void isModelDownloaded(smaller).then((cached) => {
+      if (smaller) localModel.value = smaller;
+      // Failed after the download: trying again must not warn of another one.
+      if (localModel.value) {
+        void isModelDownloaded(localModel.value).then((cached) => {
           modelDownloaded.value = cached;
         });
       }
@@ -2615,6 +2681,26 @@ const offerCloud = computed(
     (errorMode.value === "local" && errorKey.value !== "no_messages"),
 );
 
+/** On a phone or tablet, which a computer may do better than. */
+const onHandheld = computed(
+  () => offerCloud.value && currentCheckoutDevice().device !== "desktop",
+);
+/** This page for a computer: the address alone, nothing of the chat. */
+const computerUrl = `${baseUrl}${localePath("/tools/ai-chat-analyzer")}`;
+const linkCopied = ref(false);
+async function sendToComputer() {
+  analyticsTools.ctaClick("ai", "computer_link");
+  try {
+    if (navigator.share) await navigator.share({ url: computerUrl });
+    else {
+      await navigator.clipboard.writeText(computerUrl);
+      linkCopied.value = true;
+    }
+  } catch {
+    // Share sheet dismissed, or no clipboard: the address is on screen.
+  }
+}
+
 /**
  * Private mode, the on-device AI, is opt-in: one line under the cloud card,
  * opened by a tap. Shown open while it runs, after it failed or crashed
@@ -2730,7 +2816,9 @@ const allModes = computed(() => [
       t("toolsAi.localCon2"),
       t("toolsAi.localCon3"),
     ],
-    button: t("toolsAi.localButton"),
+    button: offerCloud.value
+      ? t("toolsAi.localRetry")
+      : t("toolsAi.localButton"),
     unavailable: unavailableText.value,
     crashed: localCrashed.value ? t("toolsAi.localCrashed") : "",
     offerCloud: offerCloud.value,
@@ -3112,6 +3200,14 @@ useToolSchema({
 .mode-card__fallback {
   display: grid;
   gap: 0.5rem;
+}
+
+.mode-card__computer {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(29, 29, 31, 0.12);
 }
 
 .data-dialog {

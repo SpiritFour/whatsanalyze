@@ -479,6 +479,24 @@ export default {
       "メールアドレスまたはサブスクリプションIDがありません。",
     errorPortalFailed: "お客様ポータルを開けませんでした。",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "どの部分が必要ですか？",
+    whole: "チャット全体",
+    period: "期間を指定",
+    tip: "前後の数日も含めると、話の流れが伝わります。",
+    count: "{count}件のメッセージ",
+    countOne: "1件のメッセージ",
+    pages: "{messages}、約{pages}ページ",
+    reversed: "開始日が終了日より後になっています。",
+    empty:
+      "この期間にメッセージはありません。このチャットは{from}から{to}までです。",
+    all: "この期間はチャット全体を含みます。",
+    excerptNote:
+      "文書には抜粋であることが記載されます。メッセージの番号はチャット全体の番号のままです。",
+    language: "文書の言語",
+    languageHint: "メッセージは元の言語のままです。",
+  },
   courtEvidence: {
     videoLabel: "WhatsAppのチャットが行番号付きPDFになるまで",
     videoNote:
@@ -1335,6 +1353,7 @@ export default {
     "<span>画像</span>、<span>動画</span>、<span>ドキュメント</span>を読み込んでいます",
   downloadFreePreviewPDF: "<b>無料プレビュー</b>のPDFをダウンロード",
   downloadFullChatPDF: "<b>チャット全体</b>のPDFをダウンロード",
+  downloadExcerptPDF: "<b>抜粋</b>をPDFでダウンロード",
   popupTitle: "PDFの全体をロック解除",
   popupSubtitle:
     "すべてのチャットに使えるサブスクリプション、またはこのチャットだけの一回払いを選べます。",
@@ -2134,6 +2153,12 @@ export default {
       "グラフィックスドライバーのせいで、デバイス上のAIを起動できませんでした。ブラウザを再起動すると改善する場合があります。クラウドAIならすぐに使えます。",
     localUnsupportedStorage:
       "デバイス上のAIには約 {gb} GB の空き容量が必要ですが、このデバイスには今その余裕がありません。容量を空けるか、クラウドAIをお使いください。",
+    fallbackSends:
+      "デバイス上のAIは、チャットの内容を何も送信していません。このボタンを押すと、チャットのメッセージがデバイスの外に出て、クラウドAI（AnthropicまたはOpenAI）に送信されます。",
+    localRetry: "このデバイスでもう一度試す",
+    computerText:
+      "プライベートのままにしたい場合は、ノートパソコンやパソコンでお試しください。そちらで WhatsAnalyze を開き、チャットをもう一度読み込む必要があります。最新のChrome、Edge、Safariと、約1.5 GBの空き容量、十分な性能のグラフィックチップが必要なため、すべてのパソコンで動くわけではありません。",
+    computerLink: "リンクをパソコンに送る",
     fallbackPreview: "代わりに無料のクラウドプレビューを試す",
     fallbackCloud: "代わりにクラウドで分析",
     dataUseCloud: "代わりにクラウドAIを使う",

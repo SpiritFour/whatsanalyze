@@ -6,10 +6,78 @@
 const {
   activeSubscription,
   expect,
+  gaEvents,
   stubCallable,
   stubCallableFailure,
   test,
 } = require("./fixtures");
+
+/** Per page_view and event so far: is it left out of GA4 (setInternalTraffic)? */
+const leftOut = (page) =>
+  page.evaluate(() => {
+    let internal = false;
+    const calls = [];
+    for (const [command, name] of window.dataLayer ?? []) {
+      if (command === "set" && name?.traffic_type === "internal")
+        internal = true;
+      if (command === "config" || command === "event")
+        calls.push({ command, name, internal });
+    }
+    return calls;
+  });
+
+/** The test build sends no page views; from here on, this page's do. */
+const withPageViews = (page) =>
+  page.route("**/subscribe**", async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const html = await response.text();
+    const body = html.replace(/\blocal:true/, "local:false");
+    expect(body).not.toBe(html);
+    await route.fulfill({ response, body });
+  });
+
+test.describe("leaving tester logins out of the analytics", () => {
+  const active = (page) =>
+    expect(
+      page.getByRole("heading", { name: /your subscription is active/i }),
+    ).toBeVisible();
+
+  test("from the login on, and from the first page view after it", async ({
+    page,
+  }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    // No `internal=1`, as in a browser that never saw the tester's link.
+    await page.goto("/subscribe?email=t@example.com&token=tester-made-up");
+    await active(page);
+    await page.evaluate(() => window.gtag("event", "after_login"));
+    expect((await leftOut(page)).at(-1)).toMatchObject({
+      name: "after_login",
+      internal: true,
+    });
+
+    // By the stored login alone: a browser logged in before this existed.
+    await page.evaluate(() => localStorage.removeItem("wa-internal"));
+    await withPageViews(page);
+    await page.goto("/subscribe?internal=0");
+    await active(page);
+    const calls = await leftOut(page);
+    expect(calls.map(({ command }) => command)).toContain("config");
+    expect(calls.every(({ internal }) => internal)).toBe(true);
+  });
+
+  test("but no customer", async ({ page }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    await page.goto("/subscribe?email=c@example.com&token=sub_made_up");
+    await active(page);
+    await withPageViews(page);
+    await page.reload();
+    await active(page);
+    const calls = await leftOut(page);
+    expect(calls.map(({ command }) => command)).toContain("config");
+    expect(calls.some(({ internal }) => internal)).toBe(false);
+  });
+});
 
 test.describe("verifying a Stripe subscription", () => {
   test("activates it from the link in the email", async ({ page }) => {
@@ -123,6 +191,82 @@ test.describe("verifying a Stripe subscription", () => {
     );
 
     await expect(page.getByText(/subscription has expired/i)).toBeInViewport();
+  });
+
+  // GA4 and Sentry read the page's address, so what logs a customer in must
+  // be gone from it before either of them, or the router, sees it.
+  test("takes the login out of the address, and logs in with it @ios", async ({
+    page,
+  }) => {
+    const calls = await stubCallable(
+      page,
+      "verifySubscription",
+      activeSubscription(),
+    );
+    // Every address the page itself ever sets.
+    await page.addInitScript(() => {
+      window.addresses = [];
+      for (const method of ["pushState", "replaceState"]) {
+        const original = history[method];
+        history[method] = function (...args) {
+          original.apply(this, args);
+          window.addresses.push(location.href);
+        };
+      }
+    });
+
+    await page.goto(
+      "/subscribe?utm_source=mail&gclid=g1&token=sub_test123&email=a%2Bb@example.com",
+    );
+    await expect(
+      page.getByRole("heading", { name: /your subscription is active/i }),
+    ).toBeVisible();
+    expect(calls[0].postDataJSON().data).toMatchObject({
+      email: "a+b@example.com",
+      subscriptionId: "sub_test123",
+    });
+    const addresses = await page.evaluate(() => window.addresses);
+    expect(addresses.length).toBeGreaterThan(0);
+    for (const address of [...addresses, page.url()]) {
+      expect(address).not.toMatch(/token|email|sub_test123|example\.com/);
+    }
+    expect(page.url()).toContain("utm_source=mail&gclid=g1");
+
+    // The next page's referrer is this address.
+    await page.evaluate(() => location.assign("/about/"));
+    await page.waitForURL(/about/);
+    expect(await page.evaluate(() => document.referrer)).not.toMatch(
+      /token|email/,
+    );
+  });
+
+  test("tries a login link again after a reload", async ({ page }) => {
+    const calls = await stubCallable(page, "verifySubscription", {
+      isValid: false,
+      message: "Subscription has expired",
+    });
+    await page.goto("/subscribe?email=a@example.com&token=sub_expired123");
+    await expect(page.getByText(/subscription has expired/i)).toBeVisible();
+
+    await page.reload();
+    await expect.poll(() => calls.length).toBe(2);
+    expect(calls[1].postDataJSON()).toEqual(calls[0].postDataJSON());
+  });
+
+  test("does not send the subscription id with the portal's event", async ({
+    page,
+  }) => {
+    await stubCallable(page, "verifySubscription", activeSubscription());
+    // On the page itself, so its events can still be read.
+    await stubCallable(page, "createCustomerPortal", { url: "#portal" });
+    await page.goto("/subscribe?email=a@example.com&token=sub_test123");
+    await page.getByRole("button", { name: /manage/i }).click();
+    await page.waitForURL(/#portal/);
+    const events = await gaEvents(page);
+    expect(
+      events.find(({ name }) => name === "customer_portal_opened").params,
+    ).toMatchObject({ subscription_id: "known" });
+    expect(JSON.stringify(events)).not.toMatch(/sub_test123|example\.com/);
   });
 
   // The session id is the proof of payment: a reload or a shared link would

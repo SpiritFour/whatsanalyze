@@ -85,6 +85,15 @@ export type Caller =
  */
 export const INTERNAL_DAILY_LIMIT = 1000;
 
+/**
+ * Logged as `internal`, which leaves a call out of the subscriber numbers: the
+ * demo account's, and those of the logins we hand out to testers, whose ids
+ * start with "tester-". Testers keep the normal daily limit.
+ */
+export const notCounted = (caller: Caller): boolean =>
+  caller.kind !== "preview" &&
+  (!!caller.internal || caller.allowanceId.startsWith("tester-"));
+
 export interface CallerCredentials {
   email?: string;
   subscriptionId?: string;

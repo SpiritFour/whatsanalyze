@@ -486,6 +486,24 @@ export default {
     errorPortalMissing: "E-Mail oder Abo-ID fehlt.",
     errorPortalFailed: "Das Kundenportal konnte nicht geöffnet werden.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Welchen Teil brauchst du?",
+    whole: "Den ganzen Chat",
+    period: "Einen Zeitraum",
+    tip: "Nimm ein paar Tage davor und danach dazu. Das zeigt den Zusammenhang.",
+    count: "{count} Nachrichten",
+    countOne: "1 Nachricht",
+    pages: "{messages}, etwa {pages} Seiten",
+    reversed: "Der erste Tag liegt nach dem letzten.",
+    empty:
+      "Keine Nachrichten in diesem Zeitraum. Der Chat geht vom {from} bis zum {to}.",
+    all: "Dieser Zeitraum umfasst den ganzen Chat.",
+    excerptNote:
+      "Im Dokument steht, dass es ein Auszug ist. Die Nummern der Nachrichten sind die des ganzen Chats.",
+    language: "Sprache des Dokuments",
+    languageHint: "Die Nachrichten bleiben in ihrer Originalsprache.",
+  },
   courtEvidence: {
     videoLabel: "So wird aus einem WhatsApp-Chat ein nummeriertes PDF",
     videoNote:
@@ -1042,7 +1060,7 @@ export default {
     "<span>Tippe jetzt in der Teilen-Ansicht auf <b>WhatsAnalyze</b>. Hast du Schritt 1 übersprungen, schick die Datei per <b>E-Mail</b> an dich selbst oder speichere sie in <b>Google Drive</b>.</span>",
   selectFile: "Datei über obige Box auswählen.",
   messages: "Nachrichten",
-  totalWords: "Total words:",
+  totalWords: "Wörter insgesamt:",
   mostUsedEmojie: "Meist verwendete Emojis:",
   longestMessage: "Längste Nachricht:",
   uniqueWords: "Wortbestand (einzigartig verwendete Wörter):",
@@ -1362,6 +1380,7 @@ export default {
     "Wir laden deine <span>Bilder</span>, <span>Videos</span> und <span>Dokumente</span>",
   downloadFreePreviewPDF: "Kostenlose <b>PDF-Vorschau</b> herunterladen",
   downloadFullChatPDF: "<b>Vollständiges</b> Chat-PDF herunterladen",
+  downloadExcerptPDF: "<b>Auszug</b> als PDF herunterladen",
   popupTitle: "Vollständiges PDF freischalten",
   popupSubtitle: "Mit dem Abo für jeden Chat, oder einmal für diesen.",
   popupInfo:
@@ -2169,6 +2188,12 @@ export default {
       "Dein Grafiktreiber konnte die KI auf dem Gerät nicht starten. Ein Neustart des Browsers kann helfen – die Cloud-KI funktioniert sofort.",
     localUnsupportedStorage:
       "Die KI auf dem Gerät braucht etwa {gb} GB freien Speicherplatz, und so viel ist auf diesem Gerät gerade nicht frei. Schaff Platz oder nutz die Cloud-KI.",
+    fallbackSends:
+      "Die KI auf dem Gerät hat nichts aus deinem Chat verschickt. Wenn du auf diesen Button tippst, verlassen Nachrichten aus deinem Chat dein Gerät und gehen an unsere Cloud-KI (Anthropic oder OpenAI).",
+    localRetry: "Auf diesem Gerät nochmal versuchen",
+    computerText:
+      "Soll es lieber privat bleiben? Versuch es an einem Laptop oder Computer. Dort öffnest du WhatsAnalyze und lädst deinen Chat noch einmal. Nötig sind ein aktueller Chrome, Edge oder Safari, etwa 1,5 GB freier Speicher und ein leistungsfähiger Grafikchip. Es klappt also nicht auf jedem Computer.",
+    computerLink: "Link an meinen Computer schicken",
     fallbackPreview: "Stattdessen die kostenlose Cloud-Vorschau testen",
     fallbackCloud: "Stattdessen in der Cloud analysieren",
     dataUseCloud: "Stattdessen die Cloud-KI nutzen",

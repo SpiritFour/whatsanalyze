@@ -481,6 +481,23 @@ export default {
     errorPortalMissing: "Missing email or subscription ID.",
     errorPortalFailed: "Failed to open customer portal.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "Which part do you need?",
+    whole: "The whole chat",
+    period: "A period",
+    tip: "Include a few days before and after. It shows the context.",
+    count: "{count} messages",
+    countOne: "1 message",
+    pages: "{messages}, about {pages} pages",
+    reversed: "The first day is after the last one.",
+    empty: "No messages in this period. The chat runs from {from} to {to}.",
+    all: "This period covers the whole chat.",
+    excerptNote:
+      "The document says that it is an excerpt. Its message numbers are those of the whole chat.",
+    language: "Language of the document",
+    languageHint: "The messages stay in their original language.",
+  },
   courtEvidence: {
     videoLabel: "How a WhatsApp chat becomes a numbered PDF",
     videoNote: "AI-generated video. The person is not real.",
@@ -1335,6 +1352,7 @@ export default {
     "Loading your <span>images</span>, <span>videos</span> and <span>documents</span>",
   downloadFreePreviewPDF: "Download <b>free preview</b> PDF",
   downloadFullChatPDF: "Download <b>full chat</b> PDF",
+  downloadExcerptPDF: "Download <b>excerpt</b> as PDF",
   popupTitle: "Unlock the full PDF",
   popupSubtitle: "Subscribe for every chat, or pay once for this one.",
   popupInfo:
@@ -2135,6 +2153,12 @@ export default {
       "Your graphics driver wouldn't start the on-device AI. Restarting the browser can help; the cloud AI works right away.",
     localUnsupportedStorage:
       "The on-device AI needs about {gb} GB of free storage, and this device doesn't have that right now. Free up space, or use the cloud AI.",
+    fallbackSends:
+      "The on-device AI sent nothing from your chat. If you tap this button, messages from your chat leave your device and go to our cloud AI (Anthropic or OpenAI).",
+    localRetry: "Try again on this device",
+    computerText:
+      "Rather keep it private? Try it on a laptop or computer. You'd open WhatsAnalyze there and load your chat again. It needs a recent Chrome, Edge or Safari, about 1.5 GB of free space and a capable graphics chip, so it won't work on every computer.",
+    computerLink: "Send the link to my computer",
     fallbackPreview: "Try the free cloud preview instead",
     fallbackCloud: "Analyze in the cloud instead",
     dataUseCloud: "Use the cloud AI instead",

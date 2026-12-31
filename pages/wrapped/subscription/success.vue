@@ -100,6 +100,7 @@ import { CheckCircleIcon, XCircleIcon } from "@heroicons/vue/24/solid";
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useStatsStore } from "~/stores/wrapped/stats";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
+import { linkLogin } from "~/utils/subscription";
 
 definePageMeta({
   layout: "wrapped",
@@ -116,7 +117,6 @@ interface CheckoutSessionResult {
   };
 }
 
-const route = useRoute();
 const router = useRouter();
 const localePath = useLocalePath();
 // Starts true: the first render happens before the query string has been read,
@@ -130,7 +130,7 @@ const subscriptionStore = useSubscriptionStore();
 const statsStore = useStatsStore();
 const hasStory = computed(() => !!statsStore.result && !statsStore.isSample);
 
-const sessionId = computed(() => (route.query.session_id as string) || "");
+const sessionId = ref("");
 
 const problem = computed(() => {
   if (!sessionId.value) {
@@ -165,6 +165,7 @@ const supportMailto = computed(() => {
 });
 
 onMounted(() => {
+  sessionId.value = linkLogin().session_id || "";
   if (sessionId.value) getCheckoutSessionData(sessionId.value);
   else loading.value = false;
 });
@@ -219,11 +220,11 @@ const goToVerification = () => {
   const email = result.value?.customer_details?.email;
 
   if (subscriptionId && email) {
-    const params = new URLSearchParams({
-      token: subscriptionId,
-      email: email,
+    // Not in the address, where analytics would read it.
+    router.push({
+      path: localePath("/subscribe"),
+      state: { linkLogin: { token: subscriptionId, email } },
     });
-    router.push(localePath(`/subscribe?${params.toString()}`));
   } else {
     router.push(localePath("/subscribe"));
   }

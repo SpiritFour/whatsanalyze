@@ -471,6 +471,24 @@ export default {
     errorPortalMissing: "이메일 또는 구독 ID가 없어요.",
     errorPortalFailed: "고객 포털을 열지 못했어요.",
   },
+  // The choices above the court PDF (components/tools/CourtDocumentOptions.vue)
+  courtOptions: {
+    title: "어느 부분이 필요한가요?",
+    whole: "대화 전체",
+    period: "기간 선택",
+    tip: "앞뒤로 며칠을 더 포함하세요. 맥락이 드러납니다.",
+    count: "메시지 {count}개",
+    countOne: "메시지 1개",
+    pages: "{messages}, 약 {pages}페이지",
+    reversed: "시작일이 종료일보다 늦습니다.",
+    empty:
+      "이 기간에는 메시지가 없습니다. 대화 기간은 {from}부터 {to}까지입니다.",
+    all: "이 기간은 대화 전체를 포함합니다.",
+    excerptNote:
+      "문서에 발췌본이라고 표시됩니다. 메시지 번호는 전체 대화의 번호 그대로입니다.",
+    language: "문서 언어",
+    languageHint: "메시지는 원래 언어 그대로 유지됩니다.",
+  },
   courtEvidence: {
     videoLabel: "WhatsApp 채팅이 줄 번호가 있는 PDF가 되는 과정",
     videoNote:
@@ -1317,6 +1335,7 @@ export default {
     "<span>이미지</span>, <span>동영상</span>, <span>문서</span>를 불러오는 중이에요",
   downloadFreePreviewPDF: "<b>무료 미리 보기</b> PDF 다운로드",
   downloadFullChatPDF: "<b>전체 채팅</b> PDF 다운로드",
+  downloadExcerptPDF: "<b>발췌본</b> PDF 다운로드",
   popupTitle: "전체 PDF 잠금 해제",
   popupSubtitle: "모든 채팅을 위해 구독하거나, 이 채팅만 한 번 결제하세요.",
   popupInfo:
@@ -2107,6 +2126,12 @@ export default {
       "그래픽 드라이버 때문에 온디바이스 AI를 시작할 수 없었어요. 브라우저를 다시 시작하면 도움이 될 수 있어요. 클라우드 AI는 바로 사용할 수 있어요.",
     localUnsupportedStorage:
       "온디바이스 AI에는 약 {gb}GB의 여유 저장 공간이 필요한데, 지금 이 기기에는 충분하지 않아요. 공간을 확보하거나 클라우드 AI를 사용하세요.",
+    fallbackSends:
+      "온디바이스 AI는 채팅 내용을 아무것도 전송하지 않았어요. 이 버튼을 누르면 채팅의 메시지가 기기를 떠나 클라우드 AI(Anthropic 또는 OpenAI)로 전송돼요.",
+    localRetry: "이 기기에서 다시 시도하기",
+    computerText:
+      "비공개로 유지하고 싶으신가요? 노트북이나 컴퓨터에서 시도해 보세요. 그곳에서 WhatsAnalyze를 열고 채팅을 다시 불러와야 해요. 최신 Chrome, Edge 또는 Safari와 약 1.5GB의 여유 공간, 충분한 성능의 그래픽 칩이 필요해서 모든 컴퓨터에서 되지는 않아요.",
+    computerLink: "내 컴퓨터로 링크 보내기",
     fallbackPreview: "대신 무료 클라우드 미리 보기 시도하기",
     fallbackCloud: "대신 클라우드에서 분석하기",
     dataUseCloud: "대신 클라우드 AI 사용하기",

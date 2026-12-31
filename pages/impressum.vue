@@ -1501,7 +1501,10 @@
             </ul>
             <p>
               Rechtsgrundlage für Käufe, Freischaltung und Cloud-KI: Art. 6 Abs.
-              1 lit. b DSGVO.
+              1 lit. b DSGVO. Rechtsgrundlage für die Nutzungsstatistik: unser
+              berechtigtes Interesse, die App zu verbessern (Art. 6 Abs. 1 lit.
+              f DSGVO). Sie können ihr jederzeit mit dem genannten Schalter
+              widersprechen.
             </p>
 
             <h3>SSL-/TLS-Verschlüsselung</h3>

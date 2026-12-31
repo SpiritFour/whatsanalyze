@@ -1,6 +1,7 @@
 <template>
   <div class="flex min-h-screen flex-col">
     <SiteHeader :plain="plain" />
+    <ClientOnly v-if="!plain"><TesterBanner /></ClientOnly>
     <WrappedBanner v-if="!plain" />
 
     <main class="flex-[1_0_auto] overflow-x-hidden">
