@@ -333,7 +333,8 @@ test.describe("question first", () => {
     await next.getByTestId("my-question-ask").click();
     await expect(coach(next)).toContainText("Asking uses today's free answer.");
     await coach(next).getByRole("button", { name: "Emma" }).click();
-    await coach(next).getByRole("checkbox").check();
+    // Gone once ticked, which check() takes for a failure.
+    await coach(next).getByRole("checkbox").click();
     await coach(next).locator("textarea").fill("Who is funnier?");
     await next.getByTestId("coach-send").click();
     await expect(coach(next)).toContainText("clearly.");

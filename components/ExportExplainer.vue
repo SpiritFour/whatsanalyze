@@ -363,7 +363,7 @@ export default {
       carouselItems[carouselItems.length - 1] = {
         ...carouselItems[carouselItems.length - 1],
         x: "39%",
-        y: "61%",
+        y: "68%",
       };
       return { ...data, tabItems, carouselItems };
     },
