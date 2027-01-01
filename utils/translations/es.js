@@ -1182,6 +1182,17 @@ export default {
     save: "Guardar cancelación",
     error:
       "No ha funcionado. Inténtalo de nuevo o envía tu cancelación por correo a {email}. Es igual de válida.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "¿Esta cancelación es tuya?",
+      text: "Tu cancelación ya es válida desde el momento en que la recibimos. Dinos con este botón que la enviaste tú. Tu suscripción terminará entonces automáticamente al final del periodo pagado.",
+      button: "Sí, he cancelado yo",
+      doneTitle: "Listo, gracias",
+      expired:
+        "Este enlace ya no funciona o está incompleto. Si has cancelado, tu cancelación sigue siendo válida: la tramitaremos a mano y te enviaremos la fecha de fin por correo.",
+      error:
+        "No ha funcionado. Inténtalo de nuevo o responde a nuestro correo. Tu cancelación es válida en cualquier caso.",
+    },
   },
   checkoutConsent: {
     missing: "Marca esta casilla para continuar.",

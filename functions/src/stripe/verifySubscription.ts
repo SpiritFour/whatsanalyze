@@ -113,16 +113,15 @@ export interface ActiveSubscription {
 }
 
 /**
- * The paid-up Stripe subscription for an email, if there is one: the one
- * paid furthest ahead. For the iOS app's unlock (app/unlock.ts), which knows
- * only the email, typed in whatever case. Stripe keeps the address as the
+ * Every Stripe subscription stored for an email, and which of them are paid
+ * up, the one paid furthest ahead first. Stripe keeps the address as the
  * customer typed it at checkout: `emailLower` (written by the webhook since
  * the app's unlock) matches any case; documents not renewed since then are
  * found by the address as typed now, or lower-cased.
  */
-export async function lookupActiveSubscriptionByEmail(
+export async function subscriptionsByEmail(
   email: string,
-): Promise<ActiveSubscription | null> {
+): Promise<{ stored: number; active: ActiveSubscription[] }> {
   const trimmed = email.trim();
   const forms = [...new Set([trimmed, trimmed.toLowerCase()])];
   const subscriptions = db.collection("subscriptions");
@@ -134,23 +133,34 @@ export async function lookupActiveSubscriptionByEmail(
     subscriptions.where("email", "in", forms).limit(20).get(),
   ]);
   const now = new Date();
-  let best: ActiveSubscription | null = null;
-  for (const doc of [...byLower.docs, ...byTyped.docs]) {
-    const data = doc.data();
+  // By id: most documents are in both answers.
+  const docs = new Map(
+    [...byLower.docs, ...byTyped.docs].map((doc) => [doc.id, doc.data()]),
+  );
+  const active: ActiveSubscription[] = [];
+  for (const data of docs.values()) {
     const expiresAt: Date | undefined = data.expiresAt?.toDate?.();
     if (data.refunded || !expiresAt || expiresAt <= now || !data.subscriptionId)
       continue;
-    if (!best || expiresAt > best.expiresAt) {
-      best = {
-        subscriptionId: data.subscriptionId,
-        email: data.email,
-        expiresAt,
-        plan: data.plan === "ultra" ? "ultra" : "pro",
-      };
-    }
+    active.push({
+      subscriptionId: data.subscriptionId,
+      email: data.email,
+      expiresAt,
+      plan: data.plan === "ultra" ? "ultra" : "pro",
+    });
   }
-  return best;
+  active.sort((a, b) => b.expiresAt.getTime() - a.expiresAt.getTime());
+  return { stored: docs.size, active };
 }
+
+/**
+ * The paid-up one of them, if there is one. For the iOS app's unlock
+ * (app/unlock.ts), which knows only the email, typed in whatever case.
+ */
+export const lookupActiveSubscriptionByEmail = async (
+  email: string,
+): Promise<ActiveSubscription | null> =>
+  (await subscriptionsByEmail(email)).active[0] ?? null;
 
 // this is our "login" function
 // todo we should use customerId and email isntead of subscriptionId

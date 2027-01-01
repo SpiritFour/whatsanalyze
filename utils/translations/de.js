@@ -1192,6 +1192,17 @@ export default {
     save: "Kündigung speichern",
     error:
       "Das hat nicht geklappt. Versuch es noch einmal oder schick deine Kündigung per E-Mail an {email}. Das gilt genauso.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Kommt die Kündigung von dir?",
+      text: "Deine Kündigung gilt schon, und zwar ab dem Moment, in dem sie bei uns eingegangen ist. Sag uns mit dieser Schaltfläche, dass sie von dir kommt. Dann endet dein Abo automatisch mit dem bezahlten Zeitraum.",
+      button: "Ja, ich habe gekündigt",
+      doneTitle: "Erledigt, danke",
+      expired:
+        "Dieser Link funktioniert nicht mehr oder ist unvollständig. Wenn du gekündigt hast, gilt deine Kündigung trotzdem: Wir bearbeiten sie von Hand und schicken dir das Enddatum per E-Mail.",
+      error:
+        "Das hat nicht geklappt. Versuch es noch einmal oder antworte einfach auf unsere E-Mail. Deine Kündigung gilt so oder so.",
+    },
   },
   checkoutConsent: {
     missing: "Bitte setz hier das Häkchen, um fortzufahren.",

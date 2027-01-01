@@ -319,6 +319,105 @@ test.describe("cancelling a subscription", () => {
   });
 });
 
+test.describe("the link in the confirmation of a cancellation", () => {
+  const TOKEN = `c1.${"ab".repeat(32)}`;
+  const card = (page) => page.locator("[data-cancel-confirm]");
+
+  test("does nothing until the button is tapped, and the token stays out of GA4 @ios @mobile", async ({
+    page,
+  }) => {
+    const sent = await stubCallable(page, "confirmCancellation", {
+      endsAt: "2027-01-20T10:00:00.000Z",
+    });
+    await page.goto(`/de/cancel-confirm/?token=${TOKEN}`);
+    const button = card(page).getByRole("button");
+    await expect(button).toHaveText("Ja, ich habe gekündigt");
+    await expect(page.locator("main button")).toHaveCount(1);
+    await expect(card(page)).toContainText("Deine Kündigung gilt schon");
+    expect(page.url()).toMatch(/\/de\/cancel-confirm\/$/);
+    // A reload still has it, and asks for nothing either.
+    await page.reload();
+    await expect(button).toBeVisible();
+    expect(sent).toHaveLength(0);
+
+    await button.click();
+    await expect(card(page)).toContainText("endet am 20. Januar 2027");
+    await expect(button).toHaveCount(0);
+    expect(sent.map((call) => call.postDataJSON().data)).toEqual([
+      { token: TOKEN },
+    ]);
+    const seen = await page.evaluate(() =>
+      JSON.stringify((window.dataLayer || []).map((call) => Array.from(call))),
+    );
+    expect(seen).not.toContain(TOKEN);
+  });
+
+  test("keeps the token when the language is changed", async ({ page }) => {
+    const sent = await stubCallable(page, "confirmCancellation", {
+      endsAt: "2027-01-20T10:00:00.000Z",
+    });
+    await page.goto(`/cancel-confirm/?token=${TOKEN}`);
+    await expect(card(page).getByRole("button")).toHaveText("Yes, I cancelled");
+    await page.getByLabel("Select language").selectOption("de");
+    await card(page)
+      .getByRole("button", { name: "Ja, ich habe gekündigt" })
+      .click();
+    await expect(card(page)).toContainText("20. Januar 2027");
+    expect(sent[0].postDataJSON().data).toEqual({ token: TOKEN });
+  });
+
+  test("says that the cancellation counts when it can't be used", async ({
+    page,
+  }) => {
+    await page.goto("/cancel-confirm/");
+    await expect(card(page)).toContainText("your cancellation still counts");
+    await expect(card(page).getByRole("button")).toHaveCount(0);
+
+    await stubCallableFailure(page, "confirmCancellation", "down");
+    await page.goto(`/cancel-confirm/?token=${TOKEN}`);
+    await card(page).getByRole("button").click();
+    await expect(page.getByRole("alert")).toContainText("Try again");
+
+    await page.unroute("**/confirmCancellation");
+    await page.route("**/confirmCancellation", (route) =>
+      route.fulfill({
+        status: 400,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-headers": "*",
+        },
+        json: {
+          error: { status: "FAILED_PRECONDITION", message: "expired_link" },
+        },
+      }),
+    );
+    await card(page).getByRole("button").click();
+    await expect(card(page)).toContainText("your cancellation still counts");
+    await expect(card(page).getByRole("button")).toHaveCount(0);
+  });
+
+  test("fits a phone in every language @phone-only @mobile", async ({
+    page,
+  }) => {
+    const buttons = new Set();
+    for (const locale of localeCodes) {
+      const prefix = locale === "en" ? "" : `/${locale}`;
+      await page.goto(`${prefix}/cancel-confirm/?token=${TOKEN}`);
+      await expect(card(page)).not.toContainText(/cancellation\.\w|[{}]/);
+      buttons.add(await card(page).getByRole("button").textContent());
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+        locale,
+      ).toBeLessThanOrEqual(0);
+    }
+    expect(buttons.size).toBe(localeCodes.length);
+  });
+});
+
 test("the terms name both ways to cancel, the privacy policy the form", async ({
   page,
 }) => {
@@ -338,8 +437,9 @@ test("the terms name both ways to cancel, the privacy policy the form", async ({
   await expect(privacy.locator("+ p")).toContainText(
     "Wenn Sie einen Vertrag über unser Formular kündigen",
   );
+  await expect(privacy.locator("+ p + p")).toContainText("begrenzten Link");
   // As long as withdrawalExpiry (functions/src/withdrawal) keeps them.
-  await expect(privacy.locator("+ p + p")).toContainText(
+  await expect(privacy.locator("+ p + p + p")).toContainText(
     "sechs Jahre ab dem Ende des Kalenderjahres",
   );
 });

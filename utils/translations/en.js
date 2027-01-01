@@ -1172,6 +1172,17 @@ export default {
     save: "Save cancellation",
     error:
       "That didn't work. Try again, or send your cancellation by email to {email}. That counts just the same.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Is this cancellation yours?",
+      text: "Your cancellation already counts, from the moment we received it. Tell us with this button that it came from you. Your subscription then ends by itself with the period you've paid for.",
+      button: "Yes, I cancelled",
+      doneTitle: "Done, thank you",
+      expired:
+        "This link no longer works or is incomplete. If you have cancelled, your cancellation still counts: we'll handle it by hand and send you the end date by email.",
+      error:
+        "That didn't work. Try again, or just reply to our email. Your cancellation counts either way.",
+    },
   },
   checkoutConsent: {
     missing: "Please tick this box to continue.",

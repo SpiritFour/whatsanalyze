@@ -780,6 +780,17 @@ export default {
     save: "Enregistrer la résiliation",
     error:
       "Cela n'a pas fonctionné. Réessayez ou envoyez votre résiliation par e-mail à {email}. Elle est tout aussi valable.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Cette résiliation vient-elle de vous ?",
+      text: "Votre résiliation est déjà valable, à compter du moment où nous l'avons reçue. Dites-nous avec ce bouton qu'elle vient bien de vous. Votre abonnement prendra alors fin automatiquement avec la période déjà payée.",
+      button: "Oui, c'est moi qui ai résilié",
+      doneTitle: "C'est fait, merci",
+      expired:
+        "Ce lien ne fonctionne plus ou est incomplet. Si vous avez résilié, votre résiliation reste valable : nous la traiterons à la main et vous enverrons la date de fin par e-mail.",
+      error:
+        "Cela n'a pas fonctionné. Réessayez ou répondez simplement à notre e-mail. Votre résiliation est valable dans tous les cas.",
+    },
   },
   checkoutConsent: {
     missing: "Veuillez cocher cette case pour continuer.",

@@ -764,6 +764,17 @@ export default {
     save: "Salva la disdetta",
     error:
       "Non ha funzionato. Riprova o invia la tua disdetta via email a {email}. Vale allo stesso modo.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Questa disdetta è tua?",
+      text: "La tua disdetta è già valida dal momento in cui l'abbiamo ricevuta. Dicci con questo pulsante che l'hai inviata tu. Il tuo abbonamento terminerà allora automaticamente con il periodo già pagato.",
+      button: "Sì, ho disdetto io",
+      doneTitle: "Fatto, grazie",
+      expired:
+        "Questo link non funziona più o è incompleto. Se hai disdetto, la tua disdetta resta valida: la gestiremo a mano e ti invieremo la data di fine via email.",
+      error:
+        "Non ha funzionato. Riprova o rispondi alla nostra email. La tua disdetta è valida in ogni caso.",
+    },
   },
   checkoutConsent: {
     missing: "Seleziona questa casella per continuare.",

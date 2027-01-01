@@ -766,6 +766,17 @@ export default {
     save: "Salvar cancelamento",
     error:
       "Não deu certo. Tente de novo ou envie seu cancelamento por e-mail para {email}. Ele vale do mesmo jeito.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Este cancelamento é seu?",
+      text: "Seu cancelamento já vale desde o momento em que o recebemos. Confirme com este botão que foi você quem o enviou. Sua assinatura termina então automaticamente no fim do período já pago.",
+      button: "Sim, fui eu que cancelei",
+      doneTitle: "Pronto, obrigado",
+      expired:
+        "Este link não funciona mais ou está incompleto. Se você cancelou, seu cancelamento continua valendo: cuidamos dele manualmente e enviamos a data de término por e-mail.",
+      error:
+        "Não deu certo. Tente de novo ou responda ao nosso e-mail. Seu cancelamento vale de qualquer forma.",
+    },
   },
   checkoutConsent: {
     missing: "Marque esta caixa para continuar.",
