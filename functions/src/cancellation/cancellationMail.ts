@@ -10,6 +10,7 @@ import {
   copyFor as sharedCopyFor,
   formatReceived,
   lastDayKept,
+  receipt,
 } from "../withdrawal/withdrawalMail";
 
 /** What can be cancelled: the subscriptions. The PDF is bought once. */
@@ -596,7 +597,7 @@ const copyFor = (locale: string): Copy => COPY[locale] ?? COPY.en;
 const APPLE_SUBSCRIPTIONS = "https://apps.apple.com/account/subscriptions";
 
 // Functions as replacements throughout, or a "$&" someone typed is expanded.
-const fill = (text: string, values: Record<string, string>) =>
+export const fill = (text: string, values: Record<string, string>) =>
   text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
 /** The day in Germany, YYYY-MM-DD, as the page's date field has it. */
@@ -679,6 +680,47 @@ export const endsText = (endsAt: Date, locale: string) =>
   fill(copyFor(locale).ends, { date: longDate(endsAt, locale) });
 
 /**
+ * The lines that ask for proof, as nothing happens without it: for the tap on
+ * `link`, or for the ID. Withdrawals use them too, with their own `texts` for
+ * what then happens.
+ */
+export function proofLines(
+  locale: string,
+  texts: Pick<Copy, "confirm" | "confirmUntil" | "onlyThen">,
+  {
+    contract,
+    link,
+    confirmUrl,
+    nothingFound,
+  }: {
+    contract: Contract;
+    link?: { until: Date };
+    confirmUrl: string;
+    nothingFound?: boolean;
+  },
+): string[] {
+  const copy = copyFor(locale);
+  const mail = "Subscription Confirmation";
+  return link
+    ? [
+        texts.confirm,
+        confirmUrl,
+        fill(copy.confirmOther, {
+          mail: `${mail} - ${CONTRACT_NAMES[contract]}`,
+        }),
+        fill(texts.confirmUntil, { time: formatReceived(link.until, locale) }),
+        copy.confirmIgnore,
+      ]
+    : [
+        nothingFound ? copy.ask : copy.noId,
+        // Without the plan: they may have bought the other one.
+        fill(copy.askId, { mail }),
+        ...(texts.onlyThen ? [texts.onlyThen] : []),
+        copy.confirmIgnore,
+      ];
+}
+
+/**
  * Confirmation for the customer: what they declared, when it arrived and when
  * the contract ends. Without `endsAt`, which is what Stripe has, the mail says
  * how Apple's and PayPal's payments end. The date follows by hand, but only if
@@ -700,31 +742,19 @@ export function cancellationReceipt(
   });
   const { endsAt, ask, link, proven } = ending;
   const asks = asksForId(c, ending);
-  const mail = `Subscription Confirmation - ${CONTRACT_NAMES[c.contract]}`;
   const before = [
     fill(shared.hello, { name: c.name }),
     fill(copy.received, { time: formatReceived(c.receivedAt, c.locale) }),
-    ...(link
-      ? [
-          copy.confirm,
+    ...(link || asks
+      ? proofLines(c.locale, endsAt ? { ...copy, onlyThen: "" } : copy, {
+          contract: c.contract,
+          link,
           confirmUrl,
-          fill(copy.confirmOther, { mail }),
-          fill(copy.confirmUntil, {
-            time: formatReceived(link.until, c.locale),
-          }),
-          copy.confirmIgnore,
-        ]
-      : asks
-        ? [
-            ask ? copy.ask : copy.noId,
-            // Without the plan: they may have bought the other one.
-            fill(copy.askId, { mail: "Subscription Confirmation" }),
-            ...(endsAt ? [] : [copy.onlyThen]),
-            copy.confirmIgnore,
-          ]
-        : endsAt || proven
-          ? []
-          : [copy.checkId]),
+          nothingFound: ask,
+        })
+      : endsAt || proven
+        ? []
+        : [copy.checkId]),
   ];
   const after = [
     via,
@@ -747,38 +777,17 @@ export function cancellationReceipt(
           proven ? copy.paypal : copy.paypalLater,
         ]),
     ...(link || asks ? [] : [shared.reply]),
-    `Ref: ${reference}`,
-    "WhatsAnalyze",
   ];
-  const p = (lines: string[]) =>
-    lines
-      .map((l) =>
-        l && l === confirmUrl
-          ? `<p><a href="${escapeHtml(l)}">${escapeHtml(copy.confirmLink)}</a></p>`
-          : `<p>${escapeHtml(l)}</p>`,
-      )
-      .join("");
-  return {
+  return receipt({
     subject: link || asks ? copy.confirmSubject : copy.subject,
-    text: [
-      ...before,
-      `${shared.content}:`,
-      declaration,
-      facts.map(([label, value]) => `- ${label}: ${value}`).join("\n"),
-      ...after,
-    ].join("\n\n"),
-    html:
-      `<html><body dir="${c.locale === "he" ? "rtl" : "ltr"}">` +
-      p(before) +
-      `<h3>${escapeHtml(shared.content)}</h3>${p([declaration])}<ul>` +
-      facts
-        .map(
-          ([label, value]) =>
-            `<li>${escapeHtml(label)}: ${escapeHtml(value)}</li>`,
-        )
-        .join("") +
-      `</ul>${p(after)}</body></html>`,
-  };
+    locale: c.locale,
+    before,
+    declaration,
+    facts,
+    after,
+    reference,
+    link: { url: confirmUrl, label: copy.confirmLink },
+  });
 }
 
 /** A paid-up subscription found under the address alone. */

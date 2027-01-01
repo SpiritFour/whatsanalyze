@@ -1,9 +1,9 @@
 <template>
   <div>
-    <LandingHero :title="$t('cancellation.confirmPage.title')" />
+    <LandingHero :title="$t(`${kind}.confirmPage.title`)" />
     <section class="confirm">
-      <!-- Behind the link in the confirmation of a cancellation. Opening the
-           page does nothing by itself: mail scanners open links, too. -->
+      <!-- Behind the link in the mail about a cancellation or a withdrawal.
+           Opening the page does nothing by itself: mail scanners open links, too. -->
       <div class="confirm__card" data-cancel-confirm>
         <template v-if="endsAt">
           <h2 ref="heading" tabindex="-1">
@@ -11,16 +11,34 @@
           </h2>
           <p>{{ endsText(endsAt, locale) }}</p>
         </template>
+        <!-- Refunded, or a person looks at it first. -->
+        <template v-else-if="refunded !== null">
+          <h2 ref="heading" tabindex="-1">
+            {{
+              refunded
+                ? $t("cancellation.confirmPage.doneTitle")
+                : $t("withdrawal.doneTitle")
+            }}
+          </h2>
+          <p>
+            {{
+              refunded
+                ? $t("withdrawal.confirmPage.refunded")
+                : $t("withdrawal.doneNext")
+            }}
+          </p>
+        </template>
         <template v-else-if="expired">
           <p role="status">{{ $t("cancellation.confirmPage.expired") }}</p>
-          <NuxtLink :to="localePath('/cancel')">{{
-            $t("cancellation.title")
-          }}</NuxtLink>
+          <NuxtLink
+            :to="localePath(kind === 'withdrawal' ? '/withdrawal' : '/cancel')"
+            >{{ $t(`${kind}.title`) }}</NuxtLink
+          >
         </template>
         <template v-else>
-          <p>{{ $t("cancellation.confirmPage.text") }}</p>
+          <p>{{ $t(`${kind}.confirmPage.text`) }}</p>
           <UiButton size="lg" block :loading="sending" @click="confirm">
-            {{ $t("cancellation.confirmPage.button") }}
+            {{ $t(`${kind}.confirmPage.button`) }}
           </UiButton>
           <p v-if="failed" class="confirm__error" role="alert">
             {{ $t("cancellation.confirmPage.error") }}
@@ -32,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref } from "vue";
 import { endsText } from "~/functions/src/cancellation/cancellationMail";
 import { linkLogin } from "~/utils/subscription";
 
@@ -42,18 +60,24 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 const { $firebase } = useNuxtApp();
 
+// Kept beyond this page, so that changing the language doesn't lose it.
+const token = useState("cancelToken", () => "");
+/** Which form the link is from (functions/src/mailLink.ts). */
+const kind = computed(() =>
+  token.value.startsWith("w.") ? "withdrawal" : "cancellation",
+);
+
 useHead({
-  title: () => `${t("cancellation.confirmPage.title")} – WhatsAnalyze`,
+  title: () => `${t(`${kind.value}.confirmPage.title`)} – WhatsAnalyze`,
   meta: [{ name: "robots", content: "noindex" }],
 });
 
-// Kept beyond this page, so that changing the language doesn't lose it.
-const token = useState("cancelToken", () => "");
 const heading = ref<HTMLElement | null>(null);
 const sending = ref(false);
 const failed = ref(false);
 const expired = ref(false);
 const endsAt = ref<Date | null>(null);
+const refunded = ref<boolean | null>(null);
 
 onMounted(() => {
   // The page's first script took it out of the address, before GA4 and Sentry.
@@ -66,10 +90,13 @@ const confirm = async () => {
   sending.value = true;
   failed.value = false;
   try {
-    const { data } = await $firebase.callFunction("confirmCancellation", {
-      token: token.value,
-    });
-    endsAt.value = new Date((data as { endsAt: string }).endsAt);
+    const { data } = await $firebase.callFunction(
+      kind.value === "withdrawal" ? "confirmWithdrawal" : "confirmCancellation",
+      { token: token.value },
+    );
+    const result = data as { endsAt?: string; refunded?: boolean };
+    if (result.endsAt) endsAt.value = new Date(result.endsAt);
+    else refunded.value = result.refunded === true;
     await nextTick();
     // Read out: the button that had the focus is gone.
     heading.value?.focus({ preventScroll: true });

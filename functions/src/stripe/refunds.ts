@@ -74,24 +74,25 @@ async function syncRefund(
 /**
  * A refund we made by hand in the Dashboard, or one Link's support made under
  * Managed Payments. Automatic fraud refunds carry `wa_refund` and are settled
- * with their own record and alerts (fraud/outcomes.ts).
+ * with their own record and alerts (fraud/outcomes.ts). True when it ended the
+ * subscription, or that had happened before.
  */
 export async function handleRefund(
   stripe: Stripe,
   refund: Stripe.Refund,
   live: boolean,
-) {
+): Promise<boolean> {
   const intent = idOf(refund.payment_intent);
-  if (!intent || refund.metadata?.wa_refund === digest(intent)) return;
+  if (!intent || refund.metadata?.wa_refund === digest(intent)) return false;
   // A one-time PDF has no invoice.
   const { data } = await stripe.invoicePayments.list({
     payment: { type: "payment_intent", payment_intent: intent },
     limit: 2,
   });
   const source = data.length === 1 ? idOf(data[0].invoice) : null;
-  if (!source) return;
+  if (!source) return false;
   const invoice = await stripe.invoices.retrieve(source);
-  if (invoice.livemode === live) await syncRefund(stripe, invoice, intent);
+  return invoice.livemode === live && syncRefund(stripe, invoice, intent);
 }
 
 /**

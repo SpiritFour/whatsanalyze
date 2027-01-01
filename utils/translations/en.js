@@ -1147,6 +1147,14 @@ export default {
     cancelNote:
       "Only want to stop the next payment? Then cancel your subscription. You keep access until the end of the period you paid for.",
     infoLink: "Read the withdrawal information",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "Is this withdrawal yours?",
+      text: "Please confirm that the withdrawal came from you. Only then do we refund your money and end your subscription. Without your confirmation it continues unchanged.",
+      button: "Yes, I withdrew",
+      refunded:
+        "We've refunded everything you paid, and your subscription has ended. You'll get the confirmation by email.",
+    },
   },
   cancellation: {
     button: "Cancel contracts here",

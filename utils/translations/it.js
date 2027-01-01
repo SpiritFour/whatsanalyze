@@ -739,6 +739,14 @@ export default {
     cancelNote:
       "Vuoi solo evitare il prossimo pagamento? Allora disdici l'abbonamento. Mantieni l'accesso fino alla fine del periodo pagato.",
     infoLink: "Leggi le informazioni sul recesso",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "Questo recesso è tuo?",
+      text: "Conferma che il recesso viene da te. Solo allora ti rimborsiamo e terminiamo il tuo abbonamento. Senza la tua conferma continua senza modifiche.",
+      button: "Sì, ho esercitato io il recesso",
+      refunded:
+        "Ti abbiamo rimborsato tutto quello che hai pagato e il tuo abbonamento è terminato. Riceverai la conferma via email.",
+    },
   },
   cancellation: {
     button: "Disdire i contratti qui",

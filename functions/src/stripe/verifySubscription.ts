@@ -153,6 +153,60 @@ export async function subscriptionsByEmail(
   return { stored: docs.size, active };
 }
 
+/** Why it isn't clear which subscription is meant. */
+type Unclear = {
+  why: string;
+  /** Nothing was found: ask for the right details. */
+  ask?: boolean;
+  /** Email and id belong together all the same. */
+  proven?: boolean;
+};
+
+/**
+ * The stored subscription of a plan that email and id name, for a cancellation
+ * or withdrawal. That both belong together proves who is writing.
+ */
+export async function namedSubscription(
+  email: string,
+  subscriptionId: string,
+  plan: Plan,
+): Promise<({ ours?: undefined } & Unclear) | { ours: DocumentData }> {
+  const ours = await findSubscription(email, subscriptionId);
+  if (!ours)
+    return {
+      why: "ID and email don't name one of our subscriptions",
+      ask: true,
+    };
+  if ((ours.plan === "ultra" ? "ultra" : "pro") !== plan)
+    return { why: "the ID belongs to the other plan", proven: true };
+  return { ours };
+}
+
+/**
+ * The one paid-up subscription of a plan under an address, for a cancellation
+ * or withdrawal without an id. It proves nothing: anyone can type any address.
+ */
+export async function onlySubscription(
+  email: string,
+  plan: Plan,
+): Promise<
+  { subscriptionId: string } | ({ subscriptionId?: undefined } & Unclear)
+> {
+  const { stored, active } = await subscriptionsByEmail(email);
+  if (!stored)
+    return { why: "no ID was given, and no subscription found", ask: true };
+  const fitting = active.filter((subscription) => subscription.plan === plan);
+  if (fitting.length === 1)
+    return { subscriptionId: fitting[0].subscriptionId };
+  return {
+    why: fitting.length
+      ? "no subscription ID was given, and the address has several"
+      : active.length
+        ? "no subscription ID was given, and the address has the other plan"
+        : "no subscription ID was given, and the address has none paid up",
+  };
+}
+
 /**
  * The paid-up one of them, if there is one. For the iOS app's unlock
  * (app/unlock.ts), which knows only the email, typed in whatever case.

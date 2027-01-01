@@ -659,6 +659,18 @@ local("without an ID nothing is found: the mail asks for it", async (t) => {
   assert.ok(doc.notice.message.text.includes("The customer was asked for"));
 });
 
+test("links that were mailed before keep working: their form never changes", () => {
+  const { confirmUrl } = require("../lib/mailLink");
+  // As #846 signed it, with this secret and ID.
+  const signature =
+    "ab31f6b8613389bc2470c27640f46f6a623dc98bd4ec6bead192e4643e134087";
+  assert.ok(
+    confirmUrl("cancellation", "abc", "de").endsWith(
+      `/de/cancel-confirm/?token=abc.${signature}`,
+    ),
+  );
+});
+
 local("the link in the mail ends the subscription, once", async (t) => {
   const s = await subscriber(t, { schedule: "sub_sched_1" });
   const email = s.email.toLowerCase();

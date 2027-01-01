@@ -1127,6 +1127,14 @@ export default {
     cancelNote:
       "다음 결제만 막고 싶나요? 그렇다면 구독을 해지하세요. 결제한 기간이 끝날 때까지 이용할 수 있어요.",
     infoLink: "철회 안내 읽기",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "본인이 철회하셨나요?",
+      text: "본인이 계약을 철회하셨다는 것을 확인해 주세요. 확인해 주셔야 환불하고 구독을 종료해요. 확인하지 않으시면 구독은 그대로 계속돼요.",
+      button: "네, 제가 철회했어요",
+      refunded:
+        "결제하신 금액을 모두 환불했고 구독이 종료되었어요. 확인 이메일을 보내 드려요.",
+    },
   },
   cancellation: {
     button: "여기서 계약 해지",
