@@ -536,8 +536,12 @@ export function cancellationRecord(
 /** No link of a stranger's making in a mail we send to an address they typed. */
 const withoutLinks = (value: string) => value.replace(/\w+:\/\/|www\./gi, "");
 
-/** What happened in Stripe: the end date, or why nothing was changed there. */
-export type Ending =
+/**
+ * What happened in Stripe: the end date, or why nothing was changed there.
+ * `proven`: email and ID matched, or the link was used. Without it the team
+ * may not end anything yet.
+ */
+export type Ending = { proven?: boolean } & (
   | { endsAt: Date; why?: undefined; ask?: undefined; link?: undefined }
   | {
       endsAt?: undefined;
@@ -546,7 +550,8 @@ export type Ending =
       ask?: boolean;
       /** The one that fits, which the customer can end by link `until` then. */
       link?: { subscriptionId: string; until: Date };
-    };
+    }
+);
 
 /** "Your contract ends on …", in the mail and on the page behind its link. */
 export const endsText = (endsAt: Date, locale: string) =>
@@ -663,12 +668,18 @@ export function cancellationNotice(
     ...facts.map(([label, value]) => `${label}: ${value}`),
     `Language: ${c.locale}`,
   ];
-  const { link, ask } = ending;
+  const { link, ask, proven } = ending;
   const goodCause = c.kind === "good_cause";
   const answer = "Answer the customer with the end date (reply to this mail).";
   const known = found
     ? `Paid-up subscription under this address: ${found.subscriptionId} (${CONTRACT_NAMES[found.plan]}, paid until ${longDate(found.expiresAt, "en-GB")}). The address isn't verified.`
     : "No paid-up Stripe subscription under this address. Look for the name and the ID, too.";
+  const proof = [
+    `Proof is a reply that comes from ${c.email} and quotes our mail: a sender address alone can be faked. It counts only for a subscription under that address. A subscription ID is proof, too, if it belongs to the email address the customer gives.`,
+    ask
+      ? "The customer was asked for the email address of the purchase and the subscription ID. The answer comes to this mailbox."
+      : "Our mail didn't ask the customer for proof, so ask for it (reply to this mail).",
+  ];
   const todo = ending.endsAt
     ? [
         ...(confirmedAt
@@ -677,6 +688,13 @@ export function cancellationNotice(
             ]
           : []),
         `The renewal is off: the subscription ends on ${longDate(ending.endsAt, "en-GB")}, nothing more is charged.`,
+        ...(proven
+          ? []
+          : [
+              "Do not end it sooner or refund anything until the customer has proven it is them: no subscription ID was given.",
+              ...proof,
+              "Once that is proven:",
+            ]),
         ...(goodCause
           ? [
               "Check the reason. If it holds, end the subscription right away in Stripe and refund the rest of the period.",
@@ -695,13 +713,22 @@ export function cancellationNotice(
           known,
         ]
       : [
-          `Nothing was changed in Stripe: ${ending.why}. End it by hand before the next payment.`,
-          ...(ask
+          ...(proven
             ? [
-                "The customer was asked for the email address of the purchase and the subscription ID. The answer comes to this mailbox.",
+                `Nothing was changed in Stripe: ${ending.why}. End it by hand before the next payment.`,
+                known,
               ]
-            : []),
-          known,
+            : [
+                `Do not end it until the customer has proven it is them. Nothing was changed in Stripe: ${ending.why}.`,
+                ...(/^I-/i.test(c.reference)
+                  ? [
+                      `We can't check a PayPal ID here. Look up ${c.reference} in the PayPal account first: if it belongs to ${c.email}, that is the proof, and you don't have to ask for more.`,
+                    ]
+                  : []),
+                ...proof,
+                known,
+                "Once it is proven:",
+              ]),
           `Stripe: cancel it "at the end of the period"${c.endDate ? ", or on the day the customer wants if that is later" : ""}.`,
           'An ID that starts with "I-" is an old PayPal subscription: cancel it in the PayPal account.',
           "Bought in the iOS app: only the customer can end it. The confirmation says how.",

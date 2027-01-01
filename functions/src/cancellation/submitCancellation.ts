@@ -101,7 +101,7 @@ async function endInStripe(c: Cancellation): Promise<Ending> {
       ask: !/^I-/i.test(c.reference),
     };
   if ((ours.plan === "ultra" ? "ultra" : "pro") !== c.contract)
-    return { why: "the ID belongs to the other plan" };
+    return { why: "the ID belongs to the other plan", proven: true };
   return endWithPaidPeriod(c, c.reference);
 }
 
@@ -134,6 +134,7 @@ async function endWithPaidPeriod(
   subscriptionId: string,
   ask = false,
 ): Promise<Ending> {
+  const proven = !ask;
   const stripe = getStripe();
   const subscription = await stripe.subscriptions.retrieve(
     subscriptionId,
@@ -141,12 +142,15 @@ async function endWithPaidPeriod(
     { timeout: 10_000, maxNetworkRetries: 1 },
   );
   if (subscription.status !== "active")
-    return { why: `the subscription is "${subscription.status}"` };
+    return { why: `the subscription is "${subscription.status}"`, proven };
   const endsAt = endOf(subscription);
   if (c.endDate > berlinDay(endsAt))
-    return { why: "it should go on beyond the period already paid for" };
+    return {
+      why: "it should go on beyond the period already paid for",
+      proven,
+    };
   if (subscription.cancel_at_period_end || subscription.cancel_at)
-    return { endsAt };
+    return { endsAt, proven };
   if (ask)
     return {
       why: "no subscription ID was given",
@@ -158,7 +162,7 @@ async function endWithPaidPeriod(
         ),
       },
     };
-  return { endsAt: endOf(await endWithPeriod(stripe, subscription)) };
+  return { endsAt: endOf(await endWithPeriod(stripe, subscription)), proven };
 }
 
 /** Proves that a link came from the mail about this one cancellation. */
@@ -217,11 +221,16 @@ export const submitCancellation = onCall(
     // Stripe refuses to release a yearly plan's schedule a second time.
     const ending = await endInStripe(cancellation)
       .catch(() => endInStripe(cancellation))
-      .catch((error): Ending => {
+      .catch(async (error): Promise<Ending> => {
         logger.error("Could not end a cancelled subscription", {
           error: error.code ?? error.message,
         });
-        return { why: "Stripe refused or didn't answer" };
+        const ours =
+          cancellation.reference &&
+          (await findSubscription(email, cancellation.reference).catch(
+            () => undefined,
+          ));
+        return { why: "Stripe refused or didn't answer", proven: !!ours };
       });
 
     const batch = db.batch();
