@@ -1178,20 +1178,20 @@ export default {
     confirm: "cancelar ahora",
     doneTitle: "Hemos recibido tu cancelación",
     doneText:
-      "Recibida el {time}. Enviamos la confirmación con la fecha de fin a {email}.",
+      "Recibida el {time}. Enviamos un correo a {email}. Léelo, por favor: indica cuándo termina tu contrato o qué necesitamos todavía de ti.",
     save: "Guardar cancelación",
     error:
       "No ha funcionado. Inténtalo de nuevo o envía tu cancelación por correo a {email}. Es igual de válida.",
     // /cancel-confirm, behind the link in the mail.
     confirmPage: {
       title: "¿Esta cancelación es tuya?",
-      text: "Tu cancelación ya es válida desde el momento en que la recibimos. Dinos con este botón que la enviaste tú. Tu suscripción terminará entonces automáticamente al final del periodo pagado.",
+      text: "Confirma que la cancelación es tuya. Solo entonces terminaremos tu suscripción, al final del periodo pagado. Sin tu confirmación, continúa sin cambios.",
       button: "Sí, he cancelado yo",
       doneTitle: "Listo, gracias",
       expired:
-        "Este enlace ya no funciona o está incompleto. Si has cancelado, tu cancelación sigue siendo válida: la tramitaremos a mano y te enviaremos la fecha de fin por correo.",
+        "Este enlace ya no funciona o está incompleto. Puedes volver a enviar el formulario: con tu ID de suscripción no necesitas enlace; sin él recibirás uno nuevo. O responde a nuestro correo.",
       error:
-        "No ha funcionado. Inténtalo de nuevo o responde a nuestro correo. Tu cancelación es válida en cualquier caso.",
+        "No ha funcionado, así que todavía no se ha terminado nada. Inténtalo de nuevo o responde a nuestro correo.",
     },
   },
   checkoutConsent: {

@@ -56,9 +56,13 @@ type Copy = {
   apple: string;
   paypal: string;
   /** No ID, but one subscription that fits: the link, and around it. */
+  confirmSubject: string;
   confirm: string;
   confirmLink: string;
   confirmUntil: string;
+  /** The other two ways: a reply, or the ID. */
+  confirmOther: string;
+  confirmIgnore: string;
   /** No subscription found: what to answer, and where the ID is. */
   ask: string;
   askId: string;
@@ -89,11 +93,15 @@ const COPY: Record<string, Copy> = {
       "Did you buy Pro in the iPhone app? Then you pay through Apple, and only you can stop that: Settings → your name → Subscriptions, or {link}.",
     paypal:
       "Do you still pay through PayPal? Then we stop the payments there for you. You can also do it yourself: in PayPal under Settings → Payments → Automatic payments.",
+    confirmSubject: "Please confirm your cancellation - WhatsAnalyze",
     confirm:
-      "Your cancellation already counts, from the moment we received it. You didn't give a subscription ID, so please let us know that it came from you: open this link and tap the button there. Your subscription then ends by itself with the period you've paid for.",
+      "You didn't give a subscription ID, so we can't tell yet whether this request came from you. We only end your subscription once you confirm it: open this link and tap the button there. Your subscription then ends with the period you've paid for, and your cancellation counts from the moment the form reached us.",
     confirmLink: "Confirm that I cancelled",
     confirmUntil:
-      "The link works until {time}. If you don't use it, your cancellation still counts: we'll then handle it by hand and send you the end date by email.",
+      "The link works until {time}. Without your confirmation we don't end anything, and your subscription continues unchanged.",
+    confirmOther:
+      "Or reply to this email from this address and leave its text in your reply. Or send the form again with your subscription ID, which ends it at once: it starts with “sub_” and is in the email you got after the purchase, “{mail}”.",
+    confirmIgnore: "You didn't ask for this? Then you can ignore this email.",
     ask: "We couldn't find your subscription with these details. Please reply to this email with the email address you used for the purchase and your subscription ID. Your cancellation counts from the moment we received it, not from your answer.",
     askId:
       "The ID starts with “sub_”. It's in the email you got after the purchase, with the subject “{mail}”.",
@@ -122,11 +130,16 @@ const COPY: Record<string, Copy> = {
       "Hast du Pro in der iPhone-App gekauft? Dann zahlst du über Apple, und nur du kannst das dort beenden: Einstellungen → dein Name → Abonnements, oder {link}.",
     paypal:
       "Zahlst du noch über PayPal? Dann stoppen wir die Zahlungen dort für dich. Du kannst es auch selbst tun: in PayPal unter Einstellungen → Zahlungen → Automatische Zahlungen.",
+    confirmSubject: "Bitte bestätige deine Kündigung - WhatsAnalyze",
     confirm:
-      "Deine Kündigung gilt schon, und zwar ab dem Moment, in dem sie bei uns eingegangen ist. Du hast keine Abo-ID angegeben. Sag uns deshalb bitte noch, dass sie von dir kommt: Öffne diesen Link und tippe dort auf die Schaltfläche. Dann endet dein Abo automatisch mit dem bezahlten Zeitraum.",
+      "Du hast keine Abo-ID angegeben. Deshalb wissen wir noch nicht, ob die Anfrage wirklich von dir kommt. Wir beenden dein Abo erst, wenn du das bestätigst: Öffne diesen Link und tippe dort auf die Schaltfläche. Dann endet dein Abo mit dem bezahlten Zeitraum, und deine Kündigung zählt ab dem Moment, in dem das Formular bei uns eingegangen ist.",
     confirmLink: "Bestätigen, dass ich gekündigt habe",
     confirmUntil:
-      "Der Link funktioniert bis {time}. Auch wenn du ihn nicht benutzt, gilt deine Kündigung: Wir bearbeiten sie dann von Hand und schicken dir das Enddatum per E-Mail.",
+      "Der Link funktioniert bis {time}. Ohne deine Bestätigung beenden wir nichts, und dein Abo läuft unverändert weiter.",
+    confirmOther:
+      "Oder antworte von dieser Adresse auf diese E-Mail und lass ihren Text in der Antwort stehen. Oder schick das Formular noch einmal mit deiner Abo-ID ab, dann geht es sofort. Die ID beginnt mit „sub_“ und steht in der E-Mail nach dem Kauf, „{mail}“.",
+    confirmIgnore:
+      "Die Anfrage kam nicht von dir? Dann kannst du diese E-Mail ignorieren.",
     ask: "Mit diesen Angaben haben wir dein Abo nicht gefunden. Antworte bitte auf diese E-Mail und nenn uns die E-Mail-Adresse, mit der du gekauft hast, und deine Abo-ID. Deine Kündigung gilt ab dem Moment, in dem sie bei uns eingegangen ist, nicht erst ab deiner Antwort.",
     askId:
       "Die ID beginnt mit „sub_“. Sie steht in der E-Mail, die du nach dem Kauf bekommen hast, mit dem Betreff „{mail}“.",
@@ -155,11 +168,16 @@ const COPY: Record<string, Copy> = {
       "¿Compraste Pro en la app para iPhone? Entonces pagas a través de Apple y solo tú puedes detenerlo: Ajustes → tu nombre → Suscripciones, o {link}.",
     paypal:
       "¿Todavía pagas con PayPal? Entonces detenemos allí los pagos por ti. También puedes hacerlo tú: en PayPal, en Configuración → Pagos → Pagos automáticos.",
+    confirmSubject: "Confirma tu cancelación - WhatsAnalyze",
     confirm:
-      "Tu cancelación ya es válida desde el momento en que la recibimos. No indicaste ningún ID de suscripción, así que dinos, por favor, que la enviaste tú: abre este enlace y pulsa el botón. Tu suscripción terminará entonces automáticamente al final del periodo pagado.",
+      "No indicaste ningún ID de suscripción, así que todavía no sabemos si la solicitud es realmente tuya. Solo terminaremos tu suscripción cuando lo confirmes: abre este enlace y pulsa el botón. Tu suscripción terminará entonces al final del periodo pagado, y tu cancelación contará desde el momento en que recibimos el formulario.",
     confirmLink: "Confirmar que he cancelado yo",
     confirmUntil:
-      "El enlace funciona hasta el {time}. Si no lo usas, tu cancelación sigue siendo válida: la tramitaremos a mano y te enviaremos la fecha de fin por correo.",
+      "El enlace funciona hasta el {time}. Sin tu confirmación no terminamos nada y tu suscripción continúa sin cambios.",
+    confirmOther:
+      "También puedes responder a este correo desde esta dirección, dejando su texto en la respuesta, o volver a enviar el formulario con tu ID de suscripción, y entonces es inmediato: empieza por «sub_» y está en el correo que recibiste después de la compra, «{mail}».",
+    confirmIgnore:
+      "¿No lo has solicitado tú? Entonces puedes ignorar este correo.",
     ask: "No hemos encontrado tu suscripción con estos datos. Responde a este correo con la dirección de correo que usaste para la compra y tu ID de suscripción. Tu cancelación es válida desde el momento en que la recibimos, no desde tu respuesta.",
     askId:
       "El ID empieza por «sub_». Está en el correo que recibiste después de la compra, con el asunto «{mail}».",
@@ -188,11 +206,16 @@ const COPY: Record<string, Copy> = {
       "Vous avez acheté Pro dans l'app iPhone ? Vous payez alors par Apple, et vous seul pouvez l'arrêter : Réglages → votre nom → Abonnements, ou {link}.",
     paypal:
       "Vous payez encore par PayPal ? Nous y arrêtons alors les paiements pour vous. Vous pouvez aussi le faire vous-même : dans PayPal, sous Paramètres → Paiements → Paiements automatiques.",
+    confirmSubject: "Confirmez votre résiliation - WhatsAnalyze",
     confirm:
-      "Votre résiliation est déjà valable, à compter du moment où nous l'avons reçue. Vous n'avez pas indiqué d'ID d'abonnement. Dites-nous donc simplement qu'elle vient bien de vous : ouvrez ce lien et appuyez sur le bouton. Votre abonnement prendra alors fin automatiquement avec la période déjà payée.",
+      "Vous n'avez pas indiqué d'ID d'abonnement. Nous ne savons donc pas encore si cette demande vient bien de vous. Nous ne mettrons fin à votre abonnement qu'après votre confirmation : ouvrez ce lien et appuyez sur le bouton. Votre abonnement prendra alors fin avec la période déjà payée, et votre résiliation comptera à partir du moment où nous avons reçu le formulaire.",
     confirmLink: "Confirmer que c'est bien moi qui ai résilié",
     confirmUntil:
-      "Le lien fonctionne jusqu'au {time}. Si vous ne l'utilisez pas, votre résiliation reste valable : nous la traiterons à la main et vous enverrons la date de fin par e-mail.",
+      "Le lien fonctionne jusqu'au {time}. Sans votre confirmation, nous ne mettons fin à rien et votre abonnement continue sans changement.",
+    confirmOther:
+      "Vous pouvez aussi répondre à cet e-mail depuis cette adresse, en laissant son texte dans la réponse, ou renvoyer le formulaire avec votre ID d'abonnement, et c'est alors immédiat : il commence par « sub_ » et figure dans l'e-mail reçu après l'achat, « {mail} ».",
+    confirmIgnore:
+      "Cette demande ne vient pas de vous ? Vous pouvez alors ignorer cet e-mail.",
     ask: "Nous n'avons pas trouvé votre abonnement avec ces informations. Répondez à cet e-mail en indiquant l'adresse e-mail utilisée pour l'achat et votre ID d'abonnement. Votre résiliation est valable à compter du moment où nous l'avons reçue, et non de votre réponse.",
     askId:
       "L'ID commence par « sub_ ». Il figure dans l'e-mail reçu après l'achat, dont l'objet est « {mail} ».",
@@ -221,11 +244,15 @@ const COPY: Record<string, Copy> = {
       "Comprou o Pro no app para iPhone? Então você paga pela Apple, e só você pode parar isso: Ajustes → seu nome → Assinaturas, ou {link}.",
     paypal:
       "Ainda paga pelo PayPal? Então paramos os pagamentos lá para você. Você também pode fazer isso: no PayPal, em Configurações → Pagamentos → Pagamentos automáticos.",
+    confirmSubject: "Confirme seu cancelamento - WhatsAnalyze",
     confirm:
-      "Seu cancelamento já vale desde o momento em que o recebemos. Você não informou o ID da assinatura, então confirme, por favor, que foi você quem o enviou: abra este link e toque no botão. Sua assinatura termina então automaticamente no fim do período já pago.",
+      "Você não informou o ID da assinatura, então ainda não sabemos se o pedido foi mesmo seu. Só encerramos sua assinatura depois que você confirmar: abra este link e toque no botão. Sua assinatura termina então no fim do período já pago, e seu cancelamento conta desde o momento em que recebemos o formulário.",
     confirmLink: "Confirmar que fui eu que cancelei",
     confirmUntil:
-      "O link funciona até {time}. Se você não o usar, seu cancelamento continua valendo: cuidamos dele manualmente e enviamos a data de término por e-mail.",
+      "O link funciona até {time}. Sem a sua confirmação, não encerramos nada e sua assinatura continua sem alterações.",
+    confirmOther:
+      "Você também pode responder a este e-mail a partir deste endereço, mantendo o texto dele na resposta, ou enviar o formulário de novo com o ID da sua assinatura, e aí é imediato: ele começa com “sub_” e está no e-mail que você recebeu depois da compra, “{mail}”.",
+    confirmIgnore: "Não foi você que pediu? Então pode ignorar este e-mail.",
     ask: "Não encontramos sua assinatura com esses dados. Responda a este e-mail com o endereço de e-mail usado na compra e o ID da sua assinatura. Seu cancelamento vale desde o momento em que o recebemos, não a partir da sua resposta.",
     askId:
       "O ID começa com “sub_”. Ele está no e-mail que você recebeu depois da compra, com o assunto “{mail}”.",
@@ -254,11 +281,15 @@ const COPY: Record<string, Copy> = {
       "Hai acquistato Pro nell'app per iPhone? Allora paghi tramite Apple e solo tu puoi interrompere i pagamenti: Impostazioni → il tuo nome → Abbonamenti, oppure {link}.",
     paypal:
       "Paghi ancora con PayPal? Allora interrompiamo noi i pagamenti lì. Puoi farlo anche tu: in PayPal, in Impostazioni → Pagamenti → Pagamenti automatici.",
+    confirmSubject: "Conferma la tua disdetta - WhatsAnalyze",
     confirm:
-      "La tua disdetta è già valida dal momento in cui l'abbiamo ricevuta. Non hai indicato un ID abbonamento, quindi dicci solo che l'hai inviata tu: apri questo link e tocca il pulsante. Il tuo abbonamento terminerà allora automaticamente con il periodo già pagato.",
+      "Non hai indicato un ID abbonamento, quindi non sappiamo ancora se la richiesta viene davvero da te. Terminiamo il tuo abbonamento solo dopo la tua conferma: apri questo link e tocca il pulsante. Il tuo abbonamento terminerà allora con il periodo già pagato e la tua disdetta conterà dal momento in cui abbiamo ricevuto il modulo.",
     confirmLink: "Conferma che ho disdetto io",
     confirmUntil:
-      "Il link funziona fino al {time}. Se non lo usi, la tua disdetta resta valida: la gestiremo a mano e ti invieremo la data di fine via email.",
+      "Il link funziona fino al {time}. Senza la tua conferma non terminiamo nulla e il tuo abbonamento continua senza modifiche.",
+    confirmOther:
+      "Oppure rispondi a questa email da questo indirizzo, lasciando il suo testo nella risposta, o invia di nuovo il modulo con il tuo ID abbonamento, e sarà immediato: inizia con “sub_” e si trova nell'email ricevuta dopo l'acquisto, “{mail}”.",
+    confirmIgnore: "Non l'hai chiesto tu? Allora puoi ignorare questa email.",
     ask: "Con questi dati non abbiamo trovato il tuo abbonamento. Rispondi a questa email indicando l'indirizzo email usato per l'acquisto e il tuo ID abbonamento. La tua disdetta è valida dal momento in cui l'abbiamo ricevuta, non dalla tua risposta.",
     askId:
       "L'ID inizia con “sub_”. Si trova nell'email che hai ricevuto dopo l'acquisto, con oggetto “{mail}”.",
@@ -287,11 +318,16 @@ const COPY: Record<string, Copy> = {
       "iPhoneアプリでProを購入しましたか？その場合はAppleを通じたお支払いのため、ご自身でのみ停止できます：設定 → 自分の名前 → サブスクリプション、または {link}",
     paypal:
       "まだPayPalでお支払いですか？その場合はこちらで支払いを停止します。ご自身で停止することもできます：PayPalの設定 → 支払い → 自動支払い。",
+    confirmSubject: "解約の確認をお願いします - WhatsAnalyze",
     confirm:
-      "解約は、当方が受け付けた時点ですでに有効です。サブスクリプションIDのご入力がなかったため、ご本人による解約であることをお知らせください。このリンクを開き、ボタンをタップすると、サブスクリプションはお支払い済みの期間の終わりに自動的に終了します。",
+      "サブスクリプションIDのご入力がなかったため、ご本人からのお申し込みかどうかをまだ確認できていません。サブスクリプションを終了するのは、ご本人の確認をいただいてからです。このリンクを開き、ボタンをタップしてください。サブスクリプションはお支払い済みの期間の終わりに終了し、解約はフォームを受け付けた時点のものとして扱います。",
     confirmLink: "自分が解約したことを確認する",
     confirmUntil:
-      "リンクは{time}まで有効です。ご利用にならなくても解約は有効です。その場合は担当者が手続きを行い、終了日をメールでお知らせします。",
+      "リンクは{time}まで有効です。確認がない場合、終了の手続きは行わず、サブスクリプションはそのまま継続します。",
+    confirmOther:
+      "または、このメールの本文を残したまま、このアドレスからご返信ください。サブスクリプションIDを入力してフォームをもう一度送信していただければ、すぐに手続きされます。IDは「sub_」で始まり、ご購入後のメール「{mail}」に記載されています。",
+    confirmIgnore:
+      "お心当たりがない場合は、このメールを無視していただいて構いません。",
     ask: "ご入力の内容ではサブスクリプションが見つかりませんでした。ご購入時のメールアドレスとサブスクリプションIDを、このメールへの返信でお知らせください。解約は、ご返信の時点ではなく、当方が受け付けた時点から有効です。",
     askId:
       "IDは「sub_」で始まります。ご購入後にお送りした件名「{mail}」のメールに記載されています。",
@@ -320,11 +356,16 @@ const COPY: Record<string, Copy> = {
       "iPhone 앱에서 Pro를 구매하셨나요? 그렇다면 Apple을 통해 결제되며 본인만 중단할 수 있어요: 설정 → 내 이름 → 구독, 또는 {link}",
     paypal:
       "아직 PayPal로 결제하시나요? 그렇다면 저희가 결제를 중단해 드려요. 직접 하실 수도 있어요: PayPal의 설정 → 결제 → 자동 결제.",
+    confirmSubject: "계약 해지를 확인해 주세요 - WhatsAnalyze",
     confirm:
-      "계약 해지는 접수된 시점부터 이미 유효해요. 구독 ID를 입력하지 않으셨으니 본인이 해지하셨다는 것만 알려주세요. 이 링크를 열고 버튼을 누르면 구독이 이미 결제한 기간이 끝날 때 자동으로 종료돼요.",
+      "구독 ID를 입력하지 않으셔서 본인이 요청하신 것인지 아직 알 수 없어요. 본인 확인을 해주셔야 구독을 종료해요. 이 링크를 열고 버튼을 눌러 주세요. 그러면 구독은 이미 결제한 기간이 끝날 때 종료되고, 해지는 양식이 접수된 시점부터 인정돼요.",
     confirmLink: "본인이 해지했음을 확인하기",
     confirmUntil:
-      "링크는 {time}까지 사용할 수 있어요. 사용하지 않아도 해지는 유효해요. 그때는 저희가 직접 처리하고 종료일을 이메일로 알려드릴게요.",
+      "링크는 {time}까지 사용할 수 있어요. 확인해 주지 않으시면 아무것도 종료하지 않고 구독은 그대로 계속돼요.",
+    confirmOther:
+      "또는 이 주소에서 이 이메일에 답장하면서 본문을 그대로 남겨 주세요. 구독 ID를 넣어 양식을 다시 보내면 바로 처리돼요. ID는 “sub_”로 시작하고, 구매 후 받으신 “{mail}” 이메일에 있어요.",
+    confirmIgnore:
+      "요청하신 적이 없나요? 그렇다면 이 이메일은 무시하셔도 돼요.",
     ask: "입력하신 정보로는 구독을 찾지 못했어요. 구매할 때 사용한 이메일 주소와 구독 ID를 이 메일에 답장으로 알려주세요. 해지는 답장하신 때가 아니라 접수된 시점부터 유효해요.",
     askId:
       "ID는 “sub_”로 시작해요. 구매 후 받으신 “{mail}” 제목의 이메일에 있어요.",
@@ -350,11 +391,15 @@ const COPY: Record<string, Copy> = {
       "你是在 iPhone App 內購買 Pro 的嗎？那麼款項是透過 Apple 支付，只有你本人可以停止：設定 → 你的名字 → 訂閱項目，或 {link}",
     paypal:
       "你還在用 PayPal 付款嗎？我們會在那裡替你停止付款。你也可以自己操作：PayPal 的設定 → 付款 → 自動付款。",
+    confirmSubject: "請確認你的終止通知 - WhatsAnalyze",
     confirm:
-      "你的終止通知自我們收到時起就已生效。由於你沒有填寫訂閱編號，請告訴我們這是你本人送出的：開啟這個連結，然後點一下按鈕。你的訂閱就會在已付款的期間結束時自動終止。",
+      "你沒有填寫訂閱編號，因此我們還無法確定這項要求是否由你本人提出。我們會在你確認之後才終止訂閱：請開啟這個連結，然後點一下按鈕。你的訂閱會在已付款的期間結束時終止，而終止通知以我們收到表單的時間為準。",
     confirmLink: "確認是我本人要終止",
     confirmUntil:
-      "連結在 {time} 之前有效。即使你沒有使用，終止通知仍然有效：我們會改由人工處理，並以電子郵件告知結束日期。",
+      "連結在 {time} 之前有效。如果你沒有確認，我們不會終止任何項目，你的訂閱會照常繼續。",
+    confirmOther:
+      "你也可以用這個地址回覆這封郵件，並在回覆中保留原文；或填上訂閱編號再次送出表單，就會立即處理。編號以「sub_」開頭，可在購買後收到的郵件「{mail}」中找到。",
+    confirmIgnore: "這不是你提出的要求嗎？那麼你可以忽略這封郵件。",
     ask: "我們用這些資料找不到你的訂閱。請直接回覆這封郵件，告訴我們你購買時使用的電子郵件地址和訂閱編號。你的終止通知自我們收到時起生效，而不是從你回覆時起算。",
     askId:
       "編號以「sub_」開頭，可在你購買後收到的郵件中找到，主旨為「{mail}」。",
@@ -383,11 +428,16 @@ const COPY: Record<string, Copy> = {
       "क्या आपने Pro iPhone ऐप में खरीदा था? तो भुगतान Apple के ज़रिए होता है और उसे केवल आप ही रोक सकते हैं: सेटिंग्स → आपका नाम → सब्सक्रिप्शन, या {link}",
     paypal:
       "क्या आप अब भी PayPal से भुगतान करते हैं? तो हम वहाँ आपके लिए भुगतान रोक देंगे। आप खुद भी कर सकते हैं: PayPal में सेटिंग्स → भुगतान → स्वचालित भुगतान।",
+    confirmSubject: "कृपया अपने रद्दीकरण की पुष्टि करें - WhatsAnalyze",
     confirm:
-      "आपका रद्दीकरण उसी समय से मान्य है जब वह हमें मिला। आपने सब्सक्रिप्शन ID नहीं दी थी, इसलिए कृपया बताएँ कि इसे आपने ही भेजा है: यह लिंक खोलें और वहाँ बटन दबाएँ। तब आपका सब्सक्रिप्शन भुगतान की गई अवधि के अंत में अपने आप समाप्त हो जाएगा।",
+      "आपने सब्सक्रिप्शन ID नहीं दी थी, इसलिए हम अभी नहीं जानते कि यह अनुरोध सच में आपने भेजा है या नहीं। आपकी पुष्टि के बाद ही हम आपका सब्सक्रिप्शन समाप्त करेंगे: यह लिंक खोलें और वहाँ बटन दबाएँ। तब आपका सब्सक्रिप्शन भुगतान की गई अवधि के अंत में समाप्त होगा, और आपका रद्दीकरण उस समय से गिना जाएगा जब फ़ॉर्म हमें मिला था।",
     confirmLink: "पुष्टि करें कि मैंने ही रद्द किया है",
     confirmUntil:
-      "लिंक {time} तक काम करेगा। अगर आप इसका इस्तेमाल नहीं करते, तब भी आपका रद्दीकरण मान्य है: तब हम इसे खुद पूरा करेंगे और समाप्ति की तारीख ईमेल से बताएँगे।",
+      "लिंक {time} तक काम करेगा। आपकी पुष्टि के बिना हम कुछ भी समाप्त नहीं करेंगे और आपका सब्सक्रिप्शन पहले की तरह चलता रहेगा।",
+    confirmOther:
+      "या इसी पते से इस ईमेल का जवाब दें और इसका मूल पाठ जवाब में रहने दें। या अपनी सब्सक्रिप्शन ID के साथ फ़ॉर्म फिर से भेजें, तब यह तुरंत हो जाएगा: ID “sub_” से शुरू होती है और खरीद के बाद मिले ईमेल “{mail}” में है।",
+    confirmIgnore:
+      "क्या यह अनुरोध आपने नहीं भेजा? तो आप इस ईमेल को अनदेखा कर सकते हैं।",
     ask: "इस जानकारी से हमें आपका सब्सक्रिप्शन नहीं मिला। कृपया इस ईमेल का जवाब देकर वह ईमेल पता बताएँ जिससे आपने खरीदा था, और अपनी सब्सक्रिप्शन ID। आपका रद्दीकरण उसी समय से मान्य है जब वह हमें मिला, आपके जवाब के समय से नहीं।",
     askId:
       "ID “sub_” से शुरू होती है। यह खरीद के बाद मिले ईमेल में है, जिसका विषय “{mail}” है।",
@@ -415,11 +465,15 @@ const COPY: Record<string, Copy> = {
       "קנית Pro באפליקציה לאייפון? התשלום עובר דרך Apple, ורק לך יש אפשרות לעצור אותו: הגדרות ← השם שלך ← מינויים, או {link}",
     paypal:
       "התשלום עדיין דרך PayPal? נעצור שם את התשלומים בשבילך. אפשר גם לבד: ב-PayPal תחת הגדרות ← תשלומים ← תשלומים אוטומטיים.",
+    confirmSubject: "נא לאשר את סיום המנוי - WhatsAnalyze",
     confirm:
-      "הודעת הסיום שלך כבר תקפה, מהרגע שבו קיבלנו אותה. לא ציינת מזהה מנוי, ולכן נשאר רק לאשר לנו שההודעה הגיעה ממך: יש לפתוח את הקישור הזה וללחוץ על הכפתור. המנוי יסתיים אז אוטומטית בסוף התקופה ששולמה.",
+      "לא ציינת מזהה מנוי, ולכן עדיין איננו יודעים אם הבקשה באמת הגיעה ממך. נסיים את המנוי רק אחרי האישור שלך: יש לפתוח את הקישור הזה וללחוץ על הכפתור. המנוי יסתיים אז בסוף התקופה ששולמה, והודעת הסיום תיחשב מהרגע שבו קיבלנו את הטופס.",
     confirmLink: "לאשר שזו הייתה הבקשה שלי",
     confirmUntil:
-      "הקישור פועל עד {time}. גם בלי להשתמש בו הודעת הסיום תקפה: נטפל בה ידנית ונשלח אליך את תאריך הסיום באימייל.",
+      "הקישור פועל עד {time}. בלי האישור שלך לא נסיים דבר, והמנוי ימשיך ללא שינוי.",
+    confirmOther:
+      "אפשר גם להשיב לאימייל הזה מהכתובת הזו ולהשאיר את הטקסט שלו בתשובה, או לשלוח את הטופס שוב עם מזהה המנוי, ואז זה מיידי: המזהה מתחיל ב-“sub_” ומופיע באימייל שקיבלת אחרי הרכישה, “{mail}”.",
+    confirmIgnore: "הבקשה לא הגיעה ממך? אפשר להתעלם מהאימייל הזה.",
     ask: "לא מצאנו את המנוי שלך לפי הפרטים האלה. אפשר להשיב לאימייל הזה עם כתובת האימייל ששימשה לרכישה ועם מזהה המנוי. הודעת הסיום תקפה מהרגע שבו קיבלנו אותה, ולא ממועד התשובה שלך.",
     askId:
       "המזהה מתחיל ב-“sub_”. הוא מופיע באימייל שקיבלת אחרי הרכישה, בנושא “{mail}”.",
@@ -501,13 +555,16 @@ export const endsText = (endsAt: Date, locale: string) =>
 /**
  * Confirmation for the customer: what they declared, when it arrived and when
  * the contract ends. Without `endsAt`, which is what Stripe has, the date
- * follows: through the link at `confirmUrl`, or by hand, and then the mail
- * says how Apple's and PayPal's payments end.
+ * follows by hand, and the mail says how Apple's and PayPal's payments end.
+ * With `link`, nothing ends until the customer confirms at `confirmUrl`, so
+ * the mail says that first. `reference` tells support that a reply belongs to
+ * it: nobody else knows it.
  */
 export function cancellationReceipt(
   c: Cancellation,
   { endsAt, ask, link }: Partial<Ending> = {},
   confirmUrl = "",
+  reference = "",
 ): MailMessage {
   const copy = copyFor(c.locale);
   const shared = sharedCopyFor(c.locale);
@@ -515,34 +572,39 @@ export function cancellationReceipt(
     ...c,
     reason: withoutLinks(c.reason),
   });
+  const mail = `Subscription Confirmation - ${CONTRACT_NAMES[c.contract]}`;
   const before = [
     fill(shared.hello, { name: c.name }),
     fill(copy.received, { time: formatReceived(c.receivedAt, c.locale) }),
+    ...(link
+      ? [
+          copy.confirm,
+          confirmUrl,
+          fill(copy.confirmOther, { mail }),
+          fill(copy.confirmUntil, {
+            time: formatReceived(link.until, c.locale),
+          }),
+          copy.confirmIgnore,
+        ]
+      : []),
   ];
-  const mail = `Subscription Confirmation - ${CONTRACT_NAMES[c.contract]}`;
   const after = [
     via,
     ...(endsAt
       ? [endsText(endsAt, c.locale)]
       : link
-        ? [
-            copy.confirm,
-            confirmUrl,
-            fill(copy.confirmUntil, {
-              time: formatReceived(link.until, c.locale),
-            }),
-          ]
+        ? []
         : [
             c.endDate
               ? fill(copy.endsOn, { date: longDate(c.endDate, c.locale) })
               : copy.endsSoon,
             ...(ask ? [copy.ask, fill(copy.askId, { mail })] : []),
           ]),
-    ...(c.kind === "good_cause" ? [copy.checkReason] : []),
+    ...(c.kind === "good_cause" && !link ? [copy.checkReason] : []),
     ...(endsAt || link
       ? []
       : [fill(copy.apple, { link: APPLE_SUBSCRIPTIONS }), copy.paypal]),
-    shared.reply,
+    link ? `Ref: ${reference}` : shared.reply,
     "WhatsAnalyze",
   ];
   const p = (lines: string[]) =>
@@ -554,7 +616,7 @@ export function cancellationReceipt(
       )
       .join("");
   return {
-    subject: copy.subject,
+    subject: link ? copy.confirmSubject : copy.subject,
     text: [
       ...before,
       `${shared.content}:`,
@@ -592,7 +654,7 @@ export function cancellationNotice(
   c: Cancellation,
   ending: Ending,
   found?: FoundSubscription | null,
-  confirmedAt?: Date,
+  { confirmedAt, reference }: { confirmedAt?: Date; reference?: string } = {},
 ): MailMessage {
   const { declaration, facts } = cancellationRecord({ ...c, locale: "en" });
   const subject = `Cancellation (Kündigung): ${CONTRACT_NAMES[c.contract]}`;
@@ -603,6 +665,10 @@ export function cancellationNotice(
   ];
   const { link, ask } = ending;
   const goodCause = c.kind === "good_cause";
+  const answer = "Answer the customer with the end date (reply to this mail).";
+  const known = found
+    ? `Paid-up subscription under this address: ${found.subscriptionId} (${CONTRACT_NAMES[found.plan]}, paid until ${longDate(found.expiresAt, "en-GB")}). The address isn't verified.`
+    : "No paid-up Stripe subscription under this address. Look for the name and the ID, too.";
   const todo = ending.endsAt
     ? [
         ...(confirmedAt
@@ -616,45 +682,39 @@ export function cancellationNotice(
               "Check the reason. If it holds, end the subscription right away in Stripe and refund the rest of the period.",
             ]
           : []),
+        confirmedAt && !goodCause
+          ? "Nothing is left to do: the customer got the end date by mail."
+          : answer,
       ]
-    : [
-        ...(link
-          ? [
-              `Nothing was changed in Stripe yet: ${ending.why}. The customer got a link: one tap behind it ends the subscription by itself. It works until ${formatReceived(link.until, "en")}.`,
-              `Once they use it, a second mail arrives here: "Confirmed: ${subject}". Then nothing of this is left to do${goodCause ? " but to check the reason" : ""}. If it hasn't come by that time, end it by hand:`,
-            ]
-          : [
-              `Nothing was changed in Stripe: ${ending.why}. End it by hand before the next payment.`,
-            ]),
-        ...(ask
-          ? [
-              "The customer was asked for the email address of the purchase and the subscription ID. The answer comes to this mailbox.",
-            ]
-          : []),
-        found
-          ? `Paid-up subscription under this address: ${found.subscriptionId} (${CONTRACT_NAMES[found.plan]}, paid until ${longDate(found.expiresAt, "en-GB")}). The address isn't verified.`
-          : "No paid-up Stripe subscription under this address. Look for the name and the ID, too.",
-        `Stripe: cancel it "at the end of the period"${c.endDate ? ", or on the day the customer wants if that is later" : ""}.`,
-        ...(link
-          ? []
-          : [
-              'An ID that starts with "I-" is an old PayPal subscription: cancel it in the PayPal account.',
-              "Bought in the iOS app: only the customer can end it. The confirmation says how.",
-            ]),
-        ...(goodCause
-          ? ["Check the reason: if it holds, the contract ends right away."]
-          : []),
-        ...(c.endDate && !link
-          ? []
-          : [
-              "The day it was received counts: refund a payment that went through after it.",
-            ]),
-      ];
-  todo.push(
-    confirmedAt && !goodCause
-      ? "Nothing is left to do: the customer got the end date by mail."
-      : "Answer the customer with the end date (reply to this mail).",
-  );
+    : link
+      ? [
+          `Nothing unless the customer replies. Nothing was changed in Stripe: ${ending.why}, so we can't tell whether this came from the subscriber. The customer got a link to confirm it, which works until ${formatReceived(link.until, "en")}.`,
+          `If they confirm, the subscription ends by itself and a second mail arrives here: "Confirmed: ${subject}".${goodCause ? " Check the reason then, not before." : ""}`,
+          "Without an answer the subscription continues unchanged. Don't end it.",
+          `If they reply instead, that is proof only if it comes from ${c.email} and quotes our mail or "Ref: ${reference}": a sender address alone can be faked. Then cancel it in Stripe "at the end of the period", refund a payment that went through after the day it was received, and answer with the end date.`,
+          known,
+        ]
+      : [
+          `Nothing was changed in Stripe: ${ending.why}. End it by hand before the next payment.`,
+          ...(ask
+            ? [
+                "The customer was asked for the email address of the purchase and the subscription ID. The answer comes to this mailbox.",
+              ]
+            : []),
+          known,
+          `Stripe: cancel it "at the end of the period"${c.endDate ? ", or on the day the customer wants if that is later" : ""}.`,
+          'An ID that starts with "I-" is an old PayPal subscription: cancel it in the PayPal account.',
+          "Bought in the iOS app: only the customer can end it. The confirmation says how.",
+          ...(goodCause
+            ? ["Check the reason: if it holds, the contract ends right away."]
+            : []),
+          ...(c.endDate
+            ? []
+            : [
+                "The day it was received counts: refund a payment that went through after it.",
+              ]),
+          answer,
+        ];
   const keep = `Keep this mail and your answers to the customer until ${lastDayKept(c.receivedAt)}, then delete them from the mailbox: that doesn't happen automatically.`;
   const list = (items: string[]) =>
     `<ul>${items.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`;

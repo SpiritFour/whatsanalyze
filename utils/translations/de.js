@@ -1188,20 +1188,20 @@ export default {
     confirm: "jetzt kündigen",
     doneTitle: "Deine Kündigung ist eingegangen",
     doneText:
-      "Eingegangen am {time}. Wir schicken die Bestätigung mit dem Vertragsende an {email}.",
+      "Eingegangen am {time}. Wir schicken eine E-Mail an {email}. Bitte lies sie: Darin steht, wann dein Vertrag endet oder was wir noch von dir brauchen.",
     save: "Kündigung speichern",
     error:
       "Das hat nicht geklappt. Versuch es noch einmal oder schick deine Kündigung per E-Mail an {email}. Das gilt genauso.",
     // /cancel-confirm, behind the link in the mail.
     confirmPage: {
       title: "Kommt die Kündigung von dir?",
-      text: "Deine Kündigung gilt schon, und zwar ab dem Moment, in dem sie bei uns eingegangen ist. Sag uns mit dieser Schaltfläche, dass sie von dir kommt. Dann endet dein Abo automatisch mit dem bezahlten Zeitraum.",
+      text: "Bitte bestätige, dass die Kündigung von dir kommt. Erst dann beenden wir dein Abo, und zwar mit dem bezahlten Zeitraum. Ohne deine Bestätigung läuft es unverändert weiter.",
       button: "Ja, ich habe gekündigt",
       doneTitle: "Erledigt, danke",
       expired:
-        "Dieser Link funktioniert nicht mehr oder ist unvollständig. Wenn du gekündigt hast, gilt deine Kündigung trotzdem: Wir bearbeiten sie von Hand und schicken dir das Enddatum per E-Mail.",
+        "Dieser Link funktioniert nicht mehr oder ist unvollständig. Du kannst das Formular noch einmal abschicken: Mit deiner Abo-ID brauchst du keinen Link, ohne sie bekommst du einen neuen. Oder antworte einfach auf unsere E-Mail.",
       error:
-        "Das hat nicht geklappt. Versuch es noch einmal oder antworte einfach auf unsere E-Mail. Deine Kündigung gilt so oder so.",
+        "Das hat nicht geklappt, es wurde also noch nichts beendet. Versuch es noch einmal oder antworte einfach auf unsere E-Mail.",
     },
   },
   checkoutConsent: {

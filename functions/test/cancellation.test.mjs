@@ -119,14 +119,24 @@ test("the mail has the link, or asks for the ID, in every language", () => {
   for (const locale of CANCELLATION_LANGUAGES) {
     const c = { ...cancellation, locale };
     const until = new Date("2027-01-09T13:04:05.000Z");
-    const link = cancellationReceipt(c, { link: { until } }, LINK);
+    const link = cancellationReceipt(c, { link: { until } }, LINK, "r1");
     assert.ok(link.html.includes(`<a href="${LINK}">`), locale);
     assert.ok(link.text.includes(`\n\n${LINK}\n\n`), locale);
+    // Asks for the tap, and says so before anything else.
+    assert.notEqual(link.subject, cancellationReceipt(c).subject, locale);
+    assert.ok(
+      link.text.indexOf(LINK) <
+        link.text.indexOf(cancellationRecord(c).declaration),
+    );
     const ask = cancellationReceipt(c, { ask: true });
     for (const body of [link.text, link.html]) {
       assert.ok(body.includes(formatReceived(until, locale)), locale);
       // We know it is at Stripe.
-      assert.doesNotMatch(body, /Apple|PayPal|sub_[^1]/, locale);
+      assert.doesNotMatch(body, /Apple|PayPal/, locale);
+      // The other two ways: a reply that names the mail, or the ID.
+      assert.ok(body.includes("Ref: r1"), locale);
+      assert.match(body, /sub_[^1]/, locale);
+      assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
     }
     for (const body of [ask.text, ask.html]) {
       assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
@@ -451,6 +461,24 @@ local(
   },
 );
 
+/** A queued mail as sendQueuedMail hands it to the mail server. */
+const sentMail = async (t, data) => {
+  const { db } = require("../lib/firebase");
+  const sent = [];
+  t.mock.method(require("nodemailer"), "createTransport", () => ({
+    sendMail: async (mail) => {
+      sent.push(mail);
+      return { accepted: [mail.to], rejected: [] };
+    },
+  }));
+  const ref = db.collection("mail").doc();
+  await ref.set(data);
+  const { sendQueuedMail } = require("../lib/sendMail");
+  await sendQueuedMail.run({ data: { ref } });
+  await ref.delete();
+  return sent[0];
+};
+
 /** The link in the mail of the one cancellation under an address. */
 const linkOf = async (email) => {
   const [doc] = await stored(email);
@@ -490,8 +518,16 @@ local("the link in the mail ends the subscription, once", async (t) => {
   // Nothing has happened yet, and the team knows a link is out.
   assert.deepEqual(s.changes, []);
   assert.equal(doc.endsAt, null);
-  assert.ok(doc.confirmation.message.text.includes("gilt schon"));
-  assert.match(doc.notice.message.text, /got a link[^]*by hand/);
+  assert.match(doc.confirmation.message.text, /erst, wenn du das bestätigst/);
+  assert.match(doc.confirmation.message.text, /läuft unverändert weiter/);
+  assert.match(doc.notice.message.text, /Nothing unless[^]*Don't end it\./);
+  assert.doesNotMatch(doc.notice.message.text, /by hand|Answer the/);
+  // What makes a reply proof is in both mails, and a reply reaches support.
+  const ref = `Ref: ${doc.id}`;
+  assert.ok(doc.confirmation.message.text.includes(ref));
+  assert.ok(doc.notice.message.text.includes(`from ${email} and quotes`));
+  assert.ok(doc.notice.message.text.includes(ref));
+  assert.equal((await sentMail(t, doc.confirmation)).replyTo, SUPPORT);
   assert.ok(doc.notice.message.text.includes(s.id));
   // The token is nobody else's business.
   assert.ok(!doc.notice.message.text.includes(token));
@@ -551,7 +587,7 @@ local("a wrong link does nothing, and says nothing", async (t) => {
   assert.deepEqual([...s.changes, ...other.changes], []);
 });
 
-local("an expired link leaves it to the team", async (t) => {
+local("an expired link ends nothing", async (t) => {
   const { db } = require("../lib/firebase");
   const s = await subscriber(t);
   await send({ email: s.email });
@@ -579,7 +615,7 @@ local("what has changed since the mail isn't ended by its link", async (t) => {
   await send({ email: s.email });
   const { token } = await linkOf(s.email);
   s.subscription.status = "canceled";
-  await assert.rejects(confirm(token), { message: "by_hand" });
+  await assert.rejects(confirm(token), { message: "changed" });
   // Stripe down: nothing is written, so the button works again later.
   s.subscription.status = "active";
   const { retrieve } = s.api.subscriptions;
@@ -629,7 +665,8 @@ local("good cause by link: a person still checks the reason", async (t) => {
   const s = await subscriber(t);
   await send({ email: s.email, kind: "good_cause", reason: "Kaputt" });
   const { doc, token } = await linkOf(s.email);
-  assert.ok(doc.notice.message.text.includes("Check the reason"));
+  assert.match(doc.notice.message.text, /Check the reason then, not before/);
+  assert.doesNotMatch(doc.confirmation.message.text, /prüfen deinen Grund/);
   await confirm(token);
   const [done] = await stored(s.email);
   assert.ok(done.endNotice.message.text.includes("Check the reason"));

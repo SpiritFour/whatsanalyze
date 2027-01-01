@@ -1168,20 +1168,20 @@ export default {
     confirm: "cancel now",
     doneTitle: "We received your cancellation",
     doneText:
-      "Received on {time}. We're sending the confirmation with the end date to {email}.",
+      "Received on {time}. We're sending an email to {email}. Please read it: it says when your contract ends, or what we still need from you.",
     save: "Save cancellation",
     error:
       "That didn't work. Try again, or send your cancellation by email to {email}. That counts just the same.",
     // /cancel-confirm, behind the link in the mail.
     confirmPage: {
       title: "Is this cancellation yours?",
-      text: "Your cancellation already counts, from the moment we received it. Tell us with this button that it came from you. Your subscription then ends by itself with the period you've paid for.",
+      text: "Please confirm that the cancellation came from you. Only then do we end your subscription, with the period you've paid for. Without your confirmation it continues unchanged.",
       button: "Yes, I cancelled",
       doneTitle: "Done, thank you",
       expired:
-        "This link no longer works or is incomplete. If you have cancelled, your cancellation still counts: we'll handle it by hand and send you the end date by email.",
+        "This link no longer works or is incomplete. You can send the form again: with your subscription ID you don't need a link, without it you get a new one. Or just reply to our email.",
       error:
-        "That didn't work. Try again, or just reply to our email. Your cancellation counts either way.",
+        "That didn't work, so nothing has been ended yet. Try again, or just reply to our email.",
     },
   },
   checkoutConsent: {

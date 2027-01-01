@@ -152,16 +152,23 @@ linked from the footer of every page, which needs no login.
 - **No id, but one active subscription of the chosen plan under the address:**
   the confirmation has a link to `/cancel-confirm`, whose one button
   (`confirmCancellation`) ends it with the same checks.
-  - The cancellation counts from when the form arrived, and the mail and the
-    page say so. Opening the page does nothing, as mail scanners open links.
+  - **Without proof nothing ends** and the subscription continues, as nobody
+    knows whether the form came from the subscriber. Once confirmed, the
+    cancellation counts from when the form arrived.
+  - Instead of the tap, the customer can send the form again with the id, which
+    ends it at once, or reply to the mail. A person reads the replies. One is
+    proof only if it comes from the address the mail went to and quotes the mail
+    or its `Ref:` (the cancellation's id, which only the mail and the team's
+    note have), as a sender address alone can be faked.
+  - Opening the page does nothing, as mail scanners open links. An expired or
+    incomplete link leads back to the form, which sends a new one.
   - The token is the cancellation's id, signed with `APP_ENTITLEMENT_SECRET`.
     It works for 7 days, but not beyond the paid period: a payment after that
     has to be refunded by a person. Used again, it only says the end date.
   - It is called `token` because `config/stale-asset-reload.js` takes that out
     of the address before GA4 or Sentry read it.
   - The customer then gets the confirmation again, with the end date, and the
-    team a second note, "Confirmed: …". Without that note by the time the first
-    one names, a person ends it.
+    team a second note, "Confirmed: …".
   - A subscription that ends already needs no link: the mail has its end date.
 - **Nothing found,** because nothing is stored under the address or the id
   doesn't fit it: the confirmation asks for the email address of the purchase

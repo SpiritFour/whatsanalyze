@@ -333,7 +333,7 @@ test.describe("the link in the confirmation of a cancellation", () => {
     const button = card(page).getByRole("button");
     await expect(button).toHaveText("Ja, ich habe gekündigt");
     await expect(page.locator("main button")).toHaveCount(1);
-    await expect(card(page)).toContainText("Deine Kündigung gilt schon");
+    await expect(card(page)).toContainText("läuft es unverändert weiter");
     expect(page.url()).toMatch(/\/de\/cancel-confirm\/$/);
     expect(sent).toHaveLength(0);
 
@@ -370,11 +370,13 @@ test.describe("the link in the confirmation of a cancellation", () => {
     expect(sent[0].postDataJSON().data).toEqual({ token: TOKEN });
   });
 
-  test("says that the cancellation counts when it can't be used", async ({
-    page,
-  }) => {
+  test("leads back to the form when it can't be used", async ({ page }) => {
     await page.goto("/cancel-confirm/");
-    await expect(card(page)).toContainText("your cancellation still counts");
+    await expect(card(page)).toContainText("send the form again");
+    await expect(card(page).getByRole("link")).toHaveAttribute(
+      "href",
+      "/cancel/",
+    );
     await expect(card(page).getByRole("button")).toHaveCount(0);
 
     await stubCallableFailure(page, "confirmCancellation", "down");
@@ -396,7 +398,7 @@ test.describe("the link in the confirmation of a cancellation", () => {
       }),
     );
     await card(page).getByRole("button").click();
-    await expect(card(page)).toContainText("your cancellation still counts");
+    await expect(card(page)).toContainText("send the form again");
     await expect(card(page).getByRole("button")).toHaveCount(0);
   });
 

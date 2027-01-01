@@ -11,9 +11,12 @@
           </h2>
           <p>{{ endsText(endsAt, locale) }}</p>
         </template>
-        <p v-else-if="expired" role="status">
-          {{ $t("cancellation.confirmPage.expired") }}
-        </p>
+        <template v-else-if="expired">
+          <p role="status">{{ $t("cancellation.confirmPage.expired") }}</p>
+          <NuxtLink :to="localePath('/cancel')">{{
+            $t("cancellation.title")
+          }}</NuxtLink>
+        </template>
         <template v-else>
           <p>{{ $t("cancellation.confirmPage.text") }}</p>
           <UiButton size="lg" block :loading="sending" @click="confirm">
@@ -36,6 +39,7 @@ import { linkLogin } from "~/utils/subscription";
 definePageMeta({ plain: true });
 
 const { t, locale } = useI18n();
+const localePath = useLocalePath();
 const { $firebase } = useNuxtApp();
 
 useHead({
@@ -70,7 +74,7 @@ const confirm = async () => {
     // Read out: the button that had the focus is gone.
     heading.value?.focus({ preventScroll: true });
   } catch (err: any) {
-    // Not this link, too late, or something a person has to look at.
+    // Not this link, too late, or the subscription has changed since.
     expired.value = /permission-denied|failed-precondition/.test(err?.code);
     failed.value = !expired.value;
   } finally {
@@ -109,6 +113,12 @@ const confirm = async () => {
     &:last-child {
       margin-bottom: 0;
     }
+  }
+
+  a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
   }
 
   .confirm__error {

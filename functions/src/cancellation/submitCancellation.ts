@@ -42,9 +42,9 @@ import {
  * with the time it arrived, mails the customer a confirmation and, when email
  * and subscription ID name one active subscription, ends that with the paid
  * period. Without an ID, but with one subscription that fits, the mail has a
- * link that ends it (confirmCancellation). Without any it asks for the ID. In
- * both cases, as in every other, the team is told, and nothing changes in
- * Stripe.
+ * link, and nothing ends unless the customer confirms there
+ * (confirmCancellation). Without any it asks for the ID. In both cases, as in
+ * every other, the team is told, and nothing changes in Stripe.
  *
  * The answer is the same either way, after the same wait, so the page can't
  * tell anyone whether an address has a subscription. Only the mail to that
@@ -239,6 +239,7 @@ export const submitCancellation = onCall(
         cancellation,
         ending,
         ending.link && confirmUrl(ref.id, cancellation.locale),
+        ref.id,
       ),
     });
     // Nothing left to do for the team when Stripe has it and nobody has to
@@ -251,7 +252,9 @@ export const submitCancellation = onCall(
         cancellation: ref.id,
         to: SUPPORT,
         replyTo: email,
-        message: cancellationNotice(cancellation, ending, found),
+        message: cancellationNotice(cancellation, ending, found, {
+          reference: ref.id,
+        }),
       });
     }
     await batch.commit();
@@ -311,13 +314,14 @@ export const confirmCancellation = onCall(
         });
         throw new HttpsError("unavailable", "stripe_failed");
       });
-    // The team still has it on its list, as nobody told them it is done.
+    // It changed since the mail. The page says to send the form again, and that
+    // finds what is true now and hands it to the team.
     if (!ending.endsAt) {
-      logger.warn("Confirmed cancellation left to the team", {
+      logger.warn("Confirmed cancellation couldn't be ended", {
         id,
         why: ending.why,
       });
-      throw new HttpsError("failed-precondition", "by_hand");
+      throw new HttpsError("failed-precondition", "changed");
     }
 
     const batch = db.batch();
@@ -332,7 +336,7 @@ export const confirmCancellation = onCall(
       cancellation: id,
       to: SUPPORT,
       replyTo: cancellation.email,
-      message: cancellationNotice(cancellation, ending, null, confirmedAt),
+      message: cancellationNotice(cancellation, ending, null, { confirmedAt }),
     });
     await batch.commit().catch((error) => {
       // Tapped twice at once: the other one wrote it all.

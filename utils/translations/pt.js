@@ -762,20 +762,20 @@ export default {
     confirm: "cancelar agora",
     doneTitle: "Recebemos seu cancelamento",
     doneText:
-      "Recebido em {time}. Estamos enviando a confirmação com a data de término para {email}.",
+      "Recebido em {time}. Estamos enviando um e-mail para {email}. Leia-o, por favor: ele diz quando seu contrato termina ou o que ainda precisamos de você.",
     save: "Salvar cancelamento",
     error:
       "Não deu certo. Tente de novo ou envie seu cancelamento por e-mail para {email}. Ele vale do mesmo jeito.",
     // /cancel-confirm, behind the link in the mail.
     confirmPage: {
       title: "Este cancelamento é seu?",
-      text: "Seu cancelamento já vale desde o momento em que o recebemos. Confirme com este botão que foi você quem o enviou. Sua assinatura termina então automaticamente no fim do período já pago.",
+      text: "Confirme que o cancelamento foi pedido por você. Só então encerramos sua assinatura, no fim do período já pago. Sem a sua confirmação, ela continua sem alterações.",
       button: "Sim, fui eu que cancelei",
       doneTitle: "Pronto, obrigado",
       expired:
-        "Este link não funciona mais ou está incompleto. Se você cancelou, seu cancelamento continua valendo: cuidamos dele manualmente e enviamos a data de término por e-mail.",
+        "Este link não funciona mais ou está incompleto. Você pode enviar o formulário de novo: com o ID da assinatura, não precisa de link; sem ele, você recebe um novo. Ou responda ao nosso e-mail.",
       error:
-        "Não deu certo. Tente de novo ou responda ao nosso e-mail. Seu cancelamento vale de qualquer forma.",
+        "Não deu certo, então nada foi encerrado ainda. Tente de novo ou responda ao nosso e-mail.",
     },
   },
   checkoutConsent: {
