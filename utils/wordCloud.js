@@ -87,7 +87,6 @@ export function layoutCloud(
           ...box,
           text: word.text,
           value: word.value,
-          weight,
           size,
           rotated,
           ascent: metrics.ascent,
@@ -102,16 +101,34 @@ export function layoutCloud(
   return placed;
 }
 
-/** A colour between `from` and `to` (#rrggbb), at 0–1. */
-export function blend(from, to, amount) {
-  const parse = (hex) =>
-    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const [a, b] = [parse(from), parse(to)];
-  return `#${a
-    .map((value, i) =>
-      Math.round(value + (b[i] - value) * amount)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")}`;
+// The series hues (utils/colors.js), adjusted for small text on each surface.
+const lightCard = [
+  "#0f6b5a",
+  "#b74712",
+  "#175fb4",
+  "#936000",
+  "#237427",
+  "#ae316c",
+  "#4a3aa7",
+  "#ba3339",
+];
+const darkCard = [
+  "#70dfc4",
+  "#ffa573",
+  "#88bfff",
+  "#ffc655",
+  "#88d884",
+  "#ff9aca",
+  "#b7aaff",
+  "#ff9394",
+];
+
+// Key by text so skipping a word in a smaller box never recolours the rest.
+export function wordColor(text, dark = false) {
+  const palette = dark ? darkCard : lightCard;
+  let hash = 0;
+  for (let i = 0; i < text.length; i++) {
+    hash = (31 * hash + text.charCodeAt(i)) >>> 0;
+  }
+  return palette[hash % palette.length];
 }
