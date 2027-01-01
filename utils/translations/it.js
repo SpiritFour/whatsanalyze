@@ -1,4 +1,15 @@
 export default {
+  // The analytics banner (components/ConsentBanner.vue) and its footer link.
+  consent: {
+    title: "Cookie di analisi",
+    text: "Possiamo usare Google Analytics per capire come viene usato il sito? Imposta cookie e invia dati di utilizzo a Google, anche negli USA. Mai il contenuto delle tue chat. Puoi cambiare idea da «Impostazioni cookie», in fondo alla pagina.",
+    policyLink: "Informativa sulla privacy",
+    accept: "Accetta",
+    reject: "Rifiuta",
+    settings: "Impostazioni cookie",
+    currentGranted: "Attualmente: accettati.",
+    currentDenied: "Attualmente: rifiutati.",
+  },
   // The document title is the one piece of every page that was never
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {

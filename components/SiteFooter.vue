@@ -78,6 +78,16 @@
             >
               {{ item.label }}
             </NuxtLink>
+            <!-- Where an analytics answer is changed or taken back: on every
+                 page, as easy to reach as the banner was. -->
+            <button
+              type="button"
+              class="site-footer__link site-footer__button"
+              data-testid="consent-settings"
+              @click="openSettings"
+            >
+              {{ $t("consent.settings") }}
+            </button>
           </div>
         </nav>
       </div>
@@ -136,16 +146,34 @@
         >
           Imprint
         </NuxtLink>
+        <!-- The analytics settings stay on a plain page too: they open the
+             banner and lead nowhere else. -->
+        <button
+          v-if="plain"
+          type="button"
+          class="site-footer__link site-footer__button"
+          data-testid="consent-settings"
+          @click="openSettings"
+        >
+          {{ $t("consent.settings") }}
+        </button>
         <p class="site-footer__copyright">
           &copy; {{ new Date().getFullYear() }} WhatsAnalyze
         </p>
       </div>
     </div>
   </footer>
+
+  <!-- Both layouts end with this footer. Only the browser knows whether
+       the visitor has already answered. -->
+  <ClientOnly>
+    <LazyConsentBanner v-if="bannerOpen" />
+  </ClientOnly>
 </template>
 
 <script setup>
 import { computed } from "vue";
+import { useConsent } from "~/composables/useConsent";
 import { useFeedback } from "~/composables/useFeedback";
 
 defineProps({
@@ -156,6 +184,7 @@ defineProps({
 const { t } = useI18n();
 const localePath = useLocalePath();
 const { allTools } = useToolsNav();
+const { bannerOpen, openSettings } = useConsent();
 const { openFeedback } = useFeedback();
 
 const guides = computed(() => [
@@ -363,6 +392,16 @@ const company = computed(() => [
   }
 }
 
+.site-footer__button {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .site-footer__notes {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -408,6 +447,10 @@ const company = computed(() => [
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
+  }
+
+  > .site-footer__button {
+    align-self: center;
   }
 }
 

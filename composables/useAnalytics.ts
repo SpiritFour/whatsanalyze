@@ -22,6 +22,7 @@ import {
   YEARLY_PRICE,
 } from "~/utils/pricing";
 import { cleanPath, contentGroupFor } from "~/utils/cleanPath";
+import { hasAnalyticsConsent } from "~/utils/consent";
 import { withoutPatternSource } from "~/utils/withoutPatternSource";
 
 export { cleanPath, contentGroupFor };
@@ -56,9 +57,14 @@ export interface EventParams {
 /**
  * Ensures gtag function exists on window, matching the official gtag.js bootstrap.
  * This guarantees events called before or after gtag.js loads are queued and processed.
+ *
+ * Only once the visitor agreed to analytics (utils/consent.js). Before that
+ * nothing is queued either: gtag.js replays the whole dataLayer when it
+ * loads, so an event queued before a yes would be sent after it.
  */
 function ensureGtag(): boolean {
   if (typeof window === "undefined") return false;
+  if (!hasAnalyticsConsent()) return false;
 
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== "function") {
@@ -1716,9 +1722,12 @@ export const analyticsSite = {
  * but not the visitor — these are what let it file the sale under the campaign
  * that brought the buyer in, instead of as a new direct user.
  *
- * Both are empty when GA never loaded: an ad blocker, or a visitor who
- * declined the analytics cookies. The webhook still books the revenue, and it
- * stays unattributed — which is what declining is supposed to mean.
+ * Nothing at all without the visitor's consent to analytics, even if old
+ * cookies are still there: the webhook reports a sale to GA4 only with a
+ * client id (functions/src/analytics/measurementProtocol.ts), so no id here
+ * means the sale stays in Stripe and never reaches Google. Empty ids with
+ * consent mean GA never loaded (an ad blocker); that sale isn't reported
+ * either.
  */
 export function getAnalyticsIds(): {
   clientId?: string;
@@ -1728,6 +1737,8 @@ export function getAnalyticsIds(): {
   cameViaShare?: string;
   cameViaShareId?: string;
 } {
+  if (!hasAnalyticsConsent()) return {};
+
   const cookies = new Map<string, string>();
   if (typeof document !== "undefined") {
     for (const entry of document.cookie.split(";")) {
