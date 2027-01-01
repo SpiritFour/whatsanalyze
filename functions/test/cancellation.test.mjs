@@ -182,16 +182,21 @@ test("a reason can't be used to mail strangers links", () => {
 });
 
 test("the team hears why Stripe wasn't touched and what to do", () => {
-  const why = "no subscription ID was given";
+  const why = "the ID belongs to the other plan";
   const found = {
     subscriptionId: "sub_9",
     plan: "pro",
     expiresAt: new Date("2027-02-01T12:00:00Z"),
   };
-  const m = cancellationNotice(cancellation, { why }, found);
+  const m = cancellationNotice(cancellation, { why, proven: true }, found);
   assert.equal(m.subject, "Cancellation (Kündigung): WhatsAnalyze Ultra");
   assert.ok(m.html.includes("&lt;b&gt;Muster"));
-  assert.ok(m.text.includes(`Nothing was changed in Stripe: ${why}.`));
+  assert.ok(
+    m.text.includes(
+      `Nothing was changed in Stripe: ${why}. End it by hand before the next payment.`,
+    ),
+  );
+  assert.doesNotMatch(m.text, /Do not end it|proof|proven/);
   assert.ok(m.text.includes("sub_9 (WhatsAnalyze Pro, paid until 1 February"));
   assert.ok(m.text.includes("until 31 December 2033, then delete"));
   assert.ok(m.text.includes("refund a payment that went through after it"));
@@ -199,7 +204,7 @@ test("the team hears why Stripe wasn't touched and what to do", () => {
 
   const none = cancellationNotice(
     { ...cancellation, endDate: "2027-06-30" },
-    { why },
+    { why, proven: true },
   );
   assert.ok(none.text.includes("No paid-up Stripe subscription under this"));
   assert.ok(none.text.includes("Contract ends: June 30, 2027"));
@@ -207,10 +212,48 @@ test("the team hears why Stripe wasn't touched and what to do", () => {
   assert.ok(!none.text.includes("refund a payment"));
 
   const cause = { ...cancellation, kind: "good_cause", reason: "Broken" };
-  const stopped = cancellationNotice(cause, { endsAt }).text;
+  const stopped = cancellationNotice(cause, { endsAt, proven: true }).text;
   assert.ok(stopped.includes("the subscription ends on 20 January 2027"));
   assert.ok(stopped.includes("Check the reason"));
   assert.ok(!stopped.includes("Nothing was changed"));
+  assert.ok(!stopped.includes("proven"));
+});
+
+test("without proof the team is told not to end it, and what proof is", () => {
+  const why = "no subscription ID was given, and the address has several";
+  const c = { ...cancellation, reference: "" };
+  const cause = { ...c, kind: "good_cause", reason: "Broken" };
+  const paypal = { ...c, reference: "I-ABC123" };
+  for (const [data, ending] of [
+    [c, { why }],
+    [c, { why, ask: true }],
+    [cause, { why }],
+    [cause, { endsAt }],
+    [paypal, { why }],
+  ]) {
+    const { text } = cancellationNotice(data, ending);
+    // First the proof, then everything that ends or refunds something.
+    assert.match(
+      text,
+      /Do not end it[^]*until the customer has proven it is them[^]*reply that comes from mia@example\.test and quotes our mail[^]*Once (it|that) is proven:[^]*Answer the customer with the end date/,
+    );
+    assert.doesNotMatch(
+      text.split(/Once (?:it|that) is proven:/)[0],
+      /cancel it/,
+    );
+    assert.doesNotMatch(text, /by hand/);
+    // These mails to the customer have no such line to look for.
+    assert.ok(!text.includes("Ref:"));
+    assert.ok(
+      !cancellationReceipt(data, ending, "", "r1").text.includes("Ref:"),
+    );
+    assert.equal(text.includes("The customer was asked for"), !!ending.ask);
+    assert.equal(text.includes("so ask for it"), !ending.ask);
+    assert.equal(
+      text.includes("Look up I-ABC123 in the PayPal account first"),
+      data === paypal,
+    );
+  }
 });
 
 test("a day is a day in Germany", () => {
@@ -435,6 +478,13 @@ local(
         name === "another ID",
         name,
       );
+      // Only an ID that matches the email is proof.
+      const proven = ["other plan", "past due", "ended", "later date"];
+      assert.match(
+        doc.notice.message.text,
+        proven.includes(name) ? /End it by hand before/ : /Do not end it until/,
+        name,
+      );
       assert.equal(doc.notice.to, SUPPORT);
       assert.equal(doc.notice.replyTo, s.email);
       assert.equal(doc.notice.cancellation, doc.id);
@@ -644,6 +694,7 @@ local("no link when several fit, or when it ends already", async (t) => {
   const [several] = await stored(s.email);
   assert.equal(several.link, undefined);
   assert.ok(several.notice.message.text.includes("the address has several"));
+  assert.ok(several.notice.message.text.includes("Do not end it until"));
   // One of each plan: the chosen one is clear.
   await second.update({ plan: "pro" });
   await send({ email: s.email });
@@ -659,6 +710,10 @@ local("no link when several fit, or when it ends already", async (t) => {
   assert.equal(doc.endsAt.toDate().getTime(), ending.paidUntil.getTime());
   assert.equal(doc.notice, undefined);
   assert.deepEqual(ending.changes, []);
+  // A reason is checked only once it is clear who wrote it.
+  await send({ email: ending.email, kind: "good_cause", reason: "Kaputt" });
+  const cause = (await stored(ending.email)).find(({ reason }) => reason);
+  assert.match(cause.notice.message.text, /Do not end it sooner or refund/);
 });
 
 local("good cause by link: a person still checks the reason", async (t) => {
@@ -670,6 +725,7 @@ local("good cause by link: a person still checks the reason", async (t) => {
   await confirm(token);
   const [done] = await stored(s.email);
   assert.ok(done.endNotice.message.text.includes("Check the reason"));
+  assert.ok(!done.endNotice.message.text.includes("proven"));
   assert.ok(done.endMail.message.text.includes("ob der Vertrag früher"));
 });
 
@@ -697,6 +753,7 @@ local(
     assert.equal(doc.reason, reason);
     assert.ok(doc.notice.message.text.includes(reason));
     assert.ok(doc.notice.message.text.includes("The renewal is off"));
+    assert.ok(!doc.notice.message.text.includes("proven"));
     assert.ok(doc.confirmation.message.text.includes("ob der Vertrag früher"));
   },
 );
@@ -723,6 +780,14 @@ local(
     const [doc] = await stored(other.email);
     assert.equal(doc.endsAt, null);
     assert.ok(doc.notice.message.text.includes("refused or didn't answer"));
+    // The ID did match, unlike with an email alone.
+    assert.ok(doc.notice.message.text.includes("End it by hand before"));
+    await send({ email: other.email });
+    const alone = (await stored(other.email)).find((d) => !d.reference);
+    assert.match(
+      alone.notice.message.text,
+      /Do not end it until[^]*refused or didn't answer/,
+    );
   },
 );
 
