@@ -1178,6 +1178,18 @@
               und c DSGVO).
             </p>
             <p>
+              Geben Sie keine Abo-ID an, suchen wir unter Ihrer E-Mail-Adresse
+              nach einem passenden Abo. Finden wir eines, enthält die
+              Bestätigung einen zeitlich begrenzten Link, mit dem Sie
+              bestätigen, dass die Kündigung von Ihnen kommt. Sie können
+              stattdessen auch auf die E-Mail antworten oder uns die Abo-ID
+              schicken. Erst nach einer solchen Bestätigung beenden wir das Abo;
+              ohne sie läuft es unverändert weiter. Dafür speichern wir
+              zusätzlich die ID dieses Abos, wie lange der Link gilt und wann
+              Sie ihn genutzt haben. Finden wir kein Abo, fragen wir in der
+              Bestätigung nach der E-Mail-Adresse des Kaufs und der Abo-ID.
+            </p>
+            <p>
               Wir speichern die Kündigung sechs Jahre ab dem Ende des
               Kalenderjahres, in dem sie bei uns eingegangen ist, und löschen
               sie danach. In unserer Datenbank geschieht das automatisch, die

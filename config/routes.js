@@ -27,6 +27,7 @@ export const localizedPages = [
   "",
   "about",
   "cancel",
+  "cancel-confirm",
   "chats",
   "how-to-export-your-telegram-chat",
   "how-to-export-your-facebook-messenger-chat",
@@ -77,6 +78,7 @@ export const localizedPages = [
  * either: Search Console reports that as an error.
  */
 const notIndexable = new Set([
+  "cancel-confirm",
   "chats",
   "pwa-results",
   "results",

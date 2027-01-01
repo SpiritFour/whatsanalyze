@@ -760,10 +760,21 @@ export default {
     confirm: "disdici ora",
     doneTitle: "Abbiamo ricevuto la tua disdetta",
     doneText:
-      "Ricevuta il {time}. Stiamo inviando la conferma con la data di fine a {email}.",
+      "Ricevuta il {time}. Stiamo inviando un'email a {email}. Leggila: indica quando termina il tuo contratto o che cosa ci serve ancora da te.",
     save: "Salva la disdetta",
     error:
       "Non ha funzionato. Riprova o invia la tua disdetta via email a {email}. Vale allo stesso modo.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Questa disdetta è tua?",
+      text: "Conferma che la disdetta viene da te. Solo allora terminiamo il tuo abbonamento, con il periodo già pagato. Senza la tua conferma continua senza modifiche.",
+      button: "Sì, ho disdetto io",
+      doneTitle: "Fatto, grazie",
+      expired:
+        "Questo link non funziona più o è incompleto. Puoi inviare di nuovo il modulo: con il tuo ID abbonamento non serve un link, senza ne ricevi uno nuovo. Oppure rispondi alla nostra email.",
+      error:
+        "Non ha funzionato, quindi non è stato ancora terminato nulla. Riprova o rispondi alla nostra email.",
+    },
   },
   checkoutConsent: {
     missing: "Seleziona questa casella per continuare.",

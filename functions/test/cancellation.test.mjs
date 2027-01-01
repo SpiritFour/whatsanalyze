@@ -20,6 +20,7 @@ const {
   cancellationNotice,
   cancellationReceipt,
   cancellationRecord,
+  endsText,
 } = require("../lib/cancellation/cancellationMail");
 const {
   WITHDRAWAL_LANGUAGES,
@@ -27,6 +28,10 @@ const {
   withdrawalExpiry,
 } = require("../lib/withdrawal/withdrawalMail");
 const { SUPPORT } = require("../lib/mailMessages");
+
+// The wait that makes every answer take as long as the others.
+const waits = [];
+require("../lib/app/unlock").sleep = async (ms) => void waits.push(ms);
 
 const cancellation = {
   kind: "ordinary",
@@ -58,7 +63,7 @@ test("the confirmation has the content, the time and the end in every language",
         kind,
         reason: kind === "good_cause" ? "It never worked" : "",
       };
-      const m = cancellationReceipt(c, endsAt);
+      const m = cancellationReceipt(c, { endsAt });
       subjects.add(m.subject);
       const record = cancellationRecord(c);
       assert.ok(m.text.includes(c.name), locale);
@@ -107,10 +112,56 @@ test("without a match the mail promises the date and says how Apple and PayPal e
   }
 });
 
+const LINK = "https://shop.example.test/cancel-confirm/?token=a.b";
+
+test("the mail has the link, or asks for the ID, in every language", () => {
+  const pages = new Set();
+  for (const locale of CANCELLATION_LANGUAGES) {
+    const c = { ...cancellation, locale };
+    const until = new Date("2027-01-09T13:04:05.000Z");
+    const link = cancellationReceipt(c, { link: { until } }, LINK, "r1");
+    assert.ok(link.html.includes(`<a href="${LINK}">`), locale);
+    assert.ok(link.text.includes(`\n\n${LINK}\n\n`), locale);
+    // Asks for the tap, and says so before anything else.
+    assert.notEqual(link.subject, cancellationReceipt(c).subject, locale);
+    assert.ok(
+      link.text.indexOf(LINK) <
+        link.text.indexOf(cancellationRecord(c).declaration),
+    );
+    const ask = cancellationReceipt(c, { ask: true });
+    for (const body of [link.text, link.html]) {
+      assert.ok(body.includes(formatReceived(until, locale)), locale);
+      // We know it is at Stripe.
+      assert.doesNotMatch(body, /Apple|PayPal/, locale);
+      // The other two ways: a reply that names the mail, or the ID.
+      assert.ok(body.includes("Ref: r1"), locale);
+      assert.match(body, /sub_[^1]/, locale);
+      assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
+    }
+    for (const body of [ask.text, ask.html]) {
+      assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
+      assert.match(body, /sub_[^1]/, locale);
+      assert.match(body, /Apple[^]*PayPal/, locale);
+      assert.ok(!body.includes(LINK));
+    }
+    for (const body of [link.text, link.html, ask.text, ask.html]) {
+      assert.ok(body.includes(formatReceived(c.receivedAt, locale)), locale);
+      assert.ok(body.includes(cancellationRecord(c).declaration), locale);
+      assert.doesNotMatch(body, /[{}]|undefined/, locale);
+    }
+    pages.add(endsText(endsAt, locale));
+  }
+  assert.equal(pages.size, CANCELLATION_LANGUAGES.length);
+});
+
 test("nobody is asked to stay, and the portal isn't mentioned", () => {
-  const mails = [undefined, endsAt].map((end) =>
-    cancellationReceipt({ ...cancellation, locale: "en" }, end),
-  );
+  const c = { ...cancellation, locale: "en" };
+  const mails = [
+    cancellationReceipt(c),
+    cancellationReceipt(c, { endsAt }),
+    cancellationReceipt(c, { ask: true }),
+    cancellationReceipt(c, { link: { until: endsAt } }, LINK),
+  ];
   for (const { text } of mails) {
     assert.doesNotMatch(text, /stay|pause|discount|offer|manage|portal/i);
   }
@@ -122,7 +173,7 @@ test("a reason can't be used to mail strangers links", () => {
     kind: "good_cause",
     reason: "Look at https://evil.test and www.evil.test",
   };
-  const { text, html } = cancellationReceipt(c, endsAt);
+  const { text, html } = cancellationReceipt(c, { endsAt });
   for (const body of [text, html]) {
     assert.ok(body.includes("Look at evil.test and evil.test"));
   }
@@ -267,6 +318,8 @@ const stored = async (email) => {
         ...doc.data(),
         confirmation: await mail(`cancellation_${doc.id}`),
         notice: await mail(`cancellation_${doc.id}_team`),
+        endMail: await mail(`cancellation_${doc.id}_confirmed`),
+        endNotice: await mail(`cancellation_${doc.id}_confirmed_team`),
       };
     }),
   );
@@ -332,7 +385,30 @@ local(
   async (t) => {
     const later = (days) => berlinDay(new Date(Date.now() + days * 86_400_000));
     for (const [name, setup, change, why] of [
-      ["no ID", {}, { reference: null }, "no subscription ID"],
+      [
+        "no ID, other plan",
+        {},
+        { reference: null, contract: "pro" },
+        "has the other plan",
+      ],
+      [
+        "no ID, paid up no more",
+        { days: -1 },
+        { reference: null },
+        "has none paid up",
+      ],
+      [
+        "no ID, past due",
+        { status: "past_due" },
+        { reference: null },
+        'is "past_due"',
+      ],
+      [
+        "no ID, later date",
+        {},
+        { reference: null, endDate: later(40) },
+        "beyond the period",
+      ],
       ["another ID", {}, { reference: "sub_other" }, "ID and email don't name"],
       ["PayPal", {}, { reference: "I-ABC123" }, "ID and email don't name"],
       ["other plan", {}, { contract: "pro" }, "the other plan"],
@@ -347,7 +423,18 @@ local(
       const [doc] = await stored(s.email);
       assert.equal(doc.endsAt, null, name);
       assert.ok(doc.notice.message.text.includes(why), name);
-      assert.ok(doc.notice.message.text.includes(s.id), name);
+      assert.equal(
+        doc.notice.message.text.includes(s.id),
+        setup.days !== -1,
+        name,
+      );
+      assert.equal(doc.link, undefined, name);
+      // Only what can't be found is asked for; PayPal's IDs are never here.
+      assert.equal(
+        doc.confirmation.message.text.includes("Betreff"),
+        name === "another ID",
+        name,
+      );
       assert.equal(doc.notice.to, SUPPORT);
       assert.equal(doc.notice.replyTo, s.email);
       assert.equal(doc.notice.cancellation, doc.id);
@@ -366,8 +453,225 @@ local(
     assert.ok(
       doc.notice.message.text.includes("No paid-up Stripe subscription"),
     );
+    assert.ok(doc.notice.message.text.includes("The customer was asked for"));
+    // The same question whether the ID exists or not, and no word about it.
+    assert.match(doc.confirmation.message.text, /nicht gefunden[^]*Betreff/);
+    // An answer reaches support (sendMail.ts), as no other address is set.
+    assert.equal(doc.confirmation.replyTo, undefined);
   },
 );
+
+/** A queued mail as sendQueuedMail hands it to the mail server. */
+const sentMail = async (t, data) => {
+  const { db } = require("../lib/firebase");
+  const sent = [];
+  t.mock.method(require("nodemailer"), "createTransport", () => ({
+    sendMail: async (mail) => {
+      sent.push(mail);
+      return { accepted: [mail.to], rejected: [] };
+    },
+  }));
+  const ref = db.collection("mail").doc();
+  await ref.set(data);
+  const { sendQueuedMail } = require("../lib/sendMail");
+  await sendQueuedMail.run({ data: { ref } });
+  await ref.delete();
+  return sent[0];
+};
+
+/** The link in the mail of the one cancellation under an address. */
+const linkOf = async (email) => {
+  const [doc] = await stored(email);
+  const [url] = doc.confirmation.message.text.match(/https:\S+token=\S+/);
+  return { doc, url, token: new URL(url).searchParams.get("token") };
+};
+const confirm = (token) => {
+  const {
+    confirmCancellation,
+  } = require("../lib/cancellation/submitCancellation");
+  return confirmCancellation.run({ data: { token }, rawRequest: {} });
+};
+
+local("without an ID nothing is found: the mail asks for it", async (t) => {
+  const s = await subscriber(t);
+  const email = `nobody-${s.email}`;
+  const before = waits.length;
+  const answer = await send({ email });
+  assert.deepEqual(Object.keys(answer), ["receivedAt"]);
+  // It waits, so the time doesn't tell either.
+  assert.equal(waits.length, before + 1);
+  const [doc] = await stored(email);
+  assert.equal(doc.endsAt, null);
+  assert.equal(doc.link, undefined);
+  assert.match(doc.confirmation.message.text, /Antworte[^]*Betreff[^]*PayPal/);
+  assert.ok(doc.notice.message.text.includes("no subscription found"));
+  assert.ok(doc.notice.message.text.includes("The customer was asked for"));
+});
+
+local("the link in the mail ends the subscription, once", async (t) => {
+  const s = await subscriber(t, { schedule: "sub_sched_1" });
+  const email = s.email.toLowerCase();
+  const answer = await send({ email });
+  assert.deepEqual(Object.keys(answer), ["receivedAt"]);
+  const { doc, url, token } = await linkOf(email);
+  assert.match(url, /^https:\/\/shop\.example\.test\/de\/cancel-confirm\/\?/);
+  // Nothing has happened yet, and the team knows a link is out.
+  assert.deepEqual(s.changes, []);
+  assert.equal(doc.endsAt, null);
+  assert.match(doc.confirmation.message.text, /erst, wenn du das bestätigst/);
+  assert.match(doc.confirmation.message.text, /läuft unverändert weiter/);
+  assert.match(doc.notice.message.text, /Nothing unless[^]*Don't end it\./);
+  assert.doesNotMatch(doc.notice.message.text, /by hand|Answer the/);
+  // What makes a reply proof is in both mails, and a reply reaches support.
+  const ref = `Ref: ${doc.id}`;
+  assert.ok(doc.confirmation.message.text.includes(ref));
+  assert.ok(doc.notice.message.text.includes(`from ${email} and quotes`));
+  assert.ok(doc.notice.message.text.includes(ref));
+  assert.equal((await sentMail(t, doc.confirmation)).replyTo, SUPPORT);
+  assert.ok(doc.notice.message.text.includes(s.id));
+  // The token is nobody else's business.
+  assert.ok(!doc.notice.message.text.includes(token));
+
+  // Tapped twice at once, and again later.
+  const answers = await Promise.all([confirm(token), confirm(token)]);
+  answers.push(await confirm(token));
+  for (const { endsAt: end } of answers) {
+    assert.equal(end, s.paidUntil.toISOString());
+  }
+  assert.ok(s.changes.length >= 1);
+  const changes = s.changes.length;
+  await confirm(token);
+  assert.equal(s.changes.length, changes);
+  for (const change of s.changes) {
+    assert.deepEqual(change, { cancel_at_period_end: true });
+  }
+
+  const [done] = await stored(email);
+  assert.equal(done.endsAt.toDate().getTime(), s.paidUntil.getTime());
+  assert.ok(done.confirmedAt);
+  for (const mail of [done.endMail, done.endNotice]) {
+    assert.equal(mail.cancellation, done.id); // deleted with it
+  }
+  assert.equal(done.endMail.to, email);
+  // From when it arrived, not from the tap.
+  for (const at of [
+    formatReceived(new Date(answer.receivedAt), "de"),
+    inWords(s.paidUntil, "de"),
+  ]) {
+    assert.ok(done.endMail.message.text.includes(at), at);
+  }
+  assert.equal(done.endNotice.to, SUPPORT);
+  assert.match(done.endNotice.message.subject, /^Confirmed: Cancellation/);
+  assert.ok(done.endNotice.message.text.includes("Nothing is left to do"));
+});
+
+local("a wrong link does nothing, and says nothing", async (t) => {
+  const s = await subscriber(t);
+  await send({ email: s.email });
+  const { doc, token } = await linkOf(s.email);
+  const other = await subscriber(t);
+  await send({ email: other.email });
+  const { token: another } = await linkOf(other.email);
+  const signature = another.split(".")[1];
+  for (const wrong of [
+    undefined,
+    "",
+    doc.id,
+    `${doc.id}.`,
+    `${doc.id}.${signature}`,
+    `${token.slice(0, -2)}`,
+    `nobody.${signature}`,
+  ]) {
+    await assert.rejects(confirm(wrong), { message: "invalid_link" }, wrong);
+  }
+  assert.deepEqual([...s.changes, ...other.changes], []);
+});
+
+local("an expired link ends nothing", async (t) => {
+  const { db } = require("../lib/firebase");
+  const s = await subscriber(t);
+  await send({ email: s.email });
+  const { doc, token } = await linkOf(s.email);
+  const day = 86_400_000;
+  assert.equal(doc.link.until.toDate() - doc.receivedAt.toDate(), 7 * day);
+  await db
+    .collection("cancellations")
+    .doc(doc.id)
+    .update({ "link.until": new Date(Date.now() - 1000) });
+  await assert.rejects(confirm(token), { message: "expired_link" });
+  assert.deepEqual(s.changes, []);
+
+  // Never beyond the next payment.
+  const soon = await subscriber(t, { days: 2 });
+  await send({ email: soon.email });
+  const { doc: short } = await linkOf(soon.email);
+  assert.equal(short.link.until.toDate().getTime(), soon.paidUntil.getTime());
+});
+
+local("what has changed since the mail isn't ended by its link", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  t.mock.method(console, "error", () => {});
+  const s = await subscriber(t);
+  await send({ email: s.email });
+  const { token } = await linkOf(s.email);
+  s.subscription.status = "canceled";
+  await assert.rejects(confirm(token), { message: "changed" });
+  // Stripe down: nothing is written, so the button works again later.
+  s.subscription.status = "active";
+  const { retrieve } = s.api.subscriptions;
+  s.api.subscriptions.retrieve = async () => {
+    throw new Error("down");
+  };
+  await assert.rejects(confirm(token), { message: "stripe_failed" });
+  assert.equal((await stored(s.email))[0].endsAt, null);
+  s.api.subscriptions.retrieve = retrieve;
+  await confirm(token);
+  assert.equal(s.changes.length, 1);
+});
+
+local("no link when several fit, or when it ends already", async (t) => {
+  const { db } = require("../lib/firebase");
+  const s = await subscriber(t);
+  const second = db.collection("subscriptions").doc(`cus_2${s.id}`);
+  await second.set({
+    subscriptionId: `${s.id}_2`,
+    email: s.email,
+    emailLower: s.email.toLowerCase(),
+    plan: "ultra",
+    expiresAt: s.paidUntil,
+  });
+  await send({ email: s.email });
+  const [several] = await stored(s.email);
+  assert.equal(several.link, undefined);
+  assert.ok(several.notice.message.text.includes("the address has several"));
+  // One of each plan: the chosen one is clear.
+  await second.update({ plan: "pro" });
+  await send({ email: s.email });
+  const links = (await stored(s.email)).map(({ link }) => link).filter(Boolean);
+  assert.deepEqual(
+    links.map(({ subscriptionId }) => subscriptionId),
+    [s.id],
+  );
+
+  const ending = await subscriber(t, { cancel_at_period_end: true });
+  await send({ email: ending.email });
+  const [doc] = await stored(ending.email);
+  assert.equal(doc.endsAt.toDate().getTime(), ending.paidUntil.getTime());
+  assert.equal(doc.notice, undefined);
+  assert.deepEqual(ending.changes, []);
+});
+
+local("good cause by link: a person still checks the reason", async (t) => {
+  const s = await subscriber(t);
+  await send({ email: s.email, kind: "good_cause", reason: "Kaputt" });
+  const { doc, token } = await linkOf(s.email);
+  assert.match(doc.notice.message.text, /Check the reason then, not before/);
+  assert.doesNotMatch(doc.confirmation.message.text, /prüfen deinen Grund/);
+  await confirm(token);
+  const [done] = await stored(s.email);
+  assert.ok(done.endNotice.message.text.includes("Check the reason"));
+  assert.ok(done.endMail.message.text.includes("ob der Vertrag früher"));
+});
 
 local("a date within the paid period ends it with the period", async (t) => {
   const s = await subscriber(t);
