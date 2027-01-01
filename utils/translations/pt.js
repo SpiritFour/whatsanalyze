@@ -3423,7 +3423,7 @@ export default {
     asking:
       "Ao perguntar, é enviado texto da conversa para a IA (Anthropic ou OpenAI).",
     amount:
-      "Normalmente é o texto todo; numa conversa muito longa, são trechos de toda a conversa.",
+      "Numa conversa curta é o texto todo; numa mais longa, são trechos de toda a conversa.",
     replaced:
       "Antes disso, o seu dispositivo substitui os nomes de quem escreve na conversa, números de telefone, e-mails e links. Outros nomes nas mensagens permanecem.",
     stored: "Não guardamos a sua conversa e o fornecedor não treina com ela.",

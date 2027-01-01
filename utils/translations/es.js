@@ -3409,7 +3409,7 @@ export default {
     asking:
       "Al preguntar se envía texto del chat a la IA (Anthropic u OpenAI).",
     amount:
-      "Normalmente es todo el texto; si el chat es muy largo, son extractos de todo el chat.",
+      "Si el chat es corto, es todo el texto; si es más largo, son extractos de todo el chat.",
     replaced:
       "Antes, tu dispositivo sustituye los nombres de quienes escriben en el chat, los teléfonos, los correos y los enlaces. Otros nombres que aparecen en los mensajes se mantienen.",
     stored: "No guardamos tu chat y el proveedor no entrena con él.",

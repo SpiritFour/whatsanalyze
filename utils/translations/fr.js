@@ -3455,7 +3455,7 @@ export default {
     asking:
       "Poser la question envoie du texte de la conversation à l'IA (Anthropic ou OpenAI).",
     amount:
-      "C'est en général tout le texte ou, pour une très longue conversation, des extraits de l'ensemble.",
+      "Pour une conversation courte, c'est tout le texte ; pour une plus longue, des extraits de l'ensemble.",
     replaced:
       "Avant cela, votre appareil remplace les noms de celles et ceux qui écrivent dans la conversation, les numéros de téléphone, les e-mails et les liens. Les autres noms cités dans les messages restent.",
     stored:

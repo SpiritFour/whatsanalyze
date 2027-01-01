@@ -3375,7 +3375,7 @@ export default {
       "Your file is read on this device. Only if you ask the AI is text from the chat sent.",
     asking: "Asking sends text from the chat to the AI (Anthropic or OpenAI).",
     amount:
-      "Usually that is the whole text, for a very long chat excerpts from all of it.",
+      "For a short chat that is the whole text, for a longer one excerpts from all of it.",
     replaced:
       "Before that, your device replaces the names of everyone writing in it, phone numbers, emails and links. Other names in messages stay in.",
     stored: "We don't store your chat, and the provider doesn't train on it.",

@@ -3431,7 +3431,7 @@ export default {
     asking:
       "Wenn du fragst, geht Text aus dem Chat an die KI (Anthropic oder OpenAI).",
     amount:
-      "Meist ist das der ganze Text, bei sehr langen Chats sind es Auszüge aus dem gesamten Chat.",
+      "Bei einem kurzen Chat ist das der ganze Text, bei einem längeren sind es Auszüge aus dem gesamten Chat.",
     replaced:
       "Vorher ersetzt dein Gerät die Namen aller, die im Chat schreiben, sowie Telefonnummern, E-Mails und Links. Andere Namen in Nachrichten bleiben stehen.",
     stored:

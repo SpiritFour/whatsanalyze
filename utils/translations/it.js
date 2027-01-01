@@ -3415,7 +3415,7 @@ export default {
     asking:
       "Se fai la domanda, il testo della chat viene inviato all'IA (Anthropic o OpenAI).",
     amount:
-      "Di solito è tutto il testo; se la chat è molto lunga, sono estratti dall'intera chat.",
+      "Se la chat è breve, è tutto il testo; se è più lunga, sono estratti dall'intera chat.",
     replaced:
       "Prima, il tuo dispositivo sostituisce i nomi di chi scrive nella chat, i numeri di telefono, le e-mail e i link. Gli altri nomi nei messaggi restano.",
     stored:

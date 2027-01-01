@@ -659,7 +659,7 @@ test.describe("question first", () => {
     await box(page).getByTestId("upload-try-now").click();
     await flow(page).getByTestId("upload-flow-skip").click();
     await expect(flow(page)).toContainText(
-      "Only if you ask the AI is text from the chat sent. Usually that is the whole text",
+      "Only if you ask the AI is text from the chat sent. For a short chat that is the whole text",
     );
     await expect(flow(page)).toContainText("Other names in messages stay in.");
     await expect(flow(page)).not.toContainText("Nothing is uploaded");
