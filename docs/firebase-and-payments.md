@@ -32,7 +32,8 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `stripeWebhook` | writes `subscriptions`, mails the confirmation of a subscription or a PDF, reports purchases to GA4, and handles [refunds](#refunds) and [early fraud warnings](stripe-early-fraud-warnings.md) |
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
-| `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
+| `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team, and refunds and ends a subscription if email and subscription id name one bought at most 14 days ago (see [Consent and withdrawal](#consent-and-withdrawal)) |
+| `confirmWithdrawal` | the button on `/cancel-confirm`, behind the link in the mail about a withdrawal without an id: does the same |
 | `submitCancellation` | takes the form on `/cancel`, mails a confirmation, and ends the subscription with its paid period if email and subscription id name one; otherwise it leaves Stripe alone and mails the team (see [Cancelling](#cancelling)) |
 | `confirmCancellation` | the button on `/cancel-confirm`, behind the link in that mail: ends the one subscription the address has (see [Cancelling](#cancelling)) |
 | `deleteExpiredWithdrawals` | every night, deletes the withdrawals and cancellations whose `expireAt` is over, with their mails, and the tester answers |
@@ -57,7 +58,7 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
-| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
+| `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, the subscription a mailed link can refund and until when (`link`), when it was used (`confirmedAt`), whether it was refunded automatically (`refunded`), and when the document is deleted (`expireAt`); no browser can read or write it |
 | `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null until it is known), the subscription a mailed link can end and until when (`link`), when it was used (`confirmedAt`), and when the document is deleted (`expireAt`); no browser can read or write it |
 | `testerFeedback` | `testerFeedback`, `functions/src/tester/` | what testers answered, without their login; the login's own document only gets `feedbackSent`. Deleted after 90 days (`expireAt`); no browser can read or write it, the team reads it in the Firebase console |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `submitCancellation`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
@@ -110,9 +111,40 @@ matter who made it: we in the Dashboard, Link's support under
 - **The confirmation mails** have the withdrawal information
   (`functions/src/legal/withdrawalInfo.ts`), the same text as
   `/impressum/#widerruf`. The PDF's mail also repeats what was agreed to.
-- **`/withdrawal`** is linked from the footer of every page. A withdrawal is
-  answered by a person: find the purchase in Stripe, refund it there, and
-  answer the note in the support mailbox, which goes to the customer.
+- **`/withdrawal`** is linked from the footer of every page. It follows the same
+  rule as [`/cancel`](#cancelling): nothing happens without proof, and the page
+  says the same for every address, after the same wait.
+  - **Email and subscription id match,** it is the first and only payment, and
+    the withdrawal arrived at most 14 days after the purchase: refunded in full
+    at once (`refundWithdrawal.ts`). Access and renewal then end as after any
+    full refund (see [Refunds](#refunds)).
+  - **No id, but one such subscription under the address:** the mail has a link
+    to `/cancel-confirm`, valid for 7 days. Its button (`confirmWithdrawal`)
+    does the same. The 14 days count from when the form arrived, everything
+    else is checked again.
+  - **No id and nothing that fits, or an id that doesn't fit the address:** the
+    mail asks for the id. If nothing was found, it also asks for the address of
+    the purchase.
+  - **Everything else goes to the support mailbox,** with the reason: a PDF, a
+    later withdrawal, a renewal, several subscriptions or an upgrade, a payment
+    that was refunded or disputed before, Managed Payments, or Stripe not
+    answering or refusing.
+  - The 14 days are calendar days in Germany, the day of the purchase not
+    counted. Whether the last day was a Sunday or a holiday is for a person.
+  - Before each refund the team gets a note that it is starting, and then a
+    second one with the result. If only the first arrives, look in Stripe.
+  - The customer's mail says "refunded and ended" only when Stripe reports the
+    refund as succeeded and the subscription has ended.
+  - A refund can't happen twice: one idempotency key per payment, a look at the
+    payment's earlier refunds, and Stripe never returns more than was paid.
+  - A rule under Settings > Approvals in Stripe can hold refunds made with our
+    key. Stripe then answers `approval_required`, and the note says so.
+- **Shared with `/cancel`:** `namedSubscription` and `onlySubscription`
+  (`stripe/verifySubscription.ts`), the link (`mailLink.ts`), the lines that
+  ask for proof (`proofLines`), and the layout with the `Ref:` line (`receipt`).
+  A link of one form doesn't work for the other: kind and id are both signed.
+- **What a person has to know:** find the purchase in Stripe, refund it there,
+  and answer the note in the support mailbox, which goes to the customer.
   - A subscription is refunded in full, whatever was used. That also ends it
     by itself (see [Refunds](#refunds)).
   - For a PDF, `consent` in the checkout's metadata says whether the buyer
@@ -125,7 +157,7 @@ matter who made it: we in the Dashboard, Link's support under
     `deleteExpiredWithdrawals` (`functions/src/withdrawal/retention.ts`) deletes
     by it every night. It is a scheduled function, so there is no TTL policy to
     set up.
-  - Its two `mail` documents hold the same data and go with it, found by their
+  - Its `mail` documents hold the same data and go with it, found by their
     `withdrawal` field. Keep that field when you resend one, and delete them
     too when you delete a withdrawal by hand.
   - The mails in the support mailbox (the note, the answers to the customer)

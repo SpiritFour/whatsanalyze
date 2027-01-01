@@ -1065,6 +1065,14 @@ export default {
     cancelNote:
       "只想停止下一次扣款嗎？那就取消訂閱。在已付費的期間結束前，你仍可繼續使用。",
     infoLink: "閱讀撤銷權說明",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "這份撤銷通知是你送出的嗎？",
+      text: "請確認這份撤銷通知是你本人送出的。確認之後，我們才會退款並終止你的訂閱。如果沒有確認，訂閱會照常繼續。",
+      button: "是的，是我要撤銷",
+      refunded:
+        "我們已退回你支付的全部款項，你的訂閱已結束。確認郵件會寄給你。",
+    },
   },
   cancellation: {
     button: "在此終止合約",

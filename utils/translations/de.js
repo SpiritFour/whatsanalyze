@@ -1166,6 +1166,14 @@ export default {
     cancelNote:
       "Willst du nur die nächste Zahlung stoppen? Dann kündige dein Abo. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
     infoLink: "Widerrufsbelehrung lesen",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "Kommt der Widerruf von dir?",
+      text: "Bitte bestätige, dass der Widerruf von dir kommt. Erst dann erstatten wir dir das Geld und beenden dein Abo. Ohne deine Bestätigung läuft es unverändert weiter.",
+      button: "Ja, ich habe widerrufen",
+      refunded:
+        "Wir haben dir alles erstattet, was du bezahlt hast, und dein Abo ist beendet. Die Bestätigung kommt per E-Mail.",
+    },
   },
   cancellation: {
     button: "Verträge hier kündigen",

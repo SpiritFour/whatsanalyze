@@ -1,7 +1,7 @@
 /**
- * What a withdrawal from /withdrawal sets off: the receipt the customer gets,
- * in the language of the page, and the note to the team. Kept free of
- * Firebase, so it can be tested on its own (test/withdrawal.test.mjs).
+ * What the page /withdrawal and the mails about it share: the declaration in
+ * every language, the time it arrived, and how a receipt looks. The mails are
+ * in withdrawalMessages.ts. Kept free of Firebase.
  */
 
 import { escapeHtml, type MailMessage } from "../mailMessages";
@@ -278,36 +278,58 @@ export function withdrawalDeclaration(
   return copy.declaration.replace("{product}", () => copy.product[purchase]);
 }
 
-/** Receipt for the customer: content, date and time of their withdrawal. */
-export function withdrawalReceipt(w: Withdrawal): MailMessage {
-  const copy = copyFor(w.locale);
-  const time = formatReceived(w.receivedAt, w.locale);
-  const declaration = withdrawalDeclaration(w.purchase, w.locale);
-  // A function as the replacement, or a "$&" in a name would be expanded.
-  const hello = copy.hello.replace("{name}", () => w.name);
-  const received = copy.received.replace("{time}", () => time);
-  const facts: [string, string][] = [
-    [copy.name, w.name],
-    [copy.email, w.email],
-    ...(w.reference ? [[copy.reference, w.reference] as [string, string]] : []),
-    [copy.time, time],
-  ];
+/**
+ * A mail that confirms what arrived: the lines before, the declaration with
+ * everything it was sent with, and the lines after. Cancellations use it too.
+ * A line that is `link.url` becomes a link.
+ */
+export function receipt({
+  subject,
+  locale,
+  before,
+  declaration,
+  facts,
+  after,
+  reference,
+  link,
+}: {
+  subject: string;
+  locale: string;
+  before: string[];
+  declaration: string;
+  facts: [label: string, value: string][];
+  after: string[];
+  /** Tells support that a reply belongs to it: nobody else knows it. */
+  reference: string;
+  link?: { url: string; label: string };
+}): MailMessage {
+  const { content } = copyFor(locale);
   const e = escapeHtml;
+  const p = (lines: string[]) =>
+    lines
+      .map((l) =>
+        l && l === link?.url
+          ? `<p><a href="${e(l)}">${e(link.label)}</a></p>`
+          : `<p>${e(l)}</p>`,
+      )
+      .join("");
+  const end = [...after, `Ref: ${reference}`, "WhatsAnalyze"];
   return {
-    subject: copy.subject,
-    text:
-      `${hello}\n\n${received}\n\n${copy.content}:\n\n${declaration}\n\n` +
-      facts.map(([label, value]) => `- ${label}: ${value}`).join("\n") +
-      `\n\n${copy.next}\n\n${copy.reply}\n\nWhatsAnalyze`,
+    subject,
+    text: [
+      ...before,
+      `${content}:`,
+      declaration,
+      facts.map(([label, value]) => `- ${label}: ${value}`).join("\n"),
+      ...end,
+    ].join("\n\n"),
     html:
-      `<html><body dir="${w.locale === "he" ? "rtl" : "ltr"}">` +
-      `<p>${e(hello)}</p><p>${e(received)}</p>` +
-      `<h3>${e(copy.content)}</h3><p>${e(declaration)}</p><ul>` +
+      `<html><body dir="${locale === "he" ? "rtl" : "ltr"}">` +
+      `${p(before)}<h3>${e(content)}</h3>${p([declaration])}<ul>` +
       facts
         .map(([label, value]) => `<li>${e(label)}: ${e(value)}</li>`)
         .join("") +
-      `</ul><p>${e(copy.next)}</p><p>${e(copy.reply)}</p>` +
-      `<p>WhatsAnalyze</p></body></html>`,
+      `</ul>${p(end)}</body></html>`,
   };
 }
 
@@ -328,10 +350,7 @@ export function withdrawalExpiry(receivedAt: Date): Date {
   return new Date(`${year + YEARS_KEPT + 1}-01-01T00:00:00+01:00`);
 }
 
-/** Days we have to pay back what is due, from the day the withdrawal arrived. */
-const REFUND_DAYS = 14;
-
-const longDate = (at: Date) =>
+export const longDate = (at: Date) =>
   at.toLocaleDateString("en-GB", {
     dateStyle: "long",
     timeZone: "Europe/Berlin",
@@ -340,34 +359,3 @@ const longDate = (at: Date) =>
 /** The last day a note to the team stays in the support mailbox. */
 export const lastDayKept = (receivedAt: Date) =>
   longDate(new Date(withdrawalExpiry(receivedAt).getTime() - 1));
-
-/**
- * Note to the support inbox. Replying to it writes to the customer. Our code
- * can't delete it there, so it says itself when it has to go.
- */
-export function withdrawalNotice(w: Withdrawal): MailMessage {
-  const deadline = longDate(
-    new Date(w.receivedAt.getTime() + REFUND_DAYS * 24 * 60 * 60 * 1000),
-  );
-  const lines = [
-    `Withdrawal: ${withdrawalDeclaration(w.purchase, "en")}`,
-    `Name: ${w.name}`,
-    `Email: ${w.email}`,
-    `Subscription ID or date: ${w.reference || "not given"}`,
-    `Received: ${formatReceived(w.receivedAt, "en")}`,
-    `Language: ${w.locale}`,
-  ];
-  const refund =
-    w.purchase === "pdf"
-      ? `Find the purchase in Stripe, refund what is due by ${deadline}`
-      : `Find the purchase in Stripe, refund it in full by ${deadline} (that also ends the subscription; keep nothing for the days used)`;
-  const todo =
-    `Nothing was cancelled or refunded automatically. ${refund} and answer the customer (reply to this mail). ` +
-    "The address isn't verified: check that it belongs to the purchase before refunding.";
-  const keep = `Keep this mail and your answers to the customer until ${lastDayKept(w.receivedAt)}, then delete them from the mailbox: that doesn't happen automatically.`;
-  return {
-    subject: `Withdrawal (Widerruf): ${COPY.en.product[w.purchase]}`,
-    text: `${lines.join("\n")}\n\n${todo}\n\n${keep}`,
-    html: `<ul>${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul><p>${escapeHtml(todo)}</p><p>${escapeHtml(keep)}</p>`,
-  };
-}

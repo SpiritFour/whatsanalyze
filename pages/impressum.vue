@@ -1158,7 +1158,22 @@
               Wenn Sie einen Vertrag widerrufen, verarbeiten wir Ihren Namen,
               Ihre E-Mail-Adresse, den betroffenen Kauf, freiwillige Angaben
               dazu sowie Sprache und Zeitpunkt, um den Widerruf zu bestätigen
-              und zu bearbeiten (Art. 6 Abs. 1 lit. b und c DSGVO).
+              und zu bearbeiten (Art. 6 Abs. 1 lit. b und c DSGVO). Dafür ordnen
+              wir ihn Ihrem Abo zu. Passen E-Mail-Adresse und Abo-ID zusammen
+              und liegt der Kauf höchstens 14 Tage zurück, erstatten wir die
+              Zahlung automatisch bei unserem Zahlungsdienstleister Stripe und
+              beenden das Abo.
+            </p>
+            <p>
+              Geben Sie keine Abo-ID an, suchen wir unter Ihrer E-Mail-Adresse
+              nach einem passenden Abo. Finden wir eines, enthält die
+              Eingangsbestätigung einen zeitlich begrenzten Link, mit dem Sie
+              bestätigen, dass der Widerruf von Ihnen kommt. Erst nach einer
+              solchen Bestätigung erstatten wir die Zahlung und beenden das Abo;
+              ohne sie läuft es unverändert weiter. Dafür speichern wir
+              zusätzlich die ID dieses Abos, wie lange der Link gilt, wann Sie
+              ihn genutzt haben und ob wir erstattet haben. Finden wir kein Abo,
+              fragen wir nach der E-Mail-Adresse des Kaufs und der Abo-ID.
             </p>
             <p>
               Wir speichern den Widerruf sechs Jahre ab dem Ende des

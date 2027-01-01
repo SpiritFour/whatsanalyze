@@ -754,6 +754,14 @@ export default {
     cancelNote:
       "Vous voulez seulement éviter le prochain paiement ? Résiliez alors votre abonnement. Vous gardez l'accès jusqu'à la fin de la période payée.",
     infoLink: "Lire les informations sur la rétractation",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "Cette rétractation vient-elle de vous ?",
+      text: "Confirmez que cette rétractation vient bien de vous. Ce n'est qu'ensuite que nous vous rembourserons et mettrons fin à votre abonnement. Sans votre confirmation, il continue sans changement.",
+      button: "Oui, c'est moi qui me suis rétracté",
+      refunded:
+        "Nous vous avons remboursé tout ce que vous avez payé, et votre abonnement est terminé. Vous recevrez la confirmation par e-mail.",
+    },
   },
   cancellation: {
     button: "Résilier vos contrats ici",

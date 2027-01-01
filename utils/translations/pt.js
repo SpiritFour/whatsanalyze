@@ -740,6 +740,14 @@ export default {
     cancelNote:
       "Só quer evitar a próxima cobrança? Então cancele sua assinatura. Você mantém o acesso até o fim do período pago.",
     infoLink: "Ler as informações sobre a retratação",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "Esta retratação é sua?",
+      text: "Confirme que a retratação foi pedida por você. Só então devolvemos seu dinheiro e encerramos sua assinatura. Sem a sua confirmação, ela continua sem alterações.",
+      button: "Sim, fui eu que me retratei",
+      refunded:
+        "Reembolsamos tudo o que você pagou e sua assinatura foi encerrada. A confirmação chega por e-mail.",
+    },
   },
   cancellation: {
     button: "Cancelar contratos aqui",

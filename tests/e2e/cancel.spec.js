@@ -449,3 +449,81 @@ test("the terms name both ways to cancel, the privacy policy the form", async ({
     "sechs Jahre ab dem Ende des Kalenderjahres",
   );
 });
+
+test.describe("the link in the mail about a withdrawal", () => {
+  const TOKEN = `w.w1.${"ab".repeat(32)}`;
+  const card = (page) => page.locator("[data-cancel-confirm]");
+
+  test("asks before it refunds, and says what happened @mobile", async ({
+    page,
+  }) => {
+    for (const [refunded, text] of [
+      [true, "Wir haben dir alles erstattet"],
+      // Something changed, or Stripe holds it: no refund is claimed.
+      [false, "Wir prüfen deinen Kauf"],
+    ]) {
+      const cancelled = await stubCallable(page, "confirmCancellation", {});
+      const sent = await stubCallable(page, "confirmWithdrawal", { refunded });
+      await page.goto(`/de/cancel-confirm/?token=${TOKEN}`);
+      await expect(page.locator("h1")).toHaveText(
+        "Kommt der Widerruf von dir?",
+      );
+      const button = card(page).getByRole("button");
+      await expect(button).toHaveText("Ja, ich habe widerrufen");
+      expect(page.url()).toMatch(/\/de\/cancel-confirm\/$/);
+      expect(sent).toHaveLength(0);
+      await button.click();
+      await expect(card(page)).toContainText(text);
+      await expect(button).toHaveCount(0);
+      expect(sent[0].postDataJSON().data).toEqual({ token: TOKEN });
+      expect(cancelled).toHaveLength(0);
+      await page.unroute("**/confirmWithdrawal");
+    }
+  });
+
+  test("leads back to the withdrawal form when it can't be used", async ({
+    page,
+  }) => {
+    await page.route("**/confirmWithdrawal", (route) =>
+      route.fulfill({
+        status: 400,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-headers": "*",
+        },
+        json: {
+          error: { status: "FAILED_PRECONDITION", message: "expired_link" },
+        },
+      }),
+    );
+    await page.goto(`/cancel-confirm/?token=${TOKEN}`);
+    await card(page).getByRole("button").click();
+    await expect(card(page).getByRole("link")).toHaveAttribute(
+      "href",
+      "/withdrawal/",
+    );
+  });
+
+  test("fits a phone in every language @phone-only @mobile", async ({
+    page,
+  }) => {
+    const buttons = new Set();
+    for (const locale of localeCodes) {
+      const prefix = locale === "en" ? "" : `/${locale}`;
+      await page.goto(`${prefix}/cancel-confirm/?token=${TOKEN}`);
+      await expect(page.locator("main")).not.toContainText(
+        /withdrawal\.\w|[{}]/,
+      );
+      buttons.add(await card(page).getByRole("button").textContent());
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        ),
+        locale,
+      ).toBeLessThanOrEqual(0);
+    }
+    expect(buttons.size).toBe(localeCodes.length);
+  });
+});

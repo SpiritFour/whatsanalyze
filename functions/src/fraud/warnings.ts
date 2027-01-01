@@ -13,7 +13,8 @@ import {
 } from "./outcomes";
 import { fraudSettings, warningPolicy, warningPurchase } from "./policy";
 
-function currentInvoice(purchase: Purchase, data?: DocumentData) {
+/** Is this payment what keeps the stored subscription open? */
+export function currentInvoice(purchase: Purchase, data?: DocumentData) {
   return (
     data?.invoiceId === purchase.source &&
     data.customerId === purchase.customer &&

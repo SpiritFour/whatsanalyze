@@ -5,8 +5,8 @@ import type Stripe from "stripe";
 import { z } from "zod";
 import { db } from "../firebase";
 import { appEntitlementSecret } from "../ai/credentials";
-import { codesMatch, normalizeEmail, opaqueId } from "../app/entitlement";
-import { emailBaseUrl } from "../mail";
+import { normalizeEmail, opaqueId } from "../app/entitlement";
+import { LINK_LIFETIME_MS, confirmUrl, openLink } from "../mailLink";
 import {
   DAY_MS,
   HOUR_MS,
@@ -21,7 +21,8 @@ import { getStripe, stripeSecretKey } from "../stripe/common";
 import {
   findSubscription,
   lookupActiveSubscriptionByEmail,
-  subscriptionsByEmail,
+  namedSubscription,
+  onlySubscription,
 } from "../stripe/verifySubscription";
 import { endWithPeriod } from "../stripe/yearThenMonthly";
 import { line } from "../withdrawal/submitWithdrawal";
@@ -58,8 +59,6 @@ const perEmail = defineInt("CANCELLATIONS_PER_EMAIL", { default: 5 });
 const daily = defineInt("CANCELLATIONS_DAILY_LIMIT", { default: 300 });
 
 const MIN_REQUEST_MS = 2_000;
-/** How long the link in the mail works, at most. */
-const LINK_LIFETIME_MS = 7 * DAY_MS;
 
 /** Firebase's callable SDK sends an omitted field as null. */
 const optional = <T extends z.ZodType<string>>(schema: T) =>
@@ -95,15 +94,10 @@ const endOf = ({ cancel_at, items }: Stripe.Subscription) =>
 /** Ends what was cancelled, if it is clear which subscription that is. */
 async function endInStripe(c: Cancellation): Promise<Ending> {
   if (!c.reference) return findByEmail(c);
-  const ours = await findSubscription(c.email, c.reference);
-  if (!ours)
-    return {
-      why: "ID and email don't name one of our subscriptions",
-      // A PayPal ID can't be found here, and is all the team needs.
-      ask: !/^I-/i.test(c.reference),
-    };
-  if ((ours.plan === "ultra" ? "ultra" : "pro") !== c.contract)
-    return { why: "the ID belongs to the other plan", proven: true };
+  const named = await namedSubscription(c.email, c.reference, c.contract);
+  // A PayPal ID can't be found here, and is all the team needs.
+  if (named.ours === undefined)
+    return { ...named, ask: named.ask && !/^I-/i.test(c.reference) };
   return endWithPaidPeriod(c, c.reference);
 }
 
@@ -112,19 +106,10 @@ async function endInStripe(c: Cancellation): Promise<Ending> {
  * subscription that fits can be ended through a link in the mail to it.
  */
 async function findByEmail(c: Cancellation): Promise<Ending> {
-  const { stored, active } = await subscriptionsByEmail(c.email);
-  if (!stored)
-    return { why: "no ID was given, and no subscription found", ask: true };
-  const fitting = active.filter(({ plan }) => plan === c.contract);
-  if (fitting.length !== 1)
-    return {
-      why: fitting.length
-        ? "no subscription ID was given, and the address has several"
-        : active.length
-          ? "no subscription ID was given, and the address has the other plan"
-          : "no subscription ID was given, and the address has none paid up",
-    };
-  return endWithPaidPeriod(c, fitting[0].subscriptionId, true);
+  const found = await onlySubscription(c.email, c.contract);
+  return found.subscriptionId === undefined
+    ? found
+    : endWithPaidPeriod(c, found.subscriptionId, true);
 }
 
 /**
@@ -166,17 +151,6 @@ async function endWithPaidPeriod(
     };
   return { endsAt: endOf(await endWithPeriod(stripe, subscription)), proven };
 }
-
-/** Proves that a link came from the mail about this one cancellation. */
-const signatureOf = (id: string) =>
-  opaqueId(appEntitlementSecret.value(), "cancellation-link", id);
-
-/**
- * `token` is one of the parameters that config/stale-asset-reload.js takes out
- * of the address before GA4 or Sentry read it.
- */
-const confirmUrl = (id: string, locale: string) =>
-  `${emailBaseUrl.value()}${locale === "en" ? "" : `/${locale}`}/cancel-confirm/?token=${id}.${signatureOf(id)}`;
 
 export const submitCancellation = onCall(
   { cors: true, secrets: [appEntitlementSecret, stripeSecretKey] },
@@ -249,7 +223,7 @@ export const submitCancellation = onCall(
       message: cancellationReceipt(
         cancellation,
         ending,
-        ending.link && confirmUrl(ref.id, cancellation.locale),
+        ending.link && confirmUrl("cancellation", ref.id, cancellation.locale),
         ref.id,
       ),
     });
@@ -298,20 +272,14 @@ const ALREADY_EXISTS = 6;
 export const confirmCancellation = onCall(
   { cors: true, secrets: [appEntitlementSecret, stripeSecretKey] },
   async (request) => {
-    const [id = "", signature = ""] = String(request.data?.token ?? "").split(
-      ".",
-    );
-    // Before anything is read, so guessing costs nothing and learns nothing.
-    if (!id || !codesMatch(signatureOf(id), signature))
-      throw new HttpsError("permission-denied", "invalid_link");
-
-    const ref = db.collection("cancellations").doc(id);
-    const data = (await ref.get()).data();
-    if (data?.endsAt)
-      return { endsAt: data.endsAt.toDate().toISOString() as string };
     const confirmedAt = new Date();
-    if (!data?.link || data.link.until.toDate() <= confirmedAt)
-      throw new HttpsError("failed-precondition", "expired_link");
+    const { id, ref, data } = await openLink(
+      "cancellation",
+      request.data?.token,
+      confirmedAt,
+    );
+    if (data.endsAt)
+      return { endsAt: data.endsAt.toDate().toISOString() as string };
 
     const cancellation = {
       ...data,

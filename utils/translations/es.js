@@ -1156,6 +1156,14 @@ export default {
     cancelNote:
       "¿Solo quieres evitar el próximo cobro? Entonces cancela tu suscripción. Conservas el acceso hasta el final del periodo pagado.",
     infoLink: "Leer la información sobre el desistimiento",
+    // /cancel-confirm, behind the link in the mail about a withdrawal.
+    confirmPage: {
+      title: "¿Este desistimiento es tuyo?",
+      text: "Confirma que el desistimiento es tuyo. Solo entonces te devolveremos el dinero y terminaremos tu suscripción. Sin tu confirmación, continúa sin cambios.",
+      button: "Sí, he desistido yo",
+      refunded:
+        "Te hemos reembolsado todo lo que pagaste y tu suscripción ha terminado. Recibirás la confirmación por correo.",
+    },
   },
   cancellation: {
     button: "Cancelar contratos aquí",
