@@ -335,9 +335,6 @@ test.describe("the link in the confirmation of a cancellation", () => {
     await expect(page.locator("main button")).toHaveCount(1);
     await expect(card(page)).toContainText("Deine Kündigung gilt schon");
     expect(page.url()).toMatch(/\/de\/cancel-confirm\/$/);
-    // A reload still has it, and asks for nothing either.
-    await page.reload();
-    await expect(button).toBeVisible();
     expect(sent).toHaveLength(0);
 
     await button.click();
@@ -352,12 +349,19 @@ test.describe("the link in the confirmation of a cancellation", () => {
     expect(seen).not.toContain(TOKEN);
   });
 
-  test("keeps the token when the language is changed", async ({ page }) => {
+  test("keeps the token after a reload and when the language is changed", async ({
+    page,
+  }) => {
     const sent = await stubCallable(page, "confirmCancellation", {
       endsAt: "2027-01-20T10:00:00.000Z",
     });
     await page.goto(`/cancel-confirm/?token=${TOKEN}`);
-    await expect(card(page).getByRole("button")).toHaveText("Yes, I cancelled");
+    const button = card(page).getByRole("button");
+    await expect(button).toHaveText("Yes, I cancelled");
+    // Not in the @ios test: WebKit calls the requests a reload ends errors.
+    await page.reload();
+    await expect(button).toBeVisible();
+    expect(sent).toHaveLength(0);
     await page.getByLabel("Select language").selectOption("de");
     await card(page)
       .getByRole("button", { name: "Ja, ich habe gekündigt" })
