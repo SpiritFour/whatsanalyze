@@ -1174,11 +1174,8 @@
               außerordentlichen Kündigung den Grund, eine freiwillig angegebene
               Abo-ID sowie Sprache und Zeitpunkt. Damit ordnen wir die Kündigung
               Ihrem Vertrag zu, beenden ihn bei unserem Zahlungsdienstleister
-              Stripe oder, bei einem älteren Abo, PayPal und bestätigen Ihnen
-              die Kündigung (Art. 6 Abs. 1 lit. b und c DSGVO). Bei PayPal
-              speichern wir dafür zusätzlich die Abo-ID und das Ende des
-              bezahlten Zeitraums, bis dieser vorbei ist, damit Sie so lange
-              Zugang haben.
+              Stripe und bestätigen Ihnen die Kündigung (Art. 6 Abs. 1 lit. b
+              und c DSGVO).
             </p>
             <p>
               Geben Sie keine Abo-ID an, suchen wir unter Ihrer E-Mail-Adresse

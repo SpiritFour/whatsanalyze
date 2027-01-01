@@ -1,6 +1,6 @@
 // Run with `npm run build && npm test` in functions/. The part that stores a
 // cancellation needs a Firestore emulator, as in withdrawal.test.mjs. Stripe
-// and PayPal are stand-ins throughout.
+// is a stand-in throughout.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -10,9 +10,6 @@ process.env.APP_ENTITLEMENT_SECRET = "offline-only-".repeat(4);
 process.env.CANCELLATIONS_PER_IP = "50";
 process.env.CANCELLATIONS_PER_EMAIL = "3";
 process.env.CANCELLATIONS_DAILY_LIMIT = "300";
-process.env.PAYPAL_CLIENT_ID = "offline-only";
-process.env.PAYPAL_SECRET = "offline-only";
-process.env.PAYPAL_API_BASE = "https://paypal.example.test";
 
 const require = createRequire(import.meta.url);
 const {
@@ -137,10 +134,9 @@ test("without proof no mail promises an end, and those without an ID ask for it"
           [none, {}],
           [none, { ask: true }],
           [c, { ask: true }],
-          [{ ...c, reference: "I-ABC123" }, { ask: true }],
           [{ ...c, reference: "I-ABC123" }, {}],
         ].map(([data, ending]) => cancellationReceipt(data, ending, "", "r1"));
-        assert.equal(new Set(mails.map(({ text }) => text)).size, 5);
+        assert.equal(new Set(mails.map(({ text }) => text)).size, 4);
         for (const [i, m] of mails.entries()) {
           for (const promise of promises(c)) {
             assert.ok(!m.text.split("\n\n").includes(promise), promise);
@@ -152,16 +148,15 @@ test("without proof no mail promises an end, and those without an ID ask for it"
             assert.ok(body.includes("Ref: r1"), locale);
             assert.doesNotMatch(body, /[{}]|undefined/, locale);
           }
-          // Asked before anything else, and in the subject. An ID we couldn't
-          // look up isn't asked for again, and PayPal's is described as such.
-          const asked = m.text.search(/Subscription Confirmation|[“„«「] ?I-/);
-          const unchecked = i === 4;
-          assert.equal(asked > 0, !unchecked, locale);
-          assert.equal(/sub_[^1]/.test(m.text), i < 3, locale);
+          // Asked before anything else, and in the subject. PayPal's ID isn't
+          // asked for again.
+          const asked = m.text.indexOf("Subscription Confirmation");
+          const paypal = i === 3;
+          assert.equal(asked > 0, !paypal, locale);
           assert.ok(asked < m.text.indexOf(cancellationRecord(c).declaration));
           assert.equal(
             m.subject === cancellationReceipt(c, { endsAt }).subject,
-            unchecked,
+            paypal,
             locale,
           );
         }
@@ -325,7 +320,6 @@ test("without proof the team is told not to end it, and what proof is", () => {
     [cause, { why }],
     [cause, { endsAt }],
     [paypal, { why }],
-    [paypal, { why, ask: true }],
   ]) {
     const { text } = cancellationNotice(data, ending, null, {
       reference: "r1",
@@ -341,20 +335,14 @@ test("without proof the team is told not to end it, and what proof is", () => {
     );
     assert.doesNotMatch(text, /by hand/);
     // What it says about our mail is true.
-    const unchecked = data === paypal && !ending.ask;
-    const asked = !unchecked;
+    const asked = data !== paypal;
     const mail = cancellationReceipt(data, ending).text;
     assert.equal(mail.includes("deine Abo-ID. Lass den Text"), asked);
     assert.equal(text.includes("The customer was asked for"), asked);
     assert.equal(text.includes("so ask for it"), !asked);
     assert.equal(
       text.includes("Look up I-ABC123 in the PayPal account first"),
-      unchecked,
-    );
-    assert.ok(
-      text.includes(
-        `Nothing was changed in ${data === paypal ? "PayPal" : "Stripe"}`,
-      ) || ending.endsAt,
+      data === paypal,
     );
   }
 });
@@ -557,6 +545,7 @@ local(
         "beyond the period",
       ],
       ["another ID", {}, { reference: "sub_other" }, "ID and email don't name"],
+      ["PayPal", {}, { reference: "I-ABC123" }, "ID and email don't name"],
       ["other plan", {}, { contract: "pro" }, "the other plan"],
       ["past due", { status: "past_due" }, {}, 'is "past_due"'],
       ["ended", { status: "canceled" }, {}, 'is "canceled"'],
@@ -575,7 +564,7 @@ local(
         name,
       );
       assert.equal(doc.link, undefined, name);
-      // Without proof it is asked for.
+      // Without proof it is asked for; PayPal's IDs are never here.
       assert.equal(
         doc.confirmation.message.text.includes("Betreff"),
         name === "another ID" || name.startsWith("no ID"),
@@ -622,172 +611,6 @@ local(
     assert.equal(doc.confirmation.replyTo, undefined);
   },
 );
-
-/** A subscription at PayPal, paid until `days` from now. */
-const paypalSubscriber = (t, { days = 20, status = "ACTIVE" } = {}) => {
-  const suffix = `${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
-  const paidUntil = new Date(
-    Math.floor(Date.now() / 1000 + days * 86_400) * 1000,
-  );
-  const s = {
-    id: `I-${suffix.toUpperCase()}`,
-    email: `Pia${suffix}@example.test`,
-    paidUntil,
-    status,
-    cancels: 0,
-    // What a request is answered with instead, by method.
-    fails: {},
-  };
-  t.mock.method(globalThis, "fetch", async (url, { method = "GET" } = {}) => {
-    const { origin, pathname } = new URL(url);
-    assert.equal(origin, "https://paypal.example.test");
-    if (pathname === "/v1/oauth2/token")
-      return Response.json({ access_token: "token" });
-    if (s.fails[method]) return new Response("", { status: s.fails[method] });
-    const [, id, cancel] = pathname.match(/subscriptions\/([^/]+)(\/cancel)?$/);
-    if (id.toUpperCase() !== s.id) return new Response("", { status: 404 });
-    if (!cancel)
-      return Response.json({
-        id: s.id,
-        status: s.status,
-        subscriber: { email_address: s.email },
-        // PayPal leaves the date out once nothing will be charged.
-        billing_info:
-          s.status === "ACTIVE"
-            ? { next_billing_time: paidUntil.toISOString() }
-            : {},
-      });
-    assert.equal(method, "POST");
-    if (s.status !== "ACTIVE") return new Response("", { status: 422 });
-    s.cancels++;
-    s.status = "CANCELLED";
-    return new Response(null, { status: 204 });
-  });
-  return s;
-};
-const paypal = { contract: "pro" };
-const paypalLogin = (id) =>
-  require("../lib/paypal/verifyPaypalSubscription").lookupPaypalSubscription(
-    id,
-  );
-
-local(
-  "a PayPal ID that matches ends it there, and access lasts as paid",
-  async (t) => {
-    const s = paypalSubscriber(t);
-    const email = s.email.toLowerCase();
-    // Twice at once, and again later.
-    const data = { ...paypal, email, reference: s.id.toLowerCase() };
-    await Promise.all([send(data), send(data)]);
-    await send(data);
-    assert.equal(s.cancels, 1);
-    const docs = await stored(email);
-    assert.equal(docs.length, 3);
-    for (const doc of docs) {
-      assert.equal(doc.endsAt.toDate().getTime(), s.paidUntil.getTime());
-      const { text } = doc.confirmation.message;
-      assert.ok(text.includes(endsText(s.paidUntil, "de")));
-      assert.doesNotMatch(text, /PayPal/);
-      assert.equal(doc.notice, undefined);
-    }
-    const login = await paypalLogin(s.id);
-    assert.equal(login.isValid, true);
-    assert.equal(login.expiresAt, s.paidUntil.toISOString());
-
-    // Over once the paid period is.
-    const { db } = require("../lib/firebase");
-    const kept = db.collection("paypalPaidUntil").doc(s.id);
-    await kept.update({ expireAt: new Date(Date.now() - 1000) });
-    assert.equal((await paypalLogin(s.id)).isValid, false);
-    const { deleteExpiredWithdrawals } = require("../lib/withdrawal/retention");
-    await deleteExpiredWithdrawals.run({});
-    assert.equal((await kept.get()).exists, false);
-  },
-);
-
-local("good cause at PayPal: a person still checks the reason", async (t) => {
-  const s = paypalSubscriber(t);
-  const cause = { kind: "good_cause", reason: "Kaputt" };
-  await send({ ...paypal, ...cause, email: s.email, reference: s.id });
-  assert.equal(s.cancels, 1);
-  const [doc] = await stored(s.email);
-  assert.match(doc.notice.message.text, /refund the rest[^.]*in PayPal/);
-  assert.doesNotMatch(doc.notice.message.text, /Stripe|proven/);
-  assert.match(doc.confirmation.message.text, /ob der Vertrag früher/);
-});
-
-local("a PayPal ID that doesn't match ends nothing, and asks", async (t) => {
-  const s = paypalSubscriber(t);
-  const texts = [];
-  for (const [email, reference] of [
-    [`x${s.email}`, s.id],
-    [`y${s.email}`, "I-NOBODYS"],
-    [`z${s.email}`, "I-../wrong"],
-  ]) {
-    await send({ ...paypal, email, reference });
-    const [doc] = await stored(email);
-    assert.equal(doc.endsAt, null);
-    const { text } = doc.confirmation.message;
-    assert.match(text, /nicht gefunden[^]*„I-“[^]*beenden wir nichts/);
-    assert.doesNotMatch(text, /Betreff|Wir prüfen zuerst/);
-    assert.match(doc.notice.message.text, /Do not end it until/);
-    assert.ok(doc.notice.message.text.includes("The customer was asked for"));
-    texts.push(
-      [email, reference, doc.id].reduce(
-        (all, own) => all.replaceAll(own, ""),
-        text,
-      ),
-    );
-  }
-  // Nobody learns that the ID exists under another address.
-  const sameTime = (text) => text.replace(/\d\d:\d\d(:\d\d)?/g, "");
-  assert.equal(new Set(texts.map(sameTime)).size, 1);
-  assert.equal(s.cancels, 0);
-});
-
-local("what isn't clear at PayPal is left to a person", async (t) => {
-  const later = berlinDay(new Date(Date.now() + 40 * 86_400_000));
-  for (const [setup, change, why] of [
-    [{}, { contract: "ultra" }, "the other plan"],
-    [{}, { endDate: later }, "beyond the period"],
-    [{ status: "SUSPENDED" }, {}, 'is "SUSPENDED"'],
-    // By the customer, in the PayPal account.
-    [{ status: "CANCELLED" }, {}, 'is "CANCELLED"'],
-    [{ days: -1 }, {}, "until when it is paid"],
-  ]) {
-    const s = paypalSubscriber(t, setup);
-    await send({ ...paypal, email: s.email, reference: s.id, ...change });
-    assert.equal(s.cancels, 0, why);
-    const [doc] = await stored(s.email);
-    assert.equal(doc.endsAt, null, why);
-    assert.ok(doc.notice.message.text.includes(why), why);
-    assert.match(doc.notice.message.text, /in PayPal: .*End it by hand/, why);
-    // Or the next stand-in for `fetch` would outlive the test.
-    t.mock.restoreAll();
-  }
-});
-
-local("PayPal not answering goes to a person", async (t) => {
-  t.mock.method(console, "error", () => {});
-  const s = paypalSubscriber(t);
-  const data = { ...paypal, email: s.email, reference: s.id };
-  s.fails = { GET: 503 };
-  await send(data);
-  const [down] = await stored(s.email);
-  assert.equal(down.endsAt, null);
-  assert.match(down.confirmation.message.text, /Wir prüfen zuerst, ob deine/);
-  assert.match(down.notice.message.text, /PayPal refused or didn't answer/);
-  assert.match(down.notice.message.text, /Look up I-/);
-
-  // It knows the ID, but doesn't let us cancel: access stays as it is.
-  s.fails = { POST: 403 };
-  await send(data);
-  const refused = (await stored(s.email)).find(({ id }) => id !== down.id);
-  assert.equal(refused.endsAt, null);
-  assert.match(refused.notice.message.text, /didn't answer\. End it by hand/);
-  assert.equal(s.status, "ACTIVE");
-  assert.equal((await paypalLogin(s.id)).isValid, true);
-});
 
 /** A queued mail as sendQueuedMail hands it to the mail server. */
 const sentMail = async (t, data) => {

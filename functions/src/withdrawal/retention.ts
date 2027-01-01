@@ -33,17 +33,13 @@ async function deleteExpired(collection: string, field: string) {
   logger.info("Expired documents deleted", { collection, deleted });
 }
 
-/**
- * Every day: withdrawals, cancellations, tester answers and the paid periods of
- * cancelled PayPal subscriptions that are over.
- */
+/** Every day: withdrawals, cancellations and tester answers that are over. */
 export const deleteExpiredWithdrawals = onSchedule(
   { schedule: "every day 03:37", timeZone: "Europe/Berlin" },
   async () => {
     await deleteExpired("withdrawals", "withdrawal");
     await deleteExpired("cancellations", "cancellation");
-    // These have no mails.
+    // Has no mails.
     await deleteExpired("testerFeedback", "testerFeedback");
-    await deleteExpired("paypalPaidUntil", "paypalPaidUntil");
   },
 );
