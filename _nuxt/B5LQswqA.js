@@ -1,0 +1,1 @@
+import{W as e,h as t}from"./CfdpfdXy.js";import{t as n}from"./CQUkb32g.js";var r={};function i(n,r){return e(),t(`hr`)}var a=Object.assign(n(r,[[`render`,i]]),{__name:`ProseHr`});export{a as default};

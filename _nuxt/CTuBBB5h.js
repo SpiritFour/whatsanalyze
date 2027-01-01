@@ -1,0 +1,1 @@
+import{J as e,W as t,h as n}from"./CfdpfdXy.js";import{t as r}from"./CQUkb32g.js";var i={};function a(r,i){return t(),n(`table`,null,[e(r.$slots,`default`)])}var o=Object.assign(r(i,[[`render`,a]]),{__name:`ProseTable`});export{o as default};
