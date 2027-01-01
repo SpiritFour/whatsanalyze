@@ -750,6 +750,8 @@ const daily = computed(
 );
 const note = computed(() => {
   if (props.sample) return t("toolsAi.coachNoteSample");
+  // Nothing can be sent: the nudge above says when again.
+  if (waits.value) return "";
   if (props.mode !== "cloud") return t("toolsAi.coachNoteLocal");
   let cloud = !props.free
     ? t("toolsAi.coachNoteCloud")
@@ -761,12 +763,10 @@ const note = computed(() => {
       playsLeft.value === null
         ? t("toolsAi.coachNotePlay")
         : t("toolsAi.coachNotePlayLeft", { n: playsLeft.value });
-  }
-  // With none free now the nudge above says so.
-  else if (daily.value) cloud = nudge.value ? "" : questionFirst.askNote.value;
+  } else if (daily.value) cloud = questionFirst.askNote.value;
   // Said before a question goes: earlier findings are sent along with it.
   return props.known?.length
-    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`.trim()
+    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`
     : cloud;
 });
 
