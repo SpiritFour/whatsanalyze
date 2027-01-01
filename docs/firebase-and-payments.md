@@ -158,8 +158,8 @@ linked from the footer of every page, which needs no login.
   - Instead of the tap, the customer can send the form again with the id, which
     ends it at once, or reply to the mail. A person reads the replies. One is
     proof only if it comes from the address the mail went to and quotes the mail
-    or its `Ref:` (the cancellation's id, which only the mail and the team's
-    note have), as a sender address alone can be faked.
+    or its `Ref:` (the cancellation's id, which only the mails to the customer
+    and to the team have), as a sender address alone can be faked.
   - Opening the page does nothing, as mail scanners open links. An expired or
     incomplete link leads back to the form, which sends a new one.
   - The token is the cancellation's id, signed with `APP_ENTITLEMENT_SECRET`.
@@ -170,11 +170,15 @@ linked from the footer of every page, which needs no login.
   - The customer then gets the confirmation again, with the end date, and the
     team a second note, "Confirmed: …".
   - A subscription that ends already needs no link: the mail has its end date.
-- **Nothing found,** because nothing is stored under the address or the id
-  doesn't fit it: the confirmation asks for the email address of the purchase
-  and the id, and says where the id is. The answer goes to the support mailbox.
-  An `I-...` id isn't asked for again: it is PayPal's, and can't be looked up
-  here.
+- **No proof and no link:** the confirmation asks for the id, says where it is
+  and that nothing ends before the customer has confirmed. It promises no end
+  and no date. If nothing was found, because nothing is stored under the address
+  or the id doesn't fit it, it also asks for the email address of the purchase.
+  The answer goes to the support mailbox. An `I-...` id isn't asked for again:
+  it is PayPal's, and can't be looked up here, so the mail says a person checks
+  it first.
+- **Every mail of the form has the `Ref:` line,** to the customer and to the
+  team, so that a reply can be matched to its cancellation.
 - **Everything else goes to the support mailbox** and a person ends it: several
   subscriptions of that plan, only the other plan, a later date, one that isn't
   paid up, an old PayPal subscription, one from the iOS app, or Stripe not

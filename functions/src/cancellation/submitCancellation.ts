@@ -30,6 +30,7 @@ import {
   CANCELLATION_LANGUAGES,
   CONTRACTS,
   KINDS,
+  asksForId,
   berlinDay,
   cancellationNotice,
   cancellationReceipt,
@@ -43,8 +44,9 @@ import {
  * and subscription ID name one active subscription, ends that with the paid
  * period. Without an ID, but with one subscription that fits, the mail has a
  * link, and nothing ends unless the customer confirms there
- * (confirmCancellation). Without any it asks for the ID. In both cases, as in
- * every other, the team is told, and nothing changes in Stripe.
+ * (confirmCancellation). Otherwise it asks for the ID and promises no end. In
+ * both cases, as in every other, the team is told, and nothing changes in
+ * Stripe.
  *
  * The answer is the same either way, after the same wait, so the page can't
  * tell anyone whether an address has a subscription. Only the mail to that
@@ -272,7 +274,11 @@ export const submitCancellation = onCall(
       contract,
       kind,
       byHand: ending.why ?? false,
-      mailed: ending.link ? "link" : ending.ask ? "question" : undefined,
+      mailed: ending.link
+        ? "link"
+        : asksForId(cancellation, ending)
+          ? "question"
+          : undefined,
     });
 
     await sleep(Math.max(0, answerAt - Date.now()));
@@ -339,13 +345,16 @@ export const confirmCancellation = onCall(
     batch.create(mail.doc(`cancellation_${id}_confirmed`), {
       cancellation: id,
       to: cancellation.email,
-      message: cancellationReceipt(cancellation, ending),
+      message: cancellationReceipt(cancellation, ending, "", id),
     });
     batch.create(mail.doc(`cancellation_${id}_confirmed_team`), {
       cancellation: id,
       to: SUPPORT,
       replyTo: cancellation.email,
-      message: cancellationNotice(cancellation, ending, null, { confirmedAt }),
+      message: cancellationNotice(cancellation, ending, null, {
+        confirmedAt,
+        reference: id,
+      }),
     });
     await batch.commit().catch((error) => {
       // Tapped twice at once: the other one wrote it all.

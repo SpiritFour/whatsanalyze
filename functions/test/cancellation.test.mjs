@@ -95,10 +95,13 @@ test("the confirmation has the content, the time and the end in every language",
   assert.equal(subjects.size, CANCELLATION_LANGUAGES.length);
 });
 
-test("without a match the mail promises the date and says how Apple and PayPal end", () => {
+test("with a matching ID the mail promises the date and says how Apple and PayPal end", () => {
   for (const locale of CANCELLATION_LANGUAGES) {
     for (const endDate of ["", "2027-06-30"]) {
-      const m = cancellationReceipt({ ...cancellation, locale, endDate });
+      const m = cancellationReceipt(
+        { ...cancellation, locale, endDate },
+        { proven: true },
+      );
       for (const body of [m.text, m.html]) {
         assert.ok(
           body.includes("https://apps.apple.com/account/subscriptions"),
@@ -107,6 +110,90 @@ test("without a match the mail promises the date and says how Apple and PayPal e
         assert.doesNotMatch(body, /[{}]|undefined/, locale);
         const wanted = inWords(new Date("2027-06-30T12:00:00Z"), locale);
         assert.equal(body.includes(wanted), Boolean(endDate), locale);
+      }
+    }
+  }
+});
+
+test("without proof no mail promises an end, and those without an ID ask for it", () => {
+  // What a mail with a matching ID says, sentence by sentence.
+  const paragraphs = (...args) =>
+    cancellationReceipt(...args).text.split("\n\n");
+  const promises = (c) =>
+    paragraphs(c, { proven: true })
+      .filter((l) => !paragraphs(c, { endsAt }).includes(l))
+      .filter((l) => !l.includes("apps.apple.com"));
+  for (const locale of CANCELLATION_LANGUAGES) {
+    for (const endDate of ["", "2027-06-30"]) {
+      for (const kind of KINDS) {
+        const c = { ...cancellation, locale, endDate, kind, reason: "Broken" };
+        // The end, PayPal's payments, and a look at the reason.
+        assert.equal(promises(c).length, kind === "good_cause" ? 3 : 2, locale);
+        const none = { ...c, reference: "" };
+        const mails = [
+          [none, {}],
+          [none, { ask: true }],
+          [c, { ask: true }],
+          [{ ...c, reference: "I-ABC123" }, {}],
+        ].map(([data, ending]) => cancellationReceipt(data, ending, "", "r1"));
+        assert.equal(new Set(mails.map(({ text }) => text)).size, 4);
+        for (const [i, m] of mails.entries()) {
+          for (const promise of promises(c)) {
+            assert.ok(!m.text.split("\n\n").includes(promise), promise);
+          }
+          // The receipt stays: what arrived, and when.
+          for (const body of [m.text, m.html]) {
+            assert.ok(body.includes(cancellationRecord(c).declaration), locale);
+            assert.ok(body.includes(formatReceived(c.receivedAt, locale)));
+            assert.ok(body.includes("Ref: r1"), locale);
+            assert.doesNotMatch(body, /[{}]|undefined/, locale);
+          }
+          // Asked before anything else, and in the subject. PayPal's ID isn't
+          // asked for again.
+          const asked = m.text.indexOf("Subscription Confirmation");
+          const paypal = i === 3;
+          assert.equal(asked > 0, !paypal, locale);
+          assert.ok(asked < m.text.indexOf(cancellationRecord(c).declaration));
+          assert.equal(
+            m.subject === cancellationReceipt(c, { endsAt }).subject,
+            paypal,
+            locale,
+          );
+        }
+      }
+    }
+  }
+
+  // The same in the words of two languages.
+  const text = (locale, ending) =>
+    cancellationReceipt({ ...cancellation, locale, reference: "" }, ending)
+      .text;
+  assert.match(text("de"), /nenn uns deine Abo-ID[^]*erst, wenn du uns so/);
+  assert.match(text("en"), /with your subscription ID[^]*only end your/);
+
+  // It ends already, but nobody checks a reason before the proof.
+  const cause = { ...cancellation, reference: "", kind: "good_cause" };
+  const ends = cancellationReceipt(cause, { endsAt }).text;
+  assert.match(ends, /nenn uns deine Abo-ID[^]*endet am 20\. Januar 2027/);
+  assert.match(ends, /Grund prüfen wir, sobald feststeht/);
+  assert.doesNotMatch(ends, /läuft unverändert weiter/);
+});
+
+test("every mail to the customer and to the team has the reference", () => {
+  for (const ending of [
+    { endsAt },
+    { endsAt, proven: true },
+    { why: "x", proven: true },
+    { why: "x" },
+    { why: "x", ask: true },
+    { why: "x", link: { until: endsAt } },
+  ]) {
+    for (const kind of KINDS) {
+      const c = { ...cancellation, kind };
+      const team = cancellationNotice(c, ending, null, { reference: "r1" });
+      for (const m of [cancellationReceipt(c, ending, LINK, "r1"), team]) {
+        assert.match(m.text, /^Ref: r1$/m);
+        assert.match(m.html, /<(p|li)>Ref: r1</);
       }
     }
   }
@@ -128,7 +215,7 @@ test("the mail has the link, or asks for the ID, in every language", () => {
       link.text.indexOf(LINK) <
         link.text.indexOf(cancellationRecord(c).declaration),
     );
-    const ask = cancellationReceipt(c, { ask: true });
+    const ask = cancellationReceipt(c, { ask: true }, "", "r1");
     for (const body of [link.text, link.html]) {
       assert.ok(body.includes(formatReceived(until, locale)), locale);
       // We know it is at Stripe.
@@ -139,7 +226,8 @@ test("the mail has the link, or asks for the ID, in every language", () => {
       assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
     }
     for (const body of [ask.text, ask.html]) {
-      assert.match(body, /Subscription Confirmation - WhatsAnalyze Ultra/);
+      // They may have bought the other plan.
+      assert.match(body, /Subscription Confirmation(?! - )/);
       assert.match(body, /sub_[^1]/, locale);
       assert.match(body, /Apple[^]*PayPal/, locale);
       assert.ok(!body.includes(LINK));
@@ -158,6 +246,8 @@ test("nobody is asked to stay, and the portal isn't mentioned", () => {
   const c = { ...cancellation, locale: "en" };
   const mails = [
     cancellationReceipt(c),
+    cancellationReceipt(c, { proven: true }),
+    cancellationReceipt({ ...c, reference: "" }),
     cancellationReceipt(c, { endsAt }),
     cancellationReceipt(c, { ask: true }),
     cancellationReceipt(c, { link: { until: endsAt } }, LINK),
@@ -231,24 +321,25 @@ test("without proof the team is told not to end it, and what proof is", () => {
     [cause, { endsAt }],
     [paypal, { why }],
   ]) {
-    const { text } = cancellationNotice(data, ending);
+    const { text } = cancellationNotice(data, ending, null, {
+      reference: "r1",
+    });
     // First the proof, then everything that ends or refunds something.
     assert.match(
       text,
-      /Do not end it[^]*until the customer has proven it is them[^]*reply that comes from mia@example\.test and quotes our mail[^]*Once (it|that) is proven:[^]*Answer the customer with the end date/,
+      /Do not end it[^]*until the customer has proven it is them[^]*reply that comes from mia@example\.test and quotes our mail or "Ref: r1"[^]*Once (it|that) is proven:[^]*Answer the customer with the end date/,
     );
     assert.doesNotMatch(
       text.split(/Once (?:it|that) is proven:/)[0],
       /cancel it/,
     );
     assert.doesNotMatch(text, /by hand/);
-    // These mails to the customer have no such line to look for.
-    assert.ok(!text.includes("Ref:"));
-    assert.ok(
-      !cancellationReceipt(data, ending, "", "r1").text.includes("Ref:"),
-    );
-    assert.equal(text.includes("The customer was asked for"), !!ending.ask);
-    assert.equal(text.includes("so ask for it"), !ending.ask);
+    // What it says about our mail is true.
+    const asked = data !== paypal;
+    const mail = cancellationReceipt(data, ending).text;
+    assert.equal(mail.includes("deine Abo-ID. Lass den Text"), asked);
+    assert.equal(text.includes("The customer was asked for"), asked);
+    assert.equal(text.includes("so ask for it"), !asked);
     assert.equal(
       text.includes("Look up I-ABC123 in the PayPal account first"),
       data === paypal,
@@ -397,6 +488,7 @@ local(
     ]) {
       assert.ok(doc.confirmation.message.text.includes(at), at);
     }
+    assert.ok(doc.confirmation.message.text.includes(`\nRef: ${doc.id}\n`));
     // Done by itself, so nobody has to do anything.
     assert.equal(doc.notice, undefined);
 
@@ -472,12 +564,16 @@ local(
         name,
       );
       assert.equal(doc.link, undefined, name);
-      // Only what can't be found is asked for; PayPal's IDs are never here.
+      // Without proof it is asked for; PayPal's IDs are never here.
       assert.equal(
         doc.confirmation.message.text.includes("Betreff"),
-        name === "another ID",
+        name === "another ID" || name.startsWith("no ID"),
         name,
       );
+      // The customer and the team have the same one.
+      for (const { message } of [doc.confirmation, doc.notice]) {
+        assert.match(message.text, new RegExp(`^Ref: ${doc.id}$`, "m"), name);
+      }
       // Only an ID that matches the email is proof.
       const proven = ["other plan", "past due", "ended", "later date"];
       assert.match(
@@ -489,6 +585,11 @@ local(
       assert.equal(doc.notice.replyTo, s.email);
       assert.equal(doc.notice.cancellation, doc.id);
       assert.match(doc.confirmation.message.text, /PayPal/, name);
+      assert.equal(
+        /Dein Vertrag (endet|soll)/.test(doc.confirmation.message.text),
+        proven.includes(name),
+        name,
+      );
       // The customer isn't told whether we found something.
       assert.ok(!doc.confirmation.message.text.includes(why), name);
     }
@@ -601,6 +702,7 @@ local("the link in the mail ends the subscription, once", async (t) => {
   assert.ok(done.confirmedAt);
   for (const mail of [done.endMail, done.endNotice]) {
     assert.equal(mail.cancellation, done.id); // deleted with it
+    assert.ok(mail.message.text.includes(ref));
   }
   assert.equal(done.endMail.to, email);
   // From when it arrived, not from the tap.
@@ -695,6 +797,8 @@ local("no link when several fit, or when it ends already", async (t) => {
   assert.equal(several.link, undefined);
   assert.ok(several.notice.message.text.includes("the address has several"));
   assert.ok(several.notice.message.text.includes("Do not end it until"));
+  assert.match(several.confirmation.message.subject, /^Bitte bestätige/);
+  assert.match(several.confirmation.message.text, /nenn uns deine Abo-ID/);
   // One of each plan: the chosen one is clear.
   await second.update({ plan: "pro" });
   await send({ email: s.email });
