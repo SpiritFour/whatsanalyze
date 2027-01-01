@@ -7,8 +7,8 @@
         names[1]
       }}</strong>
     </div>
-    <ChartCaption :text="caption" :locked="locked" :written="written" />
-    <div v-for="row in rows" :key="row.key" class="board__row">
+    <ChartCaption :text="caption" :written="written" />
+    <div v-for="row in shown.whole" :key="row.key" class="board__row">
       <div class="board__label">
         <b>{{ row.now }}%</b>
         <span>{{ t(`toolsAi.balance_${row.key}`) }}</span>
@@ -24,6 +24,28 @@
         />
       </div>
     </div>
+    <!-- Cut rows hold no real number: nothing to read through the blur -->
+    <div v-for="row in shown.titled" :key="row.key" class="board__row">
+      <div class="board__label">
+        <b class="board__cut" aria-hidden="true">00%</b>
+        <span>{{ t(`toolsAi.balance_${row.key}`) }}</span>
+        <b class="board__cut" aria-hidden="true">00%</b>
+      </div>
+      <div class="board__bar board__bar--cut board__cut" aria-hidden="true" />
+    </div>
+    <div
+      v-for="row in shown.hidden"
+      :key="row.key"
+      class="board__row"
+      aria-hidden="true"
+    >
+      <div class="board__label board__cut">
+        <b>00%</b>
+        <span>Only in full</span>
+        <b>00%</b>
+      </div>
+      <div class="board__bar board__bar--cut board__cut" />
+    </div>
     <p v-if="note" class="board__note">{{ note }}</p>
   </div>
 </template>
@@ -31,6 +53,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { ChartFacts } from "~/utils/ai/report";
+import { tiers } from "~/functions/src/ai/preview";
 import { PERSON_COLORS } from "~/utils/ai/chartFacts";
 import ChartCaption from "~/components/ai/charts/ChartCaption.vue";
 
@@ -39,16 +62,24 @@ const props = defineProps<{
   rows: NonNullable<ChartFacts["balance"]>;
   people: string[];
   caption?: string;
+  /** A free preview: the last rows are cut (preview.ts). */
   locked?: boolean;
   written: Record<string, string>;
 }>();
 const { t, locale } = useI18n();
 
 const names = computed(() => props.people.map((name) => name.split(/\s+/)[0]));
+const shown = computed(() =>
+  props.locked
+    ? tiers(props.rows)
+    : { whole: props.rows, titled: [], hidden: [] },
+);
+/** Of the open rows only: it names them. */
 const note = computed(() => {
-  const whole = props.rows.filter((r) => r.whole);
+  const whole = shown.value.whole.filter((r) => r.whole);
   return [
-    props.rows.some((r) => r.before !== null) && t("toolsAi.balanceNote"),
+    shown.value.whole.some((r) => r.before !== null) &&
+      t("toolsAi.balanceNote"),
     whole.length &&
       t("toolsAi.balanceWhole", {
         rows: new Intl.ListFormat(locale.value, { type: "conjunction" }).format(
@@ -117,6 +148,15 @@ const note = computed(() => {
       border-start-end-radius: 6px;
       border-end-end-radius: 6px;
     }
+  }
+  /* The same for every row, so it says nothing about where the split is. */
+  &__bar--cut {
+    border-radius: 6px;
+    background: linear-gradient(90deg, #21a68d, #818cf8);
+  }
+  &__cut {
+    filter: blur(5px);
+    user-select: none;
   }
   &__before {
     position: absolute;

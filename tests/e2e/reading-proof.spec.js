@@ -199,15 +199,27 @@ test("the preview opens every chart and locks the AI's words @mobile", async ({
       report.locator(".chart-card", { hasText: chart }),
     ).toBeVisible();
   }
-  await expect(report.locator(".board")).toContainText("Asks questions");
+  // The balance chart opens in the same steps; what is cut is in no other
+  // place either.
+  const board = report.locator(".board");
+  await expect(board.locator(".board__row")).toHaveCount(5);
+  await expect(board.locator(".board__bar--cut")).toHaveCount(3);
+  await expect(board).toContainText("Asks questions");
+  await expect(board).not.toContainText("Says sorry");
+  await expect(board).not.toContainText("Laughs");
+  await expect(report).not.toContainText("73%");
   await expect(report.locator(".scales__dot")).toHaveCount(8);
 
-  // The moments say what happened, not where: nothing opens.
+  // The first two moments open their messages, the next one says what
+  // happened, the last two not even that.
   const story = report.locator(".chart-card", { hasText: "Your story so far" });
+  await expect(story.getByRole("button")).toHaveCount(2);
+  await expect(story.getByTestId("story-chat")).toHaveCount(1);
   await expect(story).toContainText("A missed dinner");
-  await expect(story.getByRole("button")).toHaveCount(0);
-  await expect(story.getByTestId("story-chat")).toHaveCount(0);
   await expect(story).not.toContainText("you could have texted");
+  await expect(story.locator("ol > li")).toHaveCount(5);
+  await expect(story).not.toContainText("The trip to Lisbon");
+  await expect(story).not.toContainText("A question still open");
 
   // The answer is whole; its reasons, the quotes and the steps are Pro's.
   await expect(report.locator(".report-answer")).toContainText(
@@ -215,7 +227,6 @@ test("the preview opens every chart and locks the AI's words @mobile", async ({
   );
   await expect(report.getByText("Why: 2 points")).toBeVisible();
   await expect(report.locator(".report-why")).toHaveCount(0);
-  await expect(report.locator(".quote")).toHaveCount(0);
   await expect(report.locator(".report-steps")).toHaveCount(0);
   await expect(
     report.getByText("1 to try · 1 to ask the coach · 1 to watch"),
@@ -225,8 +236,14 @@ test("the preview opens every chart and locks the AI's words @mobile", async ({
   await expect(page.getByTestId("another-chat")).toBeVisible();
   await expect(page.locator("#sample-yours")).toHaveCount(0);
 
-  // Locked cards say what they hold.
+  // The first card of each kind is whole, with its quote.
+  await expect(report.getByText("Messages a week fell from 46")).toBeVisible();
+  await expect(report.getByText("asks for change rather than")).toBeVisible();
+  await expect(report.locator(".quote")).toHaveCount(2);
+  // The next ones say what they hold, the last dynamic nothing.
   await expect(report.getByText("A shared future")).toBeVisible();
+  await expect(report.getByText("follow-through don’t always")).toBeVisible();
+  await expect(report.getByText("Reply times are the clearest")).toHaveCount(0);
   await expect(report.locator(".report-card--locked .person-role")).toHaveText([
     "The connection-seeker",
     "The practical planner",
@@ -419,7 +436,10 @@ test("switching to a saved reading without quotes does not crash the story", asy
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(e.message));
-  await stubCallable(page, "analyzeChatAi", previewAfter);
+  // As kept from before previews opened their first moments.
+  const old = structuredClone(previewAfter);
+  for (const m of old.insights.timeline.moments) m.cite = "";
+  await stubCallable(page, "analyzeChatAi", old);
   await page.goto("/tools/ai-chat-analyzer/");
   await read(page, "Get my free AI preview");
 

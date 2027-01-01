@@ -119,9 +119,14 @@
             @click="show(i, width <= 600)"
           >
             <b :style="{ color: color(m) }">{{ i + 1 }}</b>
-            <span class="story__muted">{{ day(m.date) }}</span>
+            <span class="story__muted" :class="{ story__locked: !m.title }">{{
+              day(m.date)
+            }}</span>
             <span>
-              <strong>{{ m.title }}</strong>
+              <strong v-if="m.title">{{ m.title }}</strong>
+              <strong v-else class="story__locked" aria-hidden="true"
+                >Only in the full report</strong
+              >
               <span
                 v-if="around(m)"
                 class="story__muted story__quote"
@@ -131,7 +136,7 @@
               </span>
               <span
                 v-else-if="locked"
-                class="story__quote story__quote--locked"
+                class="story__quote story__locked"
                 aria-hidden="true"
                 >The message where it happened</span
               >
@@ -171,7 +176,7 @@ const props = defineProps<{
   facts: ReadingFacts;
   charts: ChartFacts;
   around?: AiReport["moments"];
-  /** A free preview: titles only, the rest cut on the server. */
+  /** A free preview: some moments came without message or title (preview.ts). */
   locked?: boolean;
   written: Record<string, string>;
 }>();
@@ -205,7 +210,10 @@ const line = (width: number) =>
   );
 
 const moments = computed(() =>
-  (props.story?.moments ?? []).filter((m) => !isNaN(time(m.date))),
+  (props.story?.moments ?? []).filter(
+    // One without a title is a blurred row, which only a preview has.
+    (m) => !isNaN(time(m.date)) && (m.title || props.locked),
+  ),
 );
 const around = (m: Moment) => (m.cite && props.around?.[m.cite]) || null;
 const quote = (m: Moment) => around(m)!.messages[around(m)!.at];
@@ -372,11 +380,10 @@ function ticks(width: number) {
   }
   &__quote {
     display: block;
-
-    &--locked {
-      filter: blur(5px);
-      user-select: none;
-    }
+  }
+  &__locked {
+    filter: blur(5px);
+    user-select: none;
   }
 }
 </style>

@@ -622,7 +622,7 @@
               :sample="sampleShown?.coach ?? null"
               :initial-kind="coachFirst ? 'reply' : 'ask'"
               :preset="reportAsked?.preset"
-              :topics="locked?.teasers?.topics ?? insights.topics"
+              :topics="[...insights.topics, ...(locked?.teasers?.topics ?? [])]"
               @allowance="allowance = $event"
               @update:me="me = $event"
               @own-chat="chooseOwnChat"

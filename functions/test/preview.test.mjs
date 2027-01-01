@@ -70,25 +70,28 @@ test("toPreview keeps the verdict and what the charts need, and counts the rest"
   assert.equal(insights.answerShort, full.answerShort);
   assert.equal(insights.summary, full.summary);
   assert.equal(insights.vibe, full.vibe);
-  // The story's moments: what happened and when, not which message.
+  // A single moment: what happened and when, not which message.
   assert.deepEqual(insights.timeline.moments, [
     { title: "The lost passport", date: "2026-02-03", tense: true, cite: "" },
   ]);
+  // The first dynamic and topic come whole.
+  assert.deepEqual(insights.dynamics, full.dynamics.slice(0, 1));
+  assert.deepEqual(insights.topics, full.topics.slice(0, 1));
   assert.deepEqual(insights.timeline.periods, [
     { title: "", from: "2026-01-01", to: "2026-02-01" },
   ]);
   assert.equal(locked.people, 2);
-  assert.equal(locked.dynamics, 3);
-  assert.equal(locked.topics, 2);
+  assert.equal(locked.dynamics, 2);
+  assert.equal(locked.topics, 1);
   assert.equal(locked.highlights, 2);
 });
 
 test("toPreview cuts every other word of the AI's on the server", () => {
   const sent = JSON.stringify(toPreview(full));
   for (const cut of [
-    "A starts detail",
-    "Teasing detail",
-    "Trips detail",
+    "Warm detail",
+    "Teasing",
+    "Food detail",
     "B replies fast",
     "Ask B first",
     "Long messages.",
@@ -112,17 +115,46 @@ test("toPreview names the locked cards: titles and how many messages they quote"
     { name: "Person A", role: "Planner", direct: 20, planner: 10 },
     { name: "Person B", role: "Joker", direct: 70, planner: 90 },
   ]);
-  assert.deepEqual(teasers.dynamics.at(-1), { title: "Teasing", quotes: 2 });
-  assert.deepEqual(teasers.topics, [
-    { title: "Trips", quotes: 1 },
-    { title: "Food", quotes: 0 },
-  ]);
+  // Not the last one's: it is locked without a word.
+  assert.deepEqual(teasers.dynamics, [{ title: "Warm", quotes: 1 }]);
+  assert.deepEqual(teasers.topics, [{ title: "Food", quotes: 0 }]);
   assert.deepEqual(teasers.highlights, [1, 2]);
   assert.deepEqual(teasers.why, { points: 2, quotes: 3 });
   assert.equal(teasers.steps, true);
   // A reading without a question, or from before reasons: no "why".
   const plain = toPreview({ ...full, answer: "", answerWhy: [] }).locked;
   assert.equal(plain.teasers.why, null);
+});
+
+test("toPreview opens a list up in steps: whole, title only, nothing", () => {
+  // Per list length: w(hole), t(itle), h(idden).
+  const steps = ["", "t", "wt", "wth", "wwth", "wwthh", "wwtthh"];
+  steps.forEach((expected, n) => {
+    const moments = Array.from({ length: n }, (_, i) => ({
+      title: `Moment ${i}`,
+      cite: `m${i}`,
+      date: "2026-02-03",
+      tense: false,
+    }));
+    const dynamics = moments.map((m) => item(m.title));
+    const { insights, locked } = toPreview({
+      ...full,
+      dynamics,
+      timeline: { periods: [], moments },
+    });
+    const got = insights.timeline.moments.map((m) =>
+      m.cite ? "w" : m.title ? "t" : "h",
+    );
+    assert.equal(got.join(""), expected);
+    // The cards go the same way, and none gets lost.
+    const titled = locked.teasers.dynamics.length;
+    assert.equal(
+      "w".repeat(insights.dynamics.length) +
+        "t".repeat(titled) +
+        "h".repeat(locked.dynamics - titled),
+      expected,
+    );
+  });
 });
 
 test("clientIp takes the hop Google appended, not a spoofed one", () => {
