@@ -776,10 +776,21 @@ export default {
     confirm: "résilier maintenant",
     doneTitle: "Nous avons reçu votre résiliation",
     doneText:
-      "Reçue le {time}. Nous envoyons la confirmation avec la date de fin à {email}.",
+      "Reçue le {time}. Nous envoyons un e-mail à {email}. Lisez-le : il indique quand votre contrat prend fin ou ce dont nous avons encore besoin de votre part.",
     save: "Enregistrer la résiliation",
     error:
       "Cela n'a pas fonctionné. Réessayez ou envoyez votre résiliation par e-mail à {email}. Elle est tout aussi valable.",
+    // /cancel-confirm, behind the link in the mail.
+    confirmPage: {
+      title: "Cette résiliation vient-elle de vous ?",
+      text: "Confirmez que cette résiliation vient bien de vous. Ce n'est qu'ensuite que nous mettrons fin à votre abonnement, avec la période déjà payée. Sans votre confirmation, il continue sans changement.",
+      button: "Oui, c'est moi qui ai résilié",
+      doneTitle: "C'est fait, merci",
+      expired:
+        "Ce lien ne fonctionne plus ou est incomplet. Vous pouvez renvoyer le formulaire : avec votre ID d'abonnement, aucun lien n'est nécessaire ; sans lui, vous en recevrez un nouveau. Ou répondez simplement à notre e-mail.",
+      error:
+        "Cela n'a pas fonctionné : rien n'a encore été résilié. Réessayez ou répondez simplement à notre e-mail.",
+    },
   },
   checkoutConsent: {
     missing: "Veuillez cocher cette case pour continuer.",

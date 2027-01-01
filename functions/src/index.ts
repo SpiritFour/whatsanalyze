@@ -21,7 +21,10 @@ export { verifySubscription } from "./stripe/verifySubscription";
 export { resendSubscriptionId } from "./stripe/resendSubscriptionId";
 
 export { submitWithdrawal } from "./withdrawal/submitWithdrawal";
-export { submitCancellation } from "./cancellation/submitCancellation";
+export {
+  submitCancellation,
+  confirmCancellation,
+} from "./cancellation/submitCancellation";
 export { deleteExpiredWithdrawals } from "./withdrawal/retention";
 export { testerFeedback } from "./tester/testerFeedback";
 

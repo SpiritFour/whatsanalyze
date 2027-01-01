@@ -34,6 +34,7 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `createCustomerPortal` | Stripe's own subscription management |
 | `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
 | `submitCancellation` | takes the form on `/cancel`, mails a confirmation, and ends the subscription with its paid period if email and subscription id name one; otherwise it leaves Stripe alone and mails the team (see [Cancelling](#cancelling)) |
+| `confirmCancellation` | the button on `/cancel-confirm`, behind the link in that mail: ends the one subscription the address has (see [Cancelling](#cancelling)) |
 | `deleteExpiredWithdrawals` | every night, deletes the withdrawals and cancellations whose `expireAt` is over, with their mails, and the tester answers |
 | `testerFeedback` | the form on `/tester-feedback`: says whether a login is a tester's (`tester: true` on its `subscriptions` document, set by hand) and stores one answer per login, until seven days after its end |
 | `verifyPaypalSubscription` | read-only legacy login, see below |
@@ -57,7 +58,7 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
 | `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
-| `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null when that is left to a person) and when the document is deleted (`expireAt`); no browser can read or write it |
+| `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null until it is known), the subscription a mailed link can end and until when (`link`), when it was used (`confirmedAt`), and when the document is deleted (`expireAt`); no browser can read or write it |
 | `testerFeedback` | `testerFeedback`, `functions/src/tester/` | what testers answered, without their login; the login's own document only gets `feedbackSent`. Deleted after 90 days (`expireAt`); no browser can read or write it, the team reads it in the Firebase console |
 | `mail` | `functions/src/mail.ts`, `app/unlock.ts`, `submitWithdrawal`, `submitCancellation`, `wrappedReminders.ts`, the feedback form | outgoing mail, sent by `sendQueuedMail` (`functions/src/sendMail.ts`) as app@whatsanalyze.com through Purelymail; `delivery.state` says how it went |
 | `aiUsage`, `aiUsageGlobal`, `aiUltraModelUsage`, `aiUltraPlayUsage`, `aiPreviewUsage`, `aiFreeCoachUsage`, `aiFreePasteUsage`, `aiAppPreviewUsage`, `aiAppFreeCoachUsage` | `functions/src/ai/analyzeChatAi.ts` | the cloud AI's daily counts; App Store Pro counts as `aiUsage/appstore_<original transaction id>`. `aiUltraPlayUsage` counts the coach's "Play it through" (Ultra only) |
@@ -148,15 +149,43 @@ linked from the footer of every page, which needs no login.
   subscription id name one document in `subscriptions`, the plan is the chosen
   one, the subscription is active, and the date asked for isn't after the paid
   period. A yearly plan's schedule is released first (`endWithPeriod`).
-- **Everything else goes to the support mailbox** and a person ends it: no id, an
-  id that doesn't fit, a later date, an old PayPal subscription, one from the iOS
-  app, or Stripe not answering. The note says why, and which subscription the
-  address has. An answer to it goes to the customer.
+- **No id, but one active subscription of the chosen plan under the address:**
+  the confirmation has a link to `/cancel-confirm`, whose one button
+  (`confirmCancellation`) ends it with the same checks.
+  - **Without proof nothing ends** and the subscription continues, as nobody
+    knows whether the form came from the subscriber. Once confirmed, the
+    cancellation counts from when the form arrived.
+  - Instead of the tap, the customer can send the form again with the id, which
+    ends it at once, or reply to the mail. A person reads the replies. One is
+    proof only if it comes from the address the mail went to and quotes the mail
+    or its `Ref:` (the cancellation's id, which only the mail and the team's
+    note have), as a sender address alone can be faked.
+  - Opening the page does nothing, as mail scanners open links. An expired or
+    incomplete link leads back to the form, which sends a new one.
+  - The token is the cancellation's id, signed with `APP_ENTITLEMENT_SECRET`.
+    It works for 7 days, but not beyond the paid period: a payment after that
+    has to be refunded by a person. Used again, it only says the end date.
+  - It is called `token` because `config/stale-asset-reload.js` takes that out
+    of the address before GA4 or Sentry read it.
+  - The customer then gets the confirmation again, with the end date, and the
+    team a second note, "Confirmed: …".
+  - A subscription that ends already needs no link: the mail has its end date.
+- **Nothing found,** because nothing is stored under the address or the id
+  doesn't fit it: the confirmation asks for the email address of the purchase
+  and the id, and says where the id is. The answer goes to the support mailbox.
+  An `I-...` id isn't asked for again: it is PayPal's, and can't be looked up
+  here.
+- **Everything else goes to the support mailbox** and a person ends it: several
+  subscriptions of that plan, only the other plan, a later date, one that isn't
+  paid up, an old PayPal subscription, one from the iOS app, or Stripe not
+  answering. The team gets its note in the two cases above as well. It says why,
+  and which subscription the address has. An answer to it goes to the customer.
 - **For good cause** the renewal is stopped the same way, and the team gets the
   reason to check whether the contract ends sooner.
 - **The page never says what was found.** The answer is the same for every
-  address. Only the mail to it has the end date, or says how payments through
-  Apple and PayPal end.
+  address, after at least two seconds, so that looking something up in Stripe
+  doesn't show. Only the mail to it has the end date or the link, or says how
+  payments through Apple and PayPal end.
 - **A cancellation is kept like a withdrawal,** six years from the end of the
   calendar year, and deleted with its mails by the same nightly job. They are
   found by their `cancellation` field. The privacy policy says the same
