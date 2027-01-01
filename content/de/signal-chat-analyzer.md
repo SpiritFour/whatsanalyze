@@ -35,7 +35,7 @@ Exportiere mit Medien und öffne eine ZIP-Datei des ganzen Exportordners, um Spr
 
 ## [Privat von Anfang an]{#privacy}
 
-Du nutzt Signal, damit deine Nachrichten dir gehören. WhatsAnalyze ändert daran nichts: Der Export wird in deinem Browser gelesen und nie hochgeladen. Die Statistiken, die PDFs und die KI auf dem Gerät funktionieren, ohne dass deine Nachrichten dein Handy oder deinen Computer verlassen. Nur wenn du die Cloud-KI wählst, wird ein Auszug gesendet, vorher anonymisiert: Namen ersetzt, Telefonnummern, E-Mails und Links entfernt.
+Du nutzt Signal, damit deine Nachrichten dir gehören. WhatsAnalyze ändert daran nichts: Der Export wird in deinem Browser gelesen und nie hochgeladen. Die Statistiken, die PDFs und die KI auf dem Gerät funktionieren, ohne dass deine Nachrichten dein Handy oder deinen Computer verlassen. Nur wenn du die Cloud-KI wählst, wird ein Auszug gesendet, vorher anonymisiert: Namen aller im Chat ersetzt, Telefonnummern, E-Mails und Links entfernt.
 
 ## [Was aus Signal gelesen wird]{#supported}
 

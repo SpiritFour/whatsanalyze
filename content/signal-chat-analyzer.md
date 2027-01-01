@@ -35,7 +35,7 @@ To transcribe voice messages, include media when exporting from Signal and open 
 
 ## [Private by design]{#privacy}
 
-You chose Signal so your messages stay yours. WhatsAnalyze keeps it that way: the export is read in your browser and never uploaded. The statistics, the PDFs and the on-device AI work without your messages leaving your phone or computer. Only if you pick the cloud AI is an excerpt sent, anonymized first: names replaced, phone numbers, emails and links removed.
+You chose Signal so your messages stay yours. WhatsAnalyze keeps it that way: the export is read in your browser and never uploaded. The statistics, the PDFs and the on-device AI work without your messages leaving your phone or computer. Only if you pick the cloud AI is an excerpt sent, anonymized first: names of everyone in the chat replaced, phone numbers, emails and links removed.
 
 ## [What it reads from Signal]{#supported}
 

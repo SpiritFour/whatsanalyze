@@ -95,6 +95,7 @@ import { toRaw } from "vue";
 import { analyticsEcommerce } from "~/composables/useAnalytics";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import { scrollToSettled } from "~/utils/scroll";
+import { dropCheckoutSession, linkLogin } from "~/utils/subscription";
 
 /**
  * Stripe sends a one-time buyer back to the page they paid on. This confirms
@@ -196,16 +197,15 @@ export default {
   },
   methods: {
     async confirmOneTimePayment() {
-      const { payment_success: paymentSuccess, session_id: sessionId } =
-        this.$route.query;
+      const sessionId = linkLogin().session_id;
 
-      if (paymentSuccess !== "true" || !sessionId) return;
+      if (this.$route.query.payment_success !== "true" || !sessionId) return;
 
       // Never leave the ids in the URL: a reload or a shared link would
       // re-run this, and the session id is the proof of payment.
       const query = { ...this.$route.query };
       delete query.payment_success;
-      delete query.session_id;
+      dropCheckoutSession();
       this.$router.replace({ query });
 
       this.delivery = { stage: "confirming" };

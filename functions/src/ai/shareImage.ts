@@ -8,6 +8,7 @@ import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
   appCredentialSecrets,
   INTERNAL_DAILY_LIMIT,
+  notCounted,
   resolveCaller,
 } from "./credentials";
 import {
@@ -208,7 +209,7 @@ export const createShareImage = onCall(
       limit = resolved.internal
         ? INTERNAL_DAILY_LIMIT
         : aiImageDailyLimit.value();
-      internal = resolved.internal;
+      internal = notCounted(resolved);
       plan = resolved.plan;
       const ref = imageRef(resolved.allowanceId);
       const { full, left } = await takeToday([{ ref, limit }]);

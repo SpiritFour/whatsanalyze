@@ -52,6 +52,10 @@ export const useSubscriptionStore = defineStore("subscription", {
     isUltra(state: SubscriptionStoreState): boolean {
       return state.subscription?.plan === "ultra";
     },
+    /** A login we hand out to testers: only their ids start like this. */
+    isTester(state: SubscriptionStoreState): boolean {
+      return !!state.subscription?.subscriptionId?.startsWith("tester-");
+    },
     isSubscriptionValid(state: SubscriptionStoreState): boolean {
       if (!state.subscription?.expiresAt) return false;
       return (
@@ -115,8 +119,6 @@ export const useSubscriptionStore = defineStore("subscription", {
           internal?: boolean;
         };
 
-        // The demo account keeps its device out of the analytics from here on.
-        if (data.isValid && data.internal) setInternalTraffic(true);
         if (data.isValid && data.expiresAt) {
           this.setSubscription({
             email,
@@ -126,6 +128,9 @@ export const useSubscriptionStore = defineStore("subscription", {
             customerId: data.customerId,
             plan: data.plan,
           });
+          // The demo account and testers keep their device out of the
+          // analytics from here on.
+          if (data.internal || this.isTester) setInternalTraffic(true);
         } else {
           this.clearSubscription();
         }

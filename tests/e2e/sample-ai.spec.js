@@ -197,7 +197,7 @@ test("on the sample, each side gets its own reading", async ({ page }) => {
   // Whose worries: asked first, as with any chat.
   await expect(show).toBeDisabled();
   await page
-    .locator(".ask__chips")
+    .locator("#ai-ask .ask__chips")
     .getByRole("button", { name: "Emma" })
     .click();
   await show.click();

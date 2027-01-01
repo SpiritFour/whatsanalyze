@@ -35,7 +35,7 @@
   },
   "footer": {
     "privacyFirst": "Confidentialité avant tout",
-    "privacyFirstDescription": "Tout s’exécute localement dans votre navigateur pour garantir la confidentialité. Si vous créez un lien de partage, seules des données chiffrées sont enregistrées.",
+    "privacyFirstDescription": "Votre conversation est lue localement dans votre navigateur. Des extraits ne sont envoyés que si vous interrogez l’IA dans le cloud. Si vous créez un lien de partage, seules des données chiffrées sont enregistrées.",
     "openSource": "Open Source",
     "openSourceDescription": "Ce projet est open source et tout le code est public sur GitHub. N’hésitez pas à l’exécuter en local pour voir comment il fonctionne.",
     "checkOnGithub": "Voir le code sur GitHub.",
@@ -51,7 +51,7 @@
       "usedBy": "Utilisé par des milliers de personnes.",
       "english": {
         "headline": "Votre chat, raconté comme une histoire",
-        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages ne quittent jamais le navigateur."
+        "descriptionDesktop": "Transformez un export WhatsApp en une story à faire défiler, comme votre propre rétrospective privée de l'année. Devinez qui écrit le plus, découvrez votre âge de texto et qui est l'oiseau de nuit, puis publiez la carte dans votre statut. Tout est calculé sur votre appareil ; vos messages y restent, sauf si vous interrogez l'IA dans le cloud ou partagez votre story."
       }
     },
     "sections": {
@@ -60,7 +60,7 @@
       "privacyFirst": "Confidentialité d’abord",
       "whatIsSubheading": "Un regard plus profond sur vos relations.",
       "whatToExpectSubheading": "Beaucoup.",
-      "privacyFirstSubheading": "Vos chats ne quittent jamais votre appareil."
+      "privacyFirstSubheading": "Votre chat reste sur votre appareil, sauf si vous interrogez l’IA dans le cloud ou le partagez."
     },
     "press": {
       "eyebrow": "Vu dans",
@@ -494,7 +494,7 @@
       "you": "toi",
       "picture": {
         "askTitle": "Une image de votre conversation pour la fin ?",
-        "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI. Gratuit.",
+        "askText": "Une IA lit ta conversation et la dessine en illustration à partager à la fin. Elle ne reçoit que des extraits anonymisés : les noms des participants deviennent « Personne A », les numéros de téléphone et les liens sont retirés. Ils sont envoyés à OpenAI. Gratuit.",
         "yes": "Oui, dessine-la",
         "no": "Non merci",
         "drawing": "Ton image est en train d'être dessinée…",
@@ -850,7 +850,7 @@
       },
       {
         "q": "Est-ce sûr ? Qui peut lire ma discussion ?",
-        "a": "Votre discussion est lue dans votre navigateur et n'est jamais envoyée. Si vous envoyez à quelqu'un le lien de votre story, seule la story est enregistrée, chiffrée, et la clé voyage dans le lien lui-même : seuls ceux qui ont le lien peuvent l'ouvrir."
+        "a": "Votre discussion est lue dans votre navigateur. Des extraits ne sont envoyés que si vous demandez à l'IA dans le cloud son image ou ses cartes. Si vous envoyez à quelqu'un le lien de votre story, seule la story est enregistrée, chiffrée, et la clé voyage dans le lien lui-même : seuls ceux qui ont le lien peuvent l'ouvrir."
       }
     ]
   },

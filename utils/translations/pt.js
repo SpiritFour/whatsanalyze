@@ -3,7 +3,7 @@ export default {
   // localised: /de/ and /fr/ shipped English titles into Google's index.
   seo: {
     aboutDescription:
-      "Quem faz o WhatsAnalyze: um grupo de amigos da universidade que criou um analisador de conversas que mantém sua conversa no seu dispositivo.",
+      "Quem faz o WhatsAnalyze: um grupo de amigos da universidade que criou um analisador de conversas que lê sua conversa no seu dispositivo.",
     homeTitle: "WhatsAnalyze - O analisador de conversas do WhatsApp",
     homeDescription:
       "O analisador de WhatsApp mais popular. Descobre as estatísticas das tuas conversas e exporta o teu chat em PDF sem carregar os teus dados.",
@@ -91,7 +91,7 @@ export default {
     nextEyebrow: "Próximo passo",
     nextTitle: "Abra sua exportação aqui mesmo",
     nextText:
-      "Solte aqui o arquivo .zip ou .txt. Ele é lido no seu navegador, não é enviado para lugar nenhum. Depois escolha o que quer ver.",
+      "Solte aqui o arquivo .zip ou .txt. Ele é lido no seu navegador e fica no seu dispositivo, a menos que você pergunte à IA na nuvem ou compartilhe a conversa. Depois escolha o que quer ver.",
     cardOpen: "Abrir",
     cardContinue: "Continuar com esta conversa",
     cardStatsTitle: "Estatísticas da conversa",
@@ -237,7 +237,7 @@ export default {
       people: "pessoas",
       badge: "Pré-visualização gratuita · primeiras {count} mensagens",
       footer:
-        "Criado no seu navegador com o WhatsAnalyze. A sua conversa nunca foi enviada.",
+        "Criado no seu navegador com o WhatsAnalyze. A sua conversa não foi enviada para isso.",
     },
     outro: {
       title: "Esta foi a pré-visualização",
@@ -260,7 +260,7 @@ export default {
       wrappedText:
         "O seu ano em conversa como uma história para partilhar com quem esteve nela.",
       privacy:
-        "No WhatsAnalyze tudo corre no seu navegador. As suas conversas nunca são enviadas.",
+        "Este PDF foi criado no seu navegador. A sua conversa não foi enviada para isso.",
     },
     design: {
       pro: "Pro",
@@ -636,7 +636,7 @@ export default {
   faqWhatsapp: "FAQs sobre chats do WhatsApp",
   privacyFAQTitle: "Meus dados de chat são realmente privados?",
   privacyFAQContent:
-    "Sim. As estatísticas são calculadas no seu navegador, e a sua conversa fica guardada apenas neste dispositivo para que possa voltar a ela. Nunca é guardada nos nossos servidores. Só duas coisas saem do seu dispositivo, e só se as escolher: a IA na nuvem recebe um excerto anonimizado (nomes substituídos e sem números de telefone, emails nem links), e um link de partilha guarda uma cópia encriptada dos resultados, nunca a conversa. Pode esquecer as conversas guardadas quando quiser e consultar o código aberto no GitHub.",
+    "Sim. As estatísticas são calculadas no seu navegador, e a sua conversa fica guardada apenas neste dispositivo para que possa voltar a ela. Nunca é guardada nos nossos servidores. Só duas coisas saem do seu dispositivo, e só se as escolher: a IA na nuvem recebe um excerto anonimizado (nomes de quem está na conversa substituídos e sem números de telefone, emails nem links), e um link de partilha guarda uma cópia encriptada dos resultados, nunca a conversa. Pode esquecer as conversas guardadas quando quiser e consultar o código aberto no GitHub.",
   howToExport: "Como exportar seu chat do WhatsApp",
   howToExportLong:
     " Todos podem exportar facilmente seu chat ou grupo de chat do WhatsApp. Abra\n o WhatsApp no dispositivo em que você está atualmente logado > Toque no\n chat > Vá para as configurações do chat > Role para baixo e toque em Exportar chat >\n Escolha exportar com ou sem mídia.",
@@ -907,14 +907,14 @@ export default {
   shareLinkTooLarge:
     "Esta análise é grande demais para compartilhar por link. Você ainda pode compartilhar os gráficos como imagens.",
   shareLinkInviteText:
-    "Olha como é a nossa conversa! Analise a sua também — ela nunca sai do seu celular.",
+    "Olha como é a nossa conversa! Analise a sua também — ela é lida direto no seu celular.",
   sharedHighlightsLoading: "Abrindo a análise compartilhada…",
   sharedHighlightsMissing: "Esta análise não está disponível",
   sharedHighlightsErrorText:
     "O link pode estar incompleto ou a análise pode ter sido removida.",
   sharedHighlightsCtaTitle: "Curioso sobre a sua própria conversa?",
   sharedHighlightsCtaText:
-    "Analise direto no navegador. Suas mensagens nunca são enviadas.",
+    "Analise direto no navegador. Suas mensagens ficam no seu dispositivo, a menos que você pergunte à IA na nuvem ou as compartilhe.",
   sharedHighlightsCtaButton: "Analisar minha conversa",
   socialCardOverviewKicker: "Nosso chat",
   socialCardOverviewTitle: "A história toda em números",
@@ -982,17 +982,17 @@ export default {
     headerTools: "Ferramentas",
     seoTitle: "Ferramentas e utilitários para WhatsApp – WhatsAnalyze",
     seoDescription:
-      "Ferramentas individuais, rápidas e 100% privadas para conversas do WhatsApp. De rastreamento de inatividade a contagem de mensagens e tempos de resposta.",
+      "Ferramentas individuais e rápidas para conversas do WhatsApp. De rastreamento de inatividade a contagem de mensagens e tempos de resposta: no navegador, com IA na nuvem opcional.",
     ogTitle: "Ferramentas e utilitários para WhatsApp – WhatsAnalyze",
     ogDescription:
       "Ferramentas focadas para WhatsApp. Veja quem mandou a última mensagem e analise pausas sem envio de dados.",
     heroEyebrow: "Ferramentas e utilitários para WhatsApp",
     heroTitle: "Ferramentas específicas para suas conversas do WhatsApp",
     heroSubtitle:
-      "Utilitários rápidos e focados executados no navegador. Responda a perguntas específicas sobre suas conversas com zero upload para servidores e privacidade total.",
+      "Ferramentas rápidas e focadas que leem sua conversa no navegador. Responda a perguntas específicas sobre suas conversas. Só a IA na nuvem, se você perguntar a ela, recebe trechos.",
     heroCta: "Abrir rastreador de inatividade",
     heroNote:
-      "100% no navegador · Zero envio para servidor · Gratuito e código aberto",
+      "Estatísticas no navegador · IA na nuvem opcional · Gratuito e código aberto",
     heroCardBadge: "Ferramenta ativa",
     heroCardTitle: "Quem enviou a última mensagem?",
     heroCardDesc:
@@ -1036,10 +1036,10 @@ export default {
     sectionPillarsEyebrow: "Privacidade por padrão",
     sectionPillarsTitle: "Por que ferramentas 100% locais são importantes",
     sectionPillarsText:
-      "Suas conversas são confidenciais. Por isso nunca transmitimos seus dados pela rede.",
+      "Suas conversas são confidenciais. Por isso sua conversa fica no seu dispositivo, a menos que você pergunte à IA na nuvem ou a compartilhe.",
     pillar1Title: "100% no navegador e seguro",
     pillar1Text:
-      "Nenhum texto de mensagem, horário ou mídia é enviado a servidores. Todo o cálculo ocorre no seu dispositivo.",
+      "As estatísticas e os PDFs são criados no seu dispositivo. Só se você perguntar à IA na nuvem são enviados trechos da conversa.",
     pillar2Title: "Sem instalação, resultados na hora",
     pillar2Text:
       "Sem cadastro e sem baixar aplicativo. Basta soltar o arquivo exportado para ver as métricas.",
@@ -1094,7 +1094,7 @@ export default {
     wrappedNav: "Wrapped — A conversa como história",
     heroEyebrow: "Analisador de conversas do WhatsApp",
     heroSubtitle:
-      "Veja quem escreve mais, quando e sobre o quê. Sua conversa é lida no seu navegador e nunca é enviada.",
+      "Veja quem escreve mais, quando e sobre o quê. Sua conversa é lida no seu navegador e fica no seu dispositivo, a menos que você pergunte à IA na nuvem ou a compartilhe.",
     resultsEyebrow: "A sua conversa",
     resultsTitle: "A sua análise",
     sampleResultsTitle: "Análise da conversa de exemplo",
@@ -1342,7 +1342,8 @@ export default {
     pickTitle: "Escolha o arquivo da conversa",
     pickText: "O arquivo que você acabou de salvar.",
     stepsAgain: "Ver os passos de novo",
-    privacy: "Lido no seu navegador. Nada é enviado.",
+    privacy:
+      "Lido no seu navegador. Sua conversa fica no seu dispositivo, a menos que você pergunte à IA na nuvem ou a compartilhe.",
     reading: "Lendo {count} mensagens…",
     read: "{count} mensagens lidas",
   },
@@ -1457,7 +1458,7 @@ export default {
     offerNote: "Guardada neste dispositivo · sem novo carregamento",
     panelTitle: "Guardado neste dispositivo",
     panelIntro:
-      "As suas conversas ficam guardadas neste navegador para que possa voltar a elas sem as carregar de novo. Nunca saem deste dispositivo e nunca são guardadas nos nossos servidores.",
+      "As suas conversas ficam guardadas neste navegador para que possa voltar a elas sem as carregar de novo. Ficam neste dispositivo, a menos que pergunte à IA na nuvem ou as partilhe, e nunca são guardadas nos nossos servidores.",
     panelShared:
       "Qualquer pessoa que use este navegador pode abri-las. Num dispositivo partilhado, esqueça-as quando terminar.",
     forgetThis: "Esquecer esta conversa",
@@ -1593,7 +1594,7 @@ export default {
       "Já usou as análises na nuvem de hoje — amanhã há novas.",
     faq6Q: "Devo remover algo antes de usar a IA na nuvem?",
     faq6A:
-      "Nomes, números de telefone, e-mails, links e números de conta (IBAN) são substituídos automaticamente antes de qualquer envio. Mas palavras-passe, PIN e outros segredos escritos numa conversa não podem ser detetados de forma fiável. Se a sua conversa tiver algum, use a IA no dispositivo, ou abra antes «Ver exatamente o que a IA na nuvem receberia» e verifique.",
+      "Os nomes de quem está na conversa, números de telefone, e-mails, links e números de conta (IBAN) são substituídos automaticamente antes de qualquer envio. Outros nomes nas mensagens permanecem. Mas palavras-passe, PIN e outros segredos escritos numa conversa não podem ser detetados de forma fiável. Se a sua conversa tiver algum, use a IA no dispositivo, ou abra antes «Ver exatamente o que a IA na nuvem receberia» e verifique.",
     askTitle: "Torne-o pessoal (opcional)",
     askMeLabel: "Qual deles é você?",
     askLabel: "O que quer saber?",
@@ -1612,7 +1613,7 @@ export default {
     askBackgroundLabel: "O que a IA deveria saber?",
     askBackgroundPlaceholder: "p. ex. Namoramos à distância há dois anos.",
     askBackgroundNote:
-      "O que a conversa não mostra, como a relação entre vocês ou o que aconteceu fora dela. Nomes, números e links são removidos, tal como na conversa.",
+      "O que a conversa não mostra, como a relação entre vocês ou o que aconteceu fora dela. Os nomes de quem está na conversa, números e links são removidos, tal como na conversa.",
     progressKeepOpen: "Mantenha esta página aberta — mudar de app pausa a IA.",
     reportCoverage: "{total} mensagens, {from} – {to} · a IA leu {read}",
     reportCoverageParts:
@@ -1711,7 +1712,7 @@ export default {
       "A prévia lê uma parte desta conversa. A leitura completa lê quatro vezes mais.",
     lockedButton: "Desbloquear o relatório completo",
     cloudConsent:
-      "Nomes, números de telefone, e-mails e links são substituídos antes do envio. Não guardamos a sua conversa e o fornecedor não a usa para treino.",
+      "Os nomes de quem está na conversa, números de telefone, e-mails e links são substituídos antes do envio. Outros nomes nas mensagens permanecem. Não guardamos a sua conversa e o fornecedor não a usa para treino.",
     cloudConsentKnown:
       "O que as leituras anteriores desta conversa encontraram também é enviado, anonimizado da mesma forma. Pode remover qualquer parte em «As suas conversas».",
     builtOn:
@@ -1751,6 +1752,12 @@ export default {
       "O controlador gráfico não conseguiu arrancar a IA local. Reiniciar o navegador pode ajudar; a IA na nuvem funciona de imediato.",
     localUnsupportedStorage:
       "A IA local precisa de cerca de {gb} GB de espaço livre, que este dispositivo não tem neste momento. Liberte espaço ou use a IA na nuvem.",
+    fallbackSends:
+      "A IA local não enviou nada da sua conversa. Se tocar neste botão, mensagens da sua conversa saem do seu dispositivo e vão para a nossa IA na nuvem (Anthropic ou OpenAI).",
+    localRetry: "Tentar novamente neste dispositivo",
+    computerText:
+      "Prefere manter tudo privado? Experimente num portátil ou computador. Terá de abrir aí o WhatsAnalyze e carregar a conversa novamente. Precisa de uma versão recente do Chrome, Edge ou Safari, cerca de 1,5 GB livres e um bom chip gráfico, por isso não funciona em todos os computadores.",
+    computerLink: "Enviar o link para o meu computador",
     fallbackPreview: "Experimentar a pré-visualização grátis na nuvem",
     fallbackCloud: "Analisar na nuvem em alternativa",
     dataUseCloud: "Usar a IA na nuvem em alternativa",
@@ -1847,7 +1854,7 @@ export default {
     coachRead: "Lidas {messages} mensagens de {conversations} conversas",
     coachSeeSent: "ver o que foi enviado",
     coachSentNote:
-      "Sua pergunta e estes trechos foram enviados à OpenAI para respondê-la. Antes, os nomes foram trocados no seu dispositivo; a troca pode deixar passar apelidos ou nomes escritos de outro jeito.",
+      "Sua pergunta e estes trechos foram enviados à OpenAI para respondê-la. Antes, os nomes de quem está na conversa foram trocados no seu dispositivo. Outros nomes permanecem, e a troca pode deixar passar apelidos ou nomes escritos de outro jeito.",
     coachSentQuestion: "Sua pergunta, como foi enviada:",
     coachSentExcerpts: "Trechos escolhidos para esta pergunta:",
     coachSentSample: "A amostra enviada com cada pergunta:",
@@ -1963,7 +1970,7 @@ export default {
       "A sua conversa é lida no seu navegador. Uma IA só vê um resumo curto e anonimizado.",
     how1Title: "Anonimizado no seu dispositivo",
     how1Text:
-      "Antes de qualquer IA ver a sua conversa, os nomes passam a «Person A», «Person B», e números de telefone, e-mails e links são removidos. Os nomes reais só reaparecem no seu ecrã.",
+      "Antes de qualquer IA ver a sua conversa, os nomes de quem está na conversa passam a «Person A», «Person B», e números de telefone, e-mails e links são removidos. Os nomes reais só reaparecem no seu ecrã.",
     how2Title: "Escolhe a IA",
     how2Text:
       "Corra um modelo aberto compacto inteiramente no seu navegador, ou um modelo de topo na nuvem para a análise mais perspicaz.",
@@ -1988,7 +1995,7 @@ export default {
       "Sim. A IA na nuvem dá-lhe uma pré-visualização grátis sem conta: o resumo, a resposta à sua pergunta e um primeiro olhar sobre cada secção. O relatório completo na nuvem faz parte da subscrição do WhatsAnalyze. O modo no seu dispositivo é totalmente grátis e não precisa de conta: um pequeno modelo de IA é transferido uma vez para o seu navegador e analisa a conversa localmente, nos dispositivos que o conseguem executar.",
     faq2Q: "A minha conversa é enviada quando uso a IA?",
     faq2A:
-      "Com a IA no seu dispositivo, nada é enviado. Com a IA na nuvem, só são enviados excertos anonimizados: o seu navegador substitui primeiro os nomes por marcadores e remove números, e-mails e links, e pode ver exatamente o que é enviado antes de começar. Não o guardamos e o nosso fornecedor de IA não o usa para treino.",
+      "Com a IA no seu dispositivo, nada é enviado. Com a IA na nuvem, só são enviados excertos anonimizados: o seu navegador substitui primeiro os nomes de quem está na conversa por marcadores e remove números, e-mails e links, e pode ver exatamente o que é enviado antes de começar. Não o guardamos e o nosso fornecedor de IA não o usa para treino.",
     faq3Q: "Que modelos de IA usam?",
     faq3A:
       "No seu dispositivo: um pequeno modelo aberto que corre no seu navegador através de WebGPU — Qwen 3.5 (2B) em computadores, Llama 3.2 (1B) em telemóveis. Na nuvem: um modelo atual da Anthropic (Claude) ou da OpenAI (GPT), o que der melhores resultados no momento.",
@@ -2000,7 +2007,7 @@ export default {
       "Precisa de WebGPU e de cerca de 1 GB de memória livre para o modelo de IA. iPhones recentes (iOS 26 ou posterior) e a maioria dos telemóveis Android recentes com Chrome conseguem; dispositivos mais antigos não, e fechar outras apps ajuda. A IA na nuvem funciona em todo o lado.",
     faq7Q: "Posso analisar uma conversa do WhatsApp com o ChatGPT?",
     faq7A:
-      "Pode colar ou carregar uma conversa exportada no ChatGPT ou noutro chatbot, mas ele recebe a conversa tal como está: com nomes reais, números de telefone e tudo o resto. O WhatsAnalyze é feito precisamente para isto. O seu navegador substitui nomes, números, e-mails e links antes de qualquer IA ver a conversa, a IA na nuvem lê até cerca de 10 000 mensagens de uma vez e a resposta chega como um relatório sobre o ambiente, o papel de cada pessoa, como interagem e o que se repete. Ou faça tudo no seu dispositivo com a IA local.",
+      "Pode colar ou carregar uma conversa exportada no ChatGPT ou noutro chatbot, mas ele recebe a conversa tal como está: com nomes reais, números de telefone e tudo o resto. O WhatsAnalyze é feito precisamente para isto. O seu navegador substitui os nomes de quem está na conversa, números, e-mails e links antes de qualquer IA ver a conversa, a IA na nuvem lê até cerca de 10 000 mensagens de uma vez e a resposta chega como um relatório sobre o ambiente, o papel de cada pessoa, como interagem e o que se repete. Ou faça tudo no seu dispositivo com a IA local.",
     faq8Q: "Como funciona a análise de conversas com IA?",
     faq8A:
       "Exporte a conversa no WhatsApp («Sem multimédia» chega) e arraste para aqui o ficheiro .zip ou .txt. O seu navegador lê o ficheiro e anonimiza-o. Escolha uma pergunta, por exemplo se a outra pessoa gosta de si ou quem se esforça mais, e onde a IA corre: anonimizada na nuvem, pronta em cerca de 30 segundos, ou no seu próprio dispositivo. A IA lê então a conversa e escreve um relatório: um resumo, o ambiente, o papel de cada pessoa, como interagem, os vossos temas recorrentes e a resposta à sua pergunta.",
@@ -2213,7 +2220,7 @@ export default {
       "Sim. As sete perguntas servem para qualquer conversa: parceiro, melhor amigo, pai ou mãe, irmão ou irmã, e também conversas em grupo.",
     faq4Q: "Minha conversa é enviada?",
     faq4A:
-      "O teu chat fica no teu dispositivo. Para a leitura, só são enviados excertos anonimizados para a IA na nuvem (nomes substituídos; telefones, emails, links e IBAN removidos), e o nosso fornecedor de IA não treina com eles.",
+      "O teu chat fica no teu dispositivo. Para a leitura, só são enviados excertos anonimizados para a IA na nuvem (nomes de quem está na conversa substituídos; telefones, emails, links e IBAN removidos), e o nosso fornecedor de IA não treina com eles.",
     faq5Q: "É grátis?",
     faq5A:
       "Não: a leitura de Ano Novo faz parte do Pro ({price}/mês) e do Ultra. As estatísticas do chat continuam gratuitas, tal como a pré-visualização gratuita para as outras perguntas à IA.",
@@ -2228,7 +2235,7 @@ export default {
       "Os gráficos e os números são calculados no teu navegador. Nada do que leem sai do teu dispositivo.",
     privacy3Title: "Anonimizado para a IA",
     privacy3Text:
-      "Para a leitura, só vão excertos anonimizados para a IA na nuvem: nomes substituídos; telefones, emails, links e IBAN removidos. O fornecedor de IA não treina com eles.",
+      "Para a leitura, só vão excertos anonimizados para a IA na nuvem: nomes de quem está na conversa substituídos; telefones, emails, links e IBAN removidos. O fornecedor de IA não treina com eles.",
   },
   situationSameFight: {
     navLabel: "Sempre a mesma briga?",
@@ -2316,7 +2323,7 @@ export default {
       "As estatísticas e a IA no dispositivo funcionam no seu navegador. Nada do que leem sai do seu dispositivo.",
     privacy3Title: "Anonimizada para a nuvem",
     privacy3Text:
-      "Se você escolher a IA na nuvem, incluindo a prévia grátis, só são enviados trechos anonimizados: nomes substituídos e números de telefone, e-mails, links e IBAN removidos. O provedor de IA não treina com eles.",
+      "Se você escolher a IA na nuvem, incluindo a prévia grátis, só são enviados trechos anonimizados: nomes de quem está na conversa substituídos e números de telefone, e-mails, links e IBAN removidos. O provedor de IA não treina com eles.",
     supportEyebrow: "Quando é mais do que uma discussão",
     supportTitle: "Quando as discussões dão medo",
     supportText:
@@ -2337,7 +2344,7 @@ export default {
       "As estatísticas e a análise com IA no dispositivo são grátis e sem conta, assim como as perguntas de acompanhamento depois de uma análise no dispositivo. Sem assinatura, você também pode testar uma breve prévia grátis na nuvem, com algumas respostas grátis do coach por dia. A análise completa na nuvem e mais respostas na nuvem por dia fazem parte do Pro ({price}/mês).",
     faq5Q: "A minha conversa é enviada?",
     faq5A:
-      "Não para as estatísticas nem para a IA no dispositivo: elas funcionam no seu navegador e nada do que leem sai do seu dispositivo. Por padrão, a conversa fica salva neste navegador para você voltar a ela; você pode escolher não salvar ou apagá-la a qualquer momento. Se escolher a IA na nuvem, só são enviados trechos anonimizados (nomes substituídos; números de telefone, e-mails, links e IBAN removidos), e nosso provedor de IA não treina com eles. Antes de começar, você pode ver exatamente o que seria enviado.",
+      "Não para as estatísticas nem para a IA no dispositivo: elas funcionam no seu navegador e nada do que leem sai do seu dispositivo. Por padrão, a conversa fica salva neste navegador para você voltar a ela; você pode escolher não salvar ou apagá-la a qualquer momento. Se escolher a IA na nuvem, só são enviados trechos anonimizados (nomes de quem está na conversa substituídos; números de telefone, e-mails, links e IBAN removidos), e nosso provedor de IA não treina com eles. Antes de começar, você pode ver exatamente o que seria enviado.",
     faq6Q: "Também funciona com discussões com amigos ou família?",
     faq6A:
       "Sim. Funciona com qualquer conversa do WhatsApp que exporte, seja com o seu parceiro ou parceira, um amigo, os seus pais ou os seus irmãos, e também com grupos. A IA descreve como as pessoas nela falam umas com as outras, sejam quem forem.",
@@ -2525,7 +2532,7 @@ export default {
     row5Them: "Início de sessão por e-mail com um código de 6 dígitos",
     row6Label: "Anonimizada antes da IA",
     row6Us:
-      "Sim: nomes, números, e-mails e links são substituídos no seu dispositivo",
+      "Sim: os nomes de quem está na conversa, números, e-mails e links são substituídos no seu dispositivo",
     row6Them: "Não referido na política de privacidade",
     sourceLead: "Das próprias páginas do What Brandon Thinks, lidas a {date}:",
     safeEyebrow: "Segurança",
@@ -2549,7 +2556,7 @@ export default {
     safeUs1:
       "A sua conversa é lida no seu navegador. As estatísticas e a IA no dispositivo não enviam nada para lado nenhum.",
     safeUs2:
-      "Para a IA na nuvem, o seu navegador transforma primeiro os nomes em «Person A» e «Person B» e remove números, e-mails, links e IBAN. Vê exatamente o que é enviado antes de começar.",
+      "Para a IA na nuvem, o seu navegador transforma primeiro os nomes de quem está na conversa em «Person A» e «Person B» e remove números, e-mails, links e IBAN. Vê exatamente o que é enviado antes de começar.",
     safeUs3:
       "Não guardamos a sua conversa, e o nosso fornecedor de IA (Anthropic ou OpenAI) não treina com ela.",
     safeUs4:
@@ -2592,7 +2599,7 @@ export default {
       "O modelo de IA gratuito é descarregado uma vez e corre no seu navegador. A conversa é lida em memória e nada é enviado.",
     pillar2Title: "Anonimizada para a nuvem",
     pillar2Text:
-      "Se escolher a IA na nuvem, os nomes passam a «Pessoa A» e «Pessoa B» e números de telefone, e-mails e links são removidos antes. Os nomes só são repostos no seu dispositivo.",
+      "Se escolher a IA na nuvem, os nomes de quem está na conversa passam a «Pessoa A» e «Pessoa B» e números de telefone, e-mails e links são removidos antes. Os nomes só são repostos no seu dispositivo.",
     pillar3Title: "Só no seu dispositivo",
     pillar3Text:
       "A sua conversa fica guardada no seu navegador para que possa voltar a ela, nunca nos nossos servidores, e não treinamos modelos com ela. Esqueça-a com um toque quando quiser.",
@@ -2864,7 +2871,7 @@ export default {
       "Por padrão, a sua conversa fica guardada só neste dispositivo, para você voltar sem enviá-la de novo. Toque em “Não guardar” para desfazer isso, ou esqueça-a quando quiser.",
     privacy3Title: "IA do seu jeito",
     privacy3Text:
-      "Com a IA no dispositivo, a sua conversa nunca sai dele. A prévia grátis na nuvem envia só trechos anonimizados (nomes substituídos; telefones, e-mails, links e IBANs removidos), e o provedor de IA não treina com eles.",
+      "Com a IA no dispositivo, a sua conversa nunca sai dele. A prévia grátis na nuvem envia só trechos anonimizados (nomes de quem está na conversa substituídos; telefones, e-mails, links e IBANs removidos), e o provedor de IA não treina com eles.",
     stepsTitle: "Como verificar a sua conversa",
     step1Title: "Exporte a conversa",
     step1Text:
@@ -2888,7 +2895,7 @@ export default {
       "A primeira mensagem da conversa e toda mensagem enviada depois de pelo menos seis horas sem mensagens. O tempo de resposta é a média de quanto cada pessoa leva para responder a outra, contando respostas dentro de um dia.",
     faq4Q: "A minha conversa é enviada para algum lugar?",
     faq4A:
-      "Não para os números: eles são contados no seu navegador. Por padrão, a sua conversa fica guardada só neste dispositivo, e você pode desfazer isso. Se perguntar à IA, com a IA no dispositivo tudo fica no seu dispositivo, e a prévia grátis na nuvem envia só trechos anonimizados (nomes substituídos; telefones, e-mails, links e IBANs removidos). O provedor de IA não treina com eles.",
+      "Não para os números: eles são contados no seu navegador. Por padrão, a sua conversa fica guardada só neste dispositivo, e você pode desfazer isso. Se perguntar à IA, com a IA no dispositivo tudo fica no seu dispositivo, e a prévia grátis na nuvem envia só trechos anonimizados (nomes de quem está na conversa substituídos; telefones, e-mails, links e IBANs removidos). O provedor de IA não treina com eles.",
     faq5Q: "Funciona com amigos, família e grupos?",
     faq5A:
       "Sim, com qualquer conversa do WhatsApp que você possa exportar. Num grupo, cada pessoa tem a sua própria porcentagem de conversas iniciadas e o seu próprio tempo de resposta.",
@@ -3068,7 +3075,7 @@ export default {
       "A IA no dispositivo roda no seu navegador. Sua conversa não sai do seu dispositivo.",
     aiCard2Title: "Ou uma prévia grátis na nuvem",
     aiCard2Text:
-      "Só trechos anonimizados são enviados: os nomes são substituídos e telefones, e-mails, links e números de conta bancária (IBAN) são removidos. O provedor de IA não treina com eles.",
+      "Só trechos anonimizados são enviados: os nomes de quem está na conversa são substituídos e telefones, e-mails, links e números de conta bancária (IBAN) são removidos. O provedor de IA não treina com eles.",
     aiCard3Title: "Lá quando você voltar",
     aiCard3Text:
       "Sua conversa fica guardada neste dispositivo, para você abrir de novo depois sem um novo envio. Escolha “Não guardar” se preferir que não fique.",
@@ -3086,7 +3093,7 @@ export default {
       "Esta página mostra as médias da conversa inteira e quando foram os silêncios mais longos. Para ver como o número de mensagens mudou ao longo do tempo, abra a análise completa: a linha do tempo mostra suas mensagens dia a dia, da primeira à última.",
     faq4Q: "Minha conversa é enviada para algum lugar?",
     faq4A:
-      "Não. Os números desta página são calculados no seu navegador, no seu dispositivo. A conversa fica guardada neste dispositivo para você abrir de novo depois, e você pode escolher não guardá-la ou esquecê-la quando quiser. Só se você escolher a IA na nuvem, incluindo a prévia grátis, são enviados trechos anonimizados: nomes substituídos e telefones, e-mails, links e números de conta bancária (IBAN) removidos. O provedor de IA não treina com eles.",
+      "Não. Os números desta página são calculados no seu navegador, no seu dispositivo. A conversa fica guardada neste dispositivo para você abrir de novo depois, e você pode escolher não guardá-la ou esquecê-la quando quiser. Só se você escolher a IA na nuvem, incluindo a prévia grátis, são enviados trechos anonimizados: nomes de quem está na conversa substituídos e telefones, e-mails, links e números de conta bancária (IBAN) removidos. O provedor de IA não treina com eles.",
     faq5Q: "Devo mostrar esses números para a pessoa?",
     faq5A:
       "Sugerimos começar pelo que você sente. Estatísticas podem soar como acusação, enquanto um simples “Sinto falta das nossas conversas, está tudo bem?” convida a uma resposta sincera.",

@@ -408,9 +408,11 @@
 import { useSubscriptionStore } from "~/stores/subscription";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import {
+  dropCheckoutSession,
   getSubscriptionParams,
   fetchSubscriptionCheckoutUrl,
   goToCheckout,
+  linkLogin,
   onBackFromCheckout,
   warmCheckout,
 } from "~/utils/subscription";
@@ -655,19 +657,17 @@ export default {
     this.stopBackListener = onBackFromCheckout(() => {
       this.isCheckoutLoading = false;
     });
-    this.returningFromCheckout = Boolean(this.$route.query.session_id);
+    const login = linkLogin();
+    this.returningFromCheckout = Boolean(login.session_id);
     this.origin = rememberOrigin(
       this.$route.query.from ||
         window.history.state?.back ||
         sameSiteReferrer(),
     );
 
-    const queryEmail = this.$route.query.email || "";
+    const queryEmail = login.email || "";
     const queryId =
-      this.$route.query.token ||
-      this.$route.query.subscription_id ||
-      this.$route.query.session_id ||
-      "";
+      login.token || login.subscription_id || login.session_id || "";
 
     let fromParams = Boolean(queryEmail || queryId);
     // Back from Stripe, or a subscriber's verify link: not someone being
@@ -690,8 +690,7 @@ export default {
     // bought Ultra is still logged in with Pro.
     if (
       fromParams &&
-      (!this.subscriptionStore.isSubscriptionValid ||
-        this.$route.query.session_id) &&
+      (!this.subscriptionStore.isSubscriptionValid || login.session_id) &&
       this.subscriptionId
     ) {
       await this.autoVerifyFromParams();
@@ -819,21 +818,10 @@ export default {
         this.isCheckoutLoading = false;
       }
     },
-    /**
-     * The session id is the proof of payment for a checkout that just
-     * happened. Leaving it in the URL means a reload or a shared link replays
-     * it, so it goes as soon as it has been read.
-     */
-    dropSessionIdFromUrl() {
-      if (!this.$route.query.session_id) return;
-      const query = { ...this.$route.query };
-      delete query.session_id;
-      this.$router.replace({ query });
-    },
     async autoVerifyFromParams() {
       // If we only have session_id from checkout return, resolve details first
-      const sessionId = this.$route.query.session_id;
-      this.dropSessionIdFromUrl();
+      const sessionId = linkLogin().session_id;
+      dropCheckoutSession();
       if (sessionId && !this.email) {
         try {
           this.loading = true;

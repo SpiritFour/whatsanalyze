@@ -7,6 +7,7 @@ import {
   setFirstLanding,
   setInternalTraffic,
 } from "~/composables/useAnalytics";
+import { useSubscriptionStore } from "~/stores/subscription";
 
 /**
  * Loads GA4 and tags page views and events with the product they belong to
@@ -26,6 +27,8 @@ export default defineNuxtPlugin(() => {
   // `?internal=1` marks this device as ours for good, `?internal=0` undoes it.
   const internal = new URLSearchParams(window.location.search).get("internal");
   setInternalTraffic(internal === null ? undefined : internal === "1");
+  // A tester who logged in here before is never counted, whatever the address.
+  if (useSubscriptionStore().isTester) setInternalTraffic(true);
   setFirstLanding(window.location.pathname);
   setCameViaShare(window.location);
   const initialPath = contentGroupFor(window.location.pathname);

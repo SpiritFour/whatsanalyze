@@ -97,6 +97,32 @@ describe("in the Google app, still reported", () => {
   });
 });
 
+test("a login link's values are redacted everywhere in an event", () => {
+  const link = `${PAGE}?utm_source=mail&token=sub_fake1&email=fake%40example.test`;
+  const scrubbed = scrubEvent({
+    request: { url: link, headers: { Referer: `${PAGE}?session_id=cs_fake1` } },
+    breadcrumbs: [
+      { data: { from: "/subscribe?subscription_id=I-FAKE1", to: "/" } },
+      // Not an address: must survive as valid JSON.
+      { message: 'input[email="x"]' },
+    ],
+    contexts: {
+      trace: {
+        data: {
+          "query.token": "sub_fake1",
+          "query.email": 'fake"@example.test',
+        },
+      },
+    },
+    spans: [{ description: link }],
+  });
+  expect(JSON.stringify(scrubbed)).not.toMatch(/fake|I-FAKE1/i);
+  expect(scrubbed.request.url).toBe(
+    `${PAGE}?utm_source=mail&token=[redacted]&email=[redacted]`,
+  );
+  expect(scrubbed.breadcrumbs[0].data.to).toBe("/");
+});
+
 test("share-link keys are redacted everywhere in an event", () => {
   const secret = "aB3-_xYz0123456789aBcDeFgHiJkLmN";
   const scrubbed = scrubEvent({
