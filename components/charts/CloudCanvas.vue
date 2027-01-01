@@ -6,7 +6,8 @@
 </template>
 
 <script>
-import { blend, layoutCloud } from "~/utils/wordCloud";
+import { inkFor } from "~/utils/chartTheme";
+import { layoutCloud, wordColor } from "~/utils/wordCloud";
 
 /**
  * A word or emoji cloud drawn on a canvas (layout in utils/wordCloud.js).
@@ -25,8 +26,7 @@ export default {
     maxFont: { type: Number, default: 60 },
     fontFamily: { type: String, default: "sans-serif" },
     fontWeight: { type: [String, Number], default: 600 },
-    /** Rare words to frequent ones; null keeps the glyphs' own colours. */
-    colors: { type: Array, default: null },
+    colorWords: Boolean,
     /** Every n-th word stands on end; 0 for none. */
     rotateEvery: { type: Number, default: 0 },
     /** What a screen reader says the picture shows. */
@@ -47,7 +47,7 @@ export default {
   },
   watch: {
     words: "draw",
-    colors: "draw",
+    colorWords: "draw",
   },
   mounted() {
     this.observer = new ResizeObserver(() => this.resize());
@@ -100,13 +100,20 @@ export default {
         rotateEvery: this.rotateEvery,
       });
 
+      const ink = this.colorWords && inkFor(canvas);
+      // The share image puts the canvas on white. Keep a dark card behind
+      // its light lettering when a browser extension recolours the page.
+      if (ink.dark) {
+        ctx.fillStyle = ink.surface;
+        ctx.fillRect(0, 0, this.width, this.height);
+      }
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
       for (const word of placed) {
         ctx.save();
         ctx.font = this.font(word.size);
-        ctx.fillStyle = this.colors
-          ? blend(this.colors[0], this.colors[1], word.weight)
+        ctx.fillStyle = this.colorWords
+          ? wordColor(word.text, ink.dark)
           : "#111b21";
         ctx.translate(word.x + word.w / 2, word.y + word.h / 2);
         if (word.rotated) ctx.rotate(-Math.PI / 2);

@@ -5,7 +5,7 @@
       :min-font="10"
       :max-font="60"
       :font-family="fontFamily"
-      :colors="['#8fd8c8', '#0f6b5a']"
+      color-words
       :rotate-every="5"
       :title="$t('wordCloud')"
     />
@@ -18,9 +18,7 @@ import { Chat } from "~/utils/transformChatData";
 import { chartFontFamily } from "~/utils/chartTheme";
 
 /**
- * The words people use most, sized by how often (CloudCanvas). The more
- * often a word is used, the deeper the teal: the colour repeats what the
- * size already says instead of handing out random hues.
+ * Size shows frequency. Colour helps separate neighbouring words.
  *
  * No stopword prop: the filtering happens in Chat.getAllWords, shared with
  * the word counter tool.
