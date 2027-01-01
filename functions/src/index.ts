@@ -1,9 +1,8 @@
 /**
  * Every Cloud Function the site runs.
  *
- * Stripe sells and renews; PayPal is a single read-only endpoint left over
- * from what was sold before the move, kept only so those customers can still
- * log in. See src/paypal/verifyPaypalSubscription.ts.
+ * Stripe sells and renews; what is left of PayPal is kept only so that the
+ * customers from before the move can still log in and cancel. See src/paypal/verifyPaypalSubscription.ts.
  */
 
 import { setGlobalOptions } from "firebase-functions";

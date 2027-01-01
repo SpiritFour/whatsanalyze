@@ -33,11 +33,11 @@ One codebase, `functions/`, TypeScript, deployed to `us-central1`:
 | `verifySubscription` | the "login": email + subscription id against the mirror |
 | `createCustomerPortal` | Stripe's own subscription management |
 | `submitWithdrawal` | takes the form on `/withdrawal`, mails a receipt to the customer and a note to the team; it cancels and refunds nothing |
-| `submitCancellation` | takes the form on `/cancel`, mails a confirmation, and ends the subscription with its paid period if email and subscription id name one; otherwise it leaves Stripe alone and mails the team (see [Cancelling](#cancelling)) |
+| `submitCancellation` | takes the form on `/cancel`, mails a confirmation, and ends the subscription with its paid period, at Stripe or PayPal, if email and subscription id name one; otherwise it changes nothing there and mails the team (see [Cancelling](#cancelling)) |
 | `confirmCancellation` | the button on `/cancel-confirm`, behind the link in that mail: ends the one subscription the address has (see [Cancelling](#cancelling)) |
-| `deleteExpiredWithdrawals` | every night, deletes the withdrawals and cancellations whose `expireAt` is over, with their mails, and the tester answers |
+| `deleteExpiredWithdrawals` | every night, deletes the withdrawals and cancellations whose `expireAt` is over, with their mails, the tester answers and `paypalPaidUntil` |
 | `testerFeedback` | the form on `/tester-feedback`: says whether a login is a tester's (`tester: true` on its `subscriptions` document, set by hand) and stores one answer per login, until seven days after its end |
-| `verifyPaypalSubscription` | read-only legacy login, see below |
+| `verifyPaypalSubscription` | legacy login, see [PayPal](#paypal) |
 | `analyzeChatAi`, `coachChatAi`, `getAiAllowance` | the cloud AI, for the site and the iOS app (website login, App Store Pro, or the app's web entitlement token) |
 | `requestAppUnlockCode`, `verifyAppUnlockCode`, `refreshAppEntitlement` | the iOS app's "Already Pro on the web?": email code → entitlement token, see `docs/ios-app-pro.md` |
 
@@ -57,6 +57,7 @@ the site. Check the deployed handler before adding webhook subscriptions.
 | `fraudSettings/current` | an administrator | [early warning policy](stripe-early-fraud-warnings.md) for automatic refunds, absent for alerts only |
 | `earlyFraudWarnings`, `warningRefunds` | `stripeWebhook` | private warning decisions and one refund claim per payment |
 | `subscriptions` | `functions/src/stripe/webhook.ts`, keyed by Stripe customer id | the mirror `verifySubscription` and `createCustomerPortal` read |
+| `paypalPaidUntil` | `submitCancellation`, keyed by PayPal subscription id | until when a PayPal subscription cancelled on `/cancel` keeps its access; deleted after that (`expireAt`) |
 | `withdrawals` | `submitWithdrawal`, `functions/src/withdrawal/` | what was withdrawn from, by whom and when it arrived, and when it is deleted (`expireAt`); no browser can read or write it |
 | `cancellations` | `submitCancellation`, `functions/src/cancellation/` | what was cancelled, by whom, when it arrived, when the contract ends (`endsAt`, null until it is known), the subscription a mailed link can end and until when (`link`), when it was used (`confirmedAt`), and when the document is deleted (`expireAt`); no browser can read or write it |
 | `testerFeedback` | `testerFeedback`, `functions/src/tester/` | what testers answered, without their login; the login's own document only gets `feedbackSent`. Deleted after 90 days (`expireAt`); no browser can read or write it, the team reads it in the Firebase console |
@@ -145,10 +146,11 @@ linked from the footer of every page, which needs no login.
   fields § 312k BGB names and nothing else. Don't add a second step, a login, an
   offer to stay, a survey or a link to the portal. Its `plain: true` leaves
   out the site's menus and banners (`layouts/default.vue`).
-- **Stripe changes only when it is clear what to end:** the email and the
-  subscription id name one document in `subscriptions`, the plan is the chosen
-  one, the subscription is active, and the date asked for isn't after the paid
-  period. A yearly plan's schedule is released first (`endWithPeriod`).
+- **Something ends only when it is clear what:** the email and the subscription
+  id name one document in `subscriptions`, or for an `I-...` id one subscription
+  at [PayPal](#paypal), the plan is the chosen one, the subscription is active,
+  and the date asked for isn't after the paid period. A yearly plan's schedule
+  is released first (`endWithPeriod`).
 - **No id, but one active subscription of the chosen plan under the address:**
   the confirmation has a link to `/cancel-confirm`, whose one button
   (`confirmCancellation`) ends it with the same checks.
@@ -174,22 +176,24 @@ linked from the footer of every page, which needs no login.
   and that nothing ends before the customer has confirmed. It promises no end
   and no date. If nothing was found, because nothing is stored under the address
   or the id doesn't fit it, it also asks for the email address of the purchase.
-  The answer goes to the support mailbox. An `I-...` id isn't asked for again:
-  it is PayPal's, and can't be looked up here, so the mail says a person checks
-  it first.
+  For an `I-...` id that is the one of the PayPal account. The mail is the same
+  whether the id doesn't exist or belongs to another address. The answer goes to
+  the support mailbox.
+- **An `I-...` id, but PayPal doesn't answer:** nothing ends, and the mail says
+  that we check first whether the id belongs to the address. A person does.
 - **Every mail of the form has the `Ref:` line,** to the customer and to the
   team, so that a reply can be matched to its cancellation.
 - **Everything else goes to the support mailbox** and a person ends it: several
   subscriptions of that plan, only the other plan, a later date, one that isn't
-  paid up, an old PayPal subscription, one from the iOS app, or Stripe not
-  answering. The team gets its note in the two cases above as well. It says why,
-  and which subscription the address has. An answer to it goes to the customer.
+  paid up, one from the iOS app, or Stripe or PayPal not answering. The team
+  gets its note whenever nothing was ended. It says why, and which subscription
+  the address has. An answer to it goes to the customer.
 - **For good cause** the renewal is stopped the same way, and the team gets the
   reason to check whether the contract ends sooner.
 - **The page never says what was found.** The answer is the same for every
   address, after at least two seconds, so that looking something up in Stripe
-  doesn't show. Only the mail to it has the end date or the link, or says how
-  payments through Apple and PayPal end.
+  or PayPal doesn't show. Only the mail to it has the end date or the link, or
+  says how payments through Apple and PayPal end.
 - **A cancellation is kept like a withdrawal,** six years from the end of the
   calendar year, and deleted with its mails by the same nightly job. They are
   found by their `cancellation` field. The privacy policy says the same
@@ -205,8 +209,15 @@ can be bought through it — the plan, the webhook and the Firestore mirror are
 all deleted — but those customers still log in with a PayPal subscription id
 (`I-...`, which is how `stores/subscription.ts` tells the two apart).
 
-`verifyPaypalSubscription` is what is left: one read of PayPal's own API,
-asking whether the subscription is still `ACTIVE`. It needs no database.
+`functions/src/paypal/` is what is left. The login and the cloud AI ask PayPal's
+own API whether the subscription is still `ACTIVE`, and `submitCancellation`
+cancels there when id and email match, with the same checks as at Stripe.
+
+PayPal has no "at the end of the period": a cancelled subscription is
+`CANCELLED` at once and no longer says until when it was paid. So the end of the
+paid period (`next_billing_time`) is stored in `paypalPaidUntil` first, and the
+login accepts a `CANCELLED` subscription until then. One cancelled in the PayPal
+account, by the customer or by us, has no such date and loses access at once.
 
 When the last of these lapses, delete `functions/src/paypal/`, `verifyPaypal`
 in `stores/subscription.ts`, and the `PAYPAL_*` entries in both env files.

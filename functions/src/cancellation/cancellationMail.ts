@@ -38,6 +38,10 @@ export type Cancellation = {
   receivedAt: Date;
 };
 
+/** Who takes the payments, by the ID: PayPal's start with "I-". */
+export const providerOf = ({ reference }: Pick<Cancellation, "reference">) =>
+  /^I-/i.test(reference) ? "PayPal" : "Stripe";
+
 type Copy = {
   subject: string;
   received: string;
@@ -47,7 +51,7 @@ type Copy = {
   end: string;
   earliest: string;
   via: string;
-  /** Stripe has the end date. */
+  /** Stripe or PayPal has the end date. */
   ends: string;
   /** It hasn't: someone looks it up. */
   endsSoon: string;
@@ -66,11 +70,13 @@ type Copy = {
   /** No subscription found: what to answer, and where the ID is. */
   ask: string;
   askId: string;
+  /** Instead of `askId`, for an ID that is PayPal's. */
+  askPaypalId: string;
   /** No ID given, and no link: ask for it. */
   noId: string;
   /** Goes with both questions: nothing ends before the answer. */
   onlyThen: string;
-  /** An ID we can't look up here, such as PayPal's. */
+  /** An ID we couldn't look up, as PayPal didn't answer. */
   checkId: string;
   /** As `checkReason` and `paypal`, while it isn't clear who wrote. */
   checkReasonLater: string;
@@ -114,6 +120,8 @@ const COPY: Record<string, Copy> = {
     ask: "We couldn't find your subscription with these details. Please reply to this email with the email address you used for the purchase and your subscription ID, and leave the text of this email in your reply.",
     askId:
       "The ID starts with “sub_”. It's in the email you got after the purchase, with the subject “{mail}”.",
+    askPaypalId:
+      "Your ID starts with “I-”, so it belongs to a PayPal subscription. Please check it for typos, and give us the email address your PayPal account had when you bought it.",
     noId: "You didn't give a subscription ID, so we can't tell yet whether this request came from you. Please reply to this email from this address with your subscription ID, and leave the text of this email in your reply. Or send the form again with the ID.",
     onlyThen:
       "We only end your subscription once you've confirmed in this way that the request came from you. Without your confirmation we don't end anything, and your subscription continues unchanged. Once you've confirmed, your cancellation counts from the moment the form reached us.",
@@ -161,6 +169,8 @@ const COPY: Record<string, Copy> = {
     ask: "Mit diesen Angaben haben wir dein Abo nicht gefunden. Antworte bitte auf diese E-Mail und nenn uns die E-Mail-Adresse, mit der du gekauft hast, und deine Abo-ID. Lass den Text dieser E-Mail in der Antwort stehen.",
     askId:
       "Die ID beginnt mit „sub_“. Sie steht in der E-Mail, die du nach dem Kauf bekommen hast, mit dem Betreff „{mail}“.",
+    askPaypalId:
+      "Deine ID beginnt mit „I-“, gehört also zu einem PayPal-Abo. Prüf sie bitte auf Tippfehler und nenn uns die E-Mail-Adresse, die dein PayPal-Konto beim Kauf hatte.",
     noId: "Du hast keine Abo-ID angegeben. Deshalb wissen wir noch nicht, ob die Anfrage wirklich von dir kommt. Antworte bitte von dieser Adresse auf diese E-Mail und nenn uns deine Abo-ID. Lass den Text dieser E-Mail in der Antwort stehen. Oder schick das Formular noch einmal mit der ID ab.",
     onlyThen:
       "Wir beenden dein Abo erst, wenn du uns so bestätigt hast, dass die Anfrage von dir kommt. Ohne deine Bestätigung beenden wir nichts, und dein Abo läuft unverändert weiter. Hast du sie bestätigt, zählt deine Kündigung ab dem Moment, in dem das Formular bei uns eingegangen ist.",
@@ -208,6 +218,8 @@ const COPY: Record<string, Copy> = {
     ask: "No hemos encontrado tu suscripción con estos datos. Responde a este correo con la dirección de correo que usaste para la compra y tu ID de suscripción, y deja el texto de este correo en la respuesta.",
     askId:
       "El ID empieza por «sub_». Está en el correo que recibiste después de la compra, con el asunto «{mail}».",
+    askPaypalId:
+      "Tu ID empieza por «I-», así que corresponde a una suscripción de PayPal. Comprueba que no tenga errores e indícanos la dirección de correo que tenía tu cuenta de PayPal en el momento de la compra.",
     noId: "No indicaste ningún ID de suscripción, así que todavía no sabemos si la solicitud es realmente tuya. Responde a este correo desde esta dirección con tu ID de suscripción y deja el texto de este correo en la respuesta. O vuelve a enviar el formulario con el ID.",
     onlyThen:
       "Solo terminaremos tu suscripción cuando nos hayas confirmado así que la solicitud es tuya. Sin tu confirmación no terminamos nada y tu suscripción continúa sin cambios. Una vez confirmada, tu cancelación contará desde el momento en que recibimos el formulario.",
@@ -255,6 +267,8 @@ const COPY: Record<string, Copy> = {
     ask: "Nous n'avons pas trouvé votre abonnement avec ces informations. Répondez à cet e-mail en indiquant l'adresse e-mail utilisée pour l'achat et votre ID d'abonnement, et laissez le texte de cet e-mail dans la réponse.",
     askId:
       "L'ID commence par « sub_ ». Il figure dans l'e-mail reçu après l'achat, dont l'objet est « {mail} ».",
+    askPaypalId:
+      "Votre ID commence par « I- » : il correspond donc à un abonnement PayPal. Vérifiez qu'il ne contient pas d'erreur et indiquez-nous l'adresse e-mail de votre compte PayPal au moment de l'achat.",
     noId: "Vous n'avez pas indiqué d'ID d'abonnement : nous ne savons donc pas encore si la demande vient bien de vous. Répondez à cet e-mail depuis cette adresse en indiquant votre ID d'abonnement, et laissez le texte de cet e-mail dans la réponse. Ou renvoyez le formulaire avec l'ID.",
     onlyThen:
       "Nous ne mettrons fin à votre abonnement qu'une fois que vous nous aurez ainsi confirmé que la demande vient de vous. Sans votre confirmation, nous ne mettons fin à rien et votre abonnement continue sans changement. Une fois confirmée, votre résiliation compte à partir du moment où nous avons reçu le formulaire.",
@@ -301,6 +315,8 @@ const COPY: Record<string, Copy> = {
     ask: "Não encontramos sua assinatura com esses dados. Responda a este e-mail com o endereço de e-mail usado na compra e o ID da sua assinatura, e mantenha o texto deste e-mail na resposta.",
     askId:
       "O ID começa com “sub_”. Ele está no e-mail que você recebeu depois da compra, com o assunto “{mail}”.",
+    askPaypalId:
+      "Seu ID começa com “I-”, portanto é de uma assinatura do PayPal. Verifique se ele não tem erros e informe o endereço de e-mail que sua conta do PayPal tinha na época da compra.",
     noId: "Você não informou o ID da assinatura, então ainda não sabemos se o pedido foi mesmo seu. Responda a este e-mail a partir deste endereço com o ID da sua assinatura e mantenha o texto deste e-mail na resposta. Ou envie o formulário de novo com o ID.",
     onlyThen:
       "Só encerramos sua assinatura depois que você nos confirmar assim que o pedido foi seu. Sem a sua confirmação, não encerramos nada e sua assinatura continua sem alterações. Depois de confirmado, seu cancelamento conta desde o momento em que recebemos o formulário.",
@@ -347,6 +363,8 @@ const COPY: Record<string, Copy> = {
     ask: "Con questi dati non abbiamo trovato il tuo abbonamento. Rispondi a questa email indicando l'indirizzo email usato per l'acquisto e il tuo ID abbonamento, e lascia il testo di questa email nella risposta.",
     askId:
       "L'ID inizia con “sub_”. Si trova nell'email che hai ricevuto dopo l'acquisto, con oggetto “{mail}”.",
+    askPaypalId:
+      "Il tuo ID inizia con “I-”, quindi appartiene a un abbonamento PayPal. Controlla che non contenga errori e indicaci l'indirizzo email che aveva il tuo conto PayPal al momento dell'acquisto.",
     noId: "Non hai indicato un ID abbonamento, quindi non sappiamo ancora se la richiesta viene davvero da te. Rispondi a questa email da questo indirizzo indicando il tuo ID abbonamento e lascia il testo di questa email nella risposta. Oppure invia di nuovo il modulo con l'ID.",
     onlyThen:
       "Terminiamo il tuo abbonamento solo quando ci avrai confermato in questo modo che la richiesta viene da te. Senza la tua conferma non terminiamo nulla e il tuo abbonamento continua senza modifiche. Una volta confermata, la tua disdetta vale dal momento in cui abbiamo ricevuto il modulo.",
@@ -394,6 +412,8 @@ const COPY: Record<string, Copy> = {
     ask: "ご入力の内容ではサブスクリプションが見つかりませんでした。ご購入時のメールアドレスとサブスクリプションIDを、このメールの本文を残したまま、ご返信でお知らせください。",
     askId:
       "IDは「sub_」で始まります。ご購入後にお送りした件名「{mail}」のメールに記載されています。",
+    askPaypalId:
+      "入力されたIDは「I-」で始まるため、PayPalのサブスクリプションのものです。IDに誤りがないかご確認のうえ、ご購入時のPayPalアカウントのメールアドレスをお知らせください。",
     noId: "サブスクリプションIDが入力されていないため、ご本人からのお申し込みかどうかをまだ確認できていません。このメールの本文を残したまま、このアドレスからのご返信でサブスクリプションIDをお知らせください。または、IDを入力してフォームをもう一度送信してください。",
     onlyThen:
       "この方法でご本人からのお申し込みであることを確認できてから、はじめてサブスクリプションを終了します。確認がない場合、終了の手続きは行わず、サブスクリプションはそのまま継続します。確認後、解約はフォームを受け付けた時点から有効となります。",
@@ -441,6 +461,8 @@ const COPY: Record<string, Copy> = {
     ask: "입력하신 정보로는 구독을 찾지 못했어요. 구매할 때 사용한 이메일 주소와 구독 ID를 이 메일에 답장으로 알려주세요. 답장에 이 메일의 본문을 그대로 남겨 주세요.",
     askId:
       "ID는 “sub_”로 시작해요. 구매 후 받으신 “{mail}” 제목의 이메일에 있어요.",
+    askPaypalId:
+      "입력하신 ID는 “I-”로 시작하므로 PayPal 구독의 ID예요. ID에 오타가 없는지 확인하고, 구매 당시 PayPal 계정의 이메일 주소를 알려주세요.",
     noId: "구독 ID를 입력하지 않으셔서 본인이 요청하신 것인지 아직 알 수 없어요. 이 주소에서 이 메일에 답장하면서 구독 ID를 알려주시고, 본문은 그대로 남겨 주세요. 또는 ID를 넣어 양식을 다시 보내 주세요.",
     onlyThen:
       "이렇게 본인이 요청하신 것을 확인해 주셔야 구독을 종료해요. 확인해 주지 않으시면 아무것도 종료하지 않고 구독은 그대로 계속돼요. 확인해 주시면 해지는 양식이 접수된 시점부터 유효해요.",
@@ -484,6 +506,8 @@ const COPY: Record<string, Copy> = {
     ask: "我們用這些資料找不到你的訂閱。請回覆這封郵件，告訴我們你購買時使用的電子郵件地址和訂閱編號，並在回覆中保留這封郵件的原文。",
     askId:
       "編號以「sub_」開頭，可在你購買後收到的郵件中找到，主旨為「{mail}」。",
+    askPaypalId:
+      "你的編號以「I-」開頭，屬於 PayPal 訂閱。請檢查編號是否有誤，並告訴我們你購買時 PayPal 帳戶使用的電子郵件地址。",
     noId: "你沒有填寫訂閱編號，因此我們還無法確定這項申請是否由你本人提出。請用這個地址回覆這封郵件，告訴我們你的訂閱編號，並在回覆中保留這封郵件的原文。你也可以填上編號，再次送出表單。",
     onlyThen:
       "你以這種方式確認申請由你本人提出之後，我們才會終止你的訂閱。如果你沒有確認，我們不會終止任何項目，你的訂閱會照常繼續。確認之後，你的終止通知自我們收到表單時起算。",
@@ -531,6 +555,8 @@ const COPY: Record<string, Copy> = {
     ask: "इस जानकारी से हमें आपका सब्सक्रिप्शन नहीं मिला। कृपया इस ईमेल का जवाब देकर वह ईमेल पता बताएँ जिससे आपने खरीदा था, और अपनी सब्सक्रिप्शन ID। इस ईमेल का मूल पाठ जवाब में रहने दें।",
     askId:
       "ID “sub_” से शुरू होती है। यह खरीद के बाद मिले ईमेल में है, जिसका विषय “{mail}” है।",
+    askPaypalId:
+      "आपकी ID “I-” से शुरू होती है, यानी यह PayPal सब्सक्रिप्शन की है। कृपया जाँच लें कि इसमें कोई गलती न हो, और वह ईमेल पता बताएँ जो खरीदते समय आपके PayPal खाते में था।",
     noId: "आपने सब्सक्रिप्शन ID नहीं दी, इसलिए हम अभी नहीं जानते कि यह अनुरोध सच में आपने किया है या नहीं। कृपया इसी पते से इस ईमेल का जवाब देकर अपनी सब्सक्रिप्शन ID बताएँ और इस ईमेल का मूल पाठ जवाब में रहने दें। या ID के साथ फ़ॉर्म फिर से भेजें।",
     onlyThen:
       "हम आपका सब्सक्रिप्शन तभी समाप्त करेंगे जब आप इस तरह पुष्टि कर देंगे कि अनुरोध आपने किया है। आपकी पुष्टि के बिना हम कुछ भी समाप्त नहीं करेंगे और आपका सब्सक्रिप्शन पहले की तरह चलता रहेगा। पुष्टि के बाद आपका रद्दीकरण उस समय से गिना जाएगा जब फ़ॉर्म हमें मिला।",
@@ -576,6 +602,8 @@ const COPY: Record<string, Copy> = {
     ask: "לא מצאנו את המנוי שלך לפי הפרטים האלה. נא להשיב לאימייל הזה עם כתובת האימייל ששימשה לרכישה ועם מזהה המנוי, ולהשאיר את הטקסט של האימייל הזה בתשובה.",
     askId:
       "המזהה מתחיל ב-“sub_”. הוא מופיע באימייל שקיבלת אחרי הרכישה, בנושא “{mail}”.",
+    askPaypalId:
+      "המזהה שלך מתחיל ב-“I-”, ולכן הוא שייך למנוי PayPal. נא לבדוק שאין בו טעויות, ולציין את כתובת האימייל שהייתה לחשבון ה-PayPal שלך בזמן הרכישה.",
     noId: "לא צוין מזהה מנוי, ולכן אנחנו עדיין לא יודעים אם הבקשה באמת הגיעה ממך. נא להשיב לאימייל הזה מהכתובת הזו עם מזהה המנוי, ולהשאיר את הטקסט של האימייל הזה בתשובה. אפשר גם לשלוח את הטופס שוב עם המזהה.",
     onlyThen:
       "נסיים את המנוי רק אחרי אישור כזה שהבקשה הגיעה ממך. בלי האישור שלך לא נסיים דבר, והמנוי ימשיך ללא שינוי. אחרי האישור, הודעת הסיום תיחשב מהרגע שבו קיבלנו את הטופס.",
@@ -645,7 +673,7 @@ export function cancellationRecord(
 const withoutLinks = (value: string) => value.replace(/\w+:\/\/|www\./gi, "");
 
 /**
- * What happened in Stripe: the end date, or why nothing was changed there.
+ * What happened at Stripe or PayPal: the end date, or why nothing was changed.
  * `proven`: email and ID matched, or the link was used. Without it the team
  * may not end anything yet.
  */
@@ -680,7 +708,7 @@ export const endsText = (endsAt: Date, locale: string) =>
 
 /**
  * Confirmation for the customer: what they declared, when it arrived and when
- * the contract ends. Without `endsAt`, which is what Stripe has, the mail says
+ * the contract ends. Without `endsAt`, when nothing was ended, the mail says
  * how Apple's and PayPal's payments end. The date follows by hand, but only if
  * the customer is `proven`: otherwise the mail promises no end, and first asks
  * for the ID, or with `link` for the tap at `confirmUrl`. `reference` tells
@@ -718,7 +746,9 @@ export function cancellationReceipt(
         ? [
             ask ? copy.ask : copy.noId,
             // Without the plan: they may have bought the other one.
-            fill(copy.askId, { mail: "Subscription Confirmation" }),
+            providerOf(c) === "PayPal"
+              ? copy.askPaypalId
+              : fill(copy.askId, { mail: "Subscription Confirmation" }),
             ...(endsAt ? [] : [copy.onlyThen]),
             copy.confirmIgnore,
           ]
@@ -812,6 +842,7 @@ export function cancellationNotice(
   ];
   const { link, ask, proven } = ending;
   const goodCause = c.kind === "good_cause";
+  const provider = providerOf(c);
   const answer = "Answer the customer with the end date (reply to this mail).";
   const known = found
     ? `Paid-up subscription under this address: ${found.subscriptionId} (${CONTRACT_NAMES[found.plan]}, paid until ${longDate(found.expiresAt, "en-GB")}). The address isn't verified.`
@@ -841,7 +872,9 @@ export function cancellationNotice(
             ]),
         ...(goodCause
           ? [
-              "Check the reason. If it holds, end the subscription right away in Stripe and refund the rest of the period.",
+              provider === "PayPal"
+                ? "Check the reason. If it holds, refund the rest of the period in PayPal. The subscription is cancelled there already."
+                : "Check the reason. If it holds, end the subscription right away in Stripe and refund the rest of the period.",
             ]
           : []),
         confirmedAt && !goodCause
@@ -859,14 +892,14 @@ export function cancellationNotice(
       : [
           ...(proven
             ? [
-                `Nothing was changed in Stripe: ${ending.why}. End it by hand before the next payment.`,
+                `Nothing was changed in ${provider}: ${ending.why}. End it by hand before the next payment.`,
                 known,
               ]
             : [
-                `Do not end it until the customer has proven it is them. Nothing was changed in Stripe: ${ending.why}.`,
-                ...(/^I-/i.test(c.reference)
+                `Do not end it until the customer has proven it is them. Nothing was changed in ${provider}: ${ending.why}.`,
+                ...(provider === "PayPal" && !ask
                   ? [
-                      `We can't check a PayPal ID here. Look up ${c.reference} in the PayPal account first: if it belongs to ${c.email}, that is the proof, and you don't have to ask for more.`,
+                      `Look up ${c.reference} in the PayPal account first: if it belongs to ${c.email}, that is the proof, and you don't have to ask for more.`,
                     ]
                   : []),
                 ...proof,
@@ -874,7 +907,7 @@ export function cancellationNotice(
                 "Once it is proven:",
               ]),
           `Stripe: cancel it "at the end of the period"${c.endDate ? ", or on the day the customer wants if that is later" : ""}.`,
-          'An ID that starts with "I-" is an old PayPal subscription: cancel it in the PayPal account.',
+          'An ID that starts with "I-" is an old PayPal subscription: cancel it in the PayPal account, on the last day of the paid period. Their access ends at once with it.',
           "Bought in the iOS app: only the customer can end it. The confirmation says how.",
           ...(goodCause
             ? ["Check the reason: if it holds, the contract ends right away."]

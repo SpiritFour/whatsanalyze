@@ -14,7 +14,10 @@ import {
   lookupSubscription,
 } from "../stripe/verifySubscription";
 import type { Plan } from "../stripe/common";
-import { lookupPaypalSubscription } from "../paypal/verifyPaypalSubscription";
+import {
+  PAYPAL_SUBSCRIPTION_ID,
+  lookupPaypalSubscription,
+} from "../paypal/verifyPaypalSubscription";
 import { verifyEntitlement } from "../app/entitlement";
 import { APPLE_ROOT_CA_G3 } from "../appstore/appleRoots";
 import {
@@ -66,8 +69,6 @@ export const appStorePrivateKey = defineSecret("APPSTORE_PRIVATE_KEY");
 
 /** What every function that takes App Store or app credentials must list. */
 export const appCredentialSecrets = [appEntitlementSecret, appStorePrivateKey];
-
-const PAYPAL_SUBSCRIPTION_ID = /^I-[A-Z0-9]+$/i;
 
 export type Caller =
   | { kind: "preview" }

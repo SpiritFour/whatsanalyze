@@ -69,6 +69,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Until when a PayPal subscription cancelled there is paid for.
+    match /paypalPaidUntil/{id} {
+      allow read, write: if false;
+    }
+
     // What testers of Pro answered (testerFeedback), read in the console.
     match /testerFeedback/{id} {
       allow read, write: if false;

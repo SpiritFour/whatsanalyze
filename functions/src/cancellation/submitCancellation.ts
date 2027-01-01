@@ -17,6 +17,12 @@ import {
   withinLimits,
 } from "../app/unlock";
 import { SUPPORT } from "../mailMessages";
+import {
+  cancelPaypalSubscription,
+  findPaypalSubscription,
+  paypalPaidUntil,
+  paypalSecret,
+} from "../paypal/verifyPaypalSubscription";
 import { getStripe, stripeSecretKey } from "../stripe/common";
 import {
   findSubscription,
@@ -34,6 +40,7 @@ import {
   berlinDay,
   cancellationNotice,
   cancellationReceipt,
+  providerOf,
   type Cancellation,
   type Ending,
 } from "./cancellationMail";
@@ -41,12 +48,12 @@ import {
 /**
  * "Cancel contracts here" (/cancel), without a login: keeps the declaration
  * with the time it arrived, mails the customer a confirmation and, when email
- * and subscription ID name one active subscription, ends that with the paid
- * period. Without an ID, but with one subscription that fits, the mail has a
- * link, and nothing ends unless the customer confirms there
- * (confirmCancellation). Otherwise it asks for the ID and promises no end. In
- * both cases, as in every other, the team is told, and nothing changes in
- * Stripe.
+ * and subscription ID name one active subscription at Stripe or PayPal, ends
+ * that with the paid period. Without an ID, but with one subscription that
+ * fits, the mail has a link, and nothing ends unless the customer confirms
+ * there (confirmCancellation). Otherwise it asks for the ID and promises no
+ * end. In both cases, as in every other, the team is told, and nothing changes
+ * at Stripe or PayPal.
  *
  * The answer is the same either way, after the same wait, so the page can't
  * tell anyone whether an address has a subscription. Only the mail to that
@@ -93,18 +100,45 @@ const endOf = ({ cancel_at, items }: Stripe.Subscription) =>
   );
 
 /** Ends what was cancelled, if it is clear which subscription that is. */
-async function endInStripe(c: Cancellation): Promise<Ending> {
+async function endContract(c: Cancellation): Promise<Ending> {
   if (!c.reference) return findByEmail(c);
+  if (providerOf(c) === "PayPal") return endInPaypal(c);
   const ours = await findSubscription(c.email, c.reference);
   if (!ours)
     return {
       why: "ID and email don't name one of our subscriptions",
-      // A PayPal ID can't be found here, and is all the team needs.
-      ask: !/^I-/i.test(c.reference),
+      ask: true,
     };
   if ((ours.plan === "ultra" ? "ultra" : "pro") !== c.contract)
     return { why: "the ID belongs to the other plan", proven: true };
   return endWithPaidPeriod(c, c.reference);
+}
+
+/** The same for a subscription from before Stripe. */
+async function endInPaypal(c: Cancellation): Promise<Ending> {
+  const ours = await findPaypalSubscription(c.email, c.reference);
+  if (!ours)
+    return {
+      why: "ID and email don't name one of our subscriptions",
+      ask: true,
+    };
+  const proven = true;
+  // Ultra was never sold through PayPal.
+  if (c.contract !== "pro")
+    return { why: "the ID belongs to the other plan", proven };
+  const endsAt = await paypalPaidUntil(ours);
+  if (!endsAt)
+    return {
+      why: `the subscription is "${ours.status}", and we don't know until when it is paid`,
+      proven,
+    };
+  if (c.endDate > berlinDay(endsAt))
+    return {
+      why: "it should go on beyond the period already paid for",
+      proven,
+    };
+  if (ours.status === "ACTIVE") await cancelPaypalSubscription(ours.id, endsAt);
+  return { endsAt, proven };
 }
 
 /**
@@ -179,7 +213,10 @@ const confirmUrl = (id: string, locale: string) =>
   `${emailBaseUrl.value()}${locale === "en" ? "" : `/${locale}`}/cancel-confirm/?token=${id}.${signatureOf(id)}`;
 
 export const submitCancellation = onCall(
-  { cors: true, secrets: [appEntitlementSecret, stripeSecretKey] },
+  {
+    cors: true,
+    secrets: [appEntitlementSecret, stripeSecretKey, paypalSecret],
+  },
   async (request) => {
     const receivedAt = new Date();
     const answerAt = Date.now() + MIN_REQUEST_MS;
@@ -220,19 +257,21 @@ export const submitCancellation = onCall(
 
     // Before anything is stored: should the rest fail, the page says so, and
     // sending it again finds the subscription ending already. Tried twice, as
-    // Stripe refuses to release a yearly plan's schedule a second time.
-    const ending = await endInStripe(cancellation)
-      .catch(() => endInStripe(cancellation))
+    // Stripe refuses to release a yearly plan's schedule a second time, and
+    // PayPal to cancel twice.
+    const ending = await endContract(cancellation)
+      .catch(() => endContract(cancellation))
       .catch(async (error): Promise<Ending> => {
         logger.error("Could not end a cancelled subscription", {
           error: error.code ?? error.message,
         });
+        const provider = providerOf(cancellation);
+        const find =
+          provider === "PayPal" ? findPaypalSubscription : findSubscription;
         const ours =
           cancellation.reference &&
-          (await findSubscription(email, cancellation.reference).catch(
-            () => undefined,
-          ));
-        return { why: "Stripe refused or didn't answer", proven: !!ours };
+          (await find(email, cancellation.reference).catch(() => undefined));
+        return { why: `${provider} refused or didn't answer`, proven: !!ours };
       });
 
     const batch = db.batch();
@@ -253,7 +292,7 @@ export const submitCancellation = onCall(
         ref.id,
       ),
     });
-    // Nothing left to do for the team when Stripe has it and nobody has to
+    // Nothing left to do for the team when it is ended and nobody has to
     // look at a reason.
     if (!ending.endsAt || kind === "good_cause") {
       const found = ending.endsAt
