@@ -34,8 +34,23 @@
                beforeinstallprompt. It used to render permanently greyed out
                everywhere else, which read as a broken button. -->
           <button
-            v-if="i === 0 && tab === 1 && installButtonStatus"
+            v-if="i === 0 && tab === 1 && installButtonStatus && !skipInstall"
             id="dlPWA"
+            type="button"
+            class="export-explainer__pwa"
+            @click="downloadPWA"
+          >
+            {{ $t("addToHomescreen") }}
+          </button>
+        </li>
+        <li
+          v-if="skipInstall && tab === 1"
+          class="export-explainer__optional"
+          data-testid="export-install-optional"
+        >
+          {{ $t("questionFirst.androidInstall") }}
+          <button
+            v-if="installButtonStatus"
             type="button"
             class="export-explainer__pwa"
             @click="downloadPWA"
@@ -177,6 +192,9 @@ export default {
     to: { default: null, type: String },
     // Inside the upload box's help dialog, which has its own button.
     hideCta: { default: false, type: Boolean },
+    // Android without the first step, installing this site: optional, at the
+    // end ("question first", utils/questionFirst.js).
+    skipInstall: { default: false, type: Boolean },
   },
   data() {
     return {
@@ -336,7 +354,18 @@ export default {
   },
   computed: {
     activeTab() {
-      return this.tabData[this.tab];
+      const data = this.tabData[this.tab];
+      if (!this.skipInstall || this.tab !== 1) return data;
+      const [, ...tabItems] = data.tabItems;
+      const [, ...carouselItems] = data.carouselItems;
+      // Saved or sent instead of shared to the installed site: Drive.
+      tabItems[tabItems.length - 1] = { text: "questionFirst.androidShare" };
+      carouselItems[carouselItems.length - 1] = {
+        ...carouselItems[carouselItems.length - 1],
+        x: "39%",
+        y: "61%",
+      };
+      return { ...data, tabItems, carouselItems };
     },
     activeStep() {
       return Math.min(
@@ -410,6 +439,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.export-explainer__optional {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  color: $wa-ink-muted;
+  font-size: 0.9rem;
+}
+
 .export-explainer {
   max-width: 900px;
   margin-inline: auto;

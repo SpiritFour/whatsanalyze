@@ -3,6 +3,7 @@ import type { ChatMessage } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
+  askNote,
   freeNote,
   freeState,
   freeUsed,
@@ -41,7 +42,7 @@ interface Asked {
 
 /** How far someone got in the upload flow, to go on from there. */
 export interface UploadDraft {
-  /** A RELATIONSHIPS id. */
+  /** A RELATIONSHIPS id; "" before they said. */
   who: string;
   picked: string[];
   topic: string;
@@ -75,6 +76,9 @@ export function useQuestionFirst() {
     today: "",
   }));
   const library = useLibrary();
+  const { $i18n } = useNuxtApp();
+  const t = (key: string, named: Record<string, unknown> = {}) =>
+    $i18n.t(key, named);
 
   function keep(next: Asked | null) {
     asked.value = next;
@@ -94,6 +98,19 @@ export function useQuestionFirst() {
     } catch {
       // Storage blocked: kept until the page goes.
     }
+  }
+
+  /** On to the file, with what was picked before, if anything. */
+  function toFile() {
+    keepDraft({
+      who: "",
+      picked: [],
+      topic: "",
+      own: "",
+      app: "whatsapp",
+      ...draft.value,
+      step: 3,
+    });
   }
 
   /** What an earlier page of this tab kept. */
@@ -134,7 +151,7 @@ export function useQuestionFirst() {
   const withNames = (questions: AskedQuestion[], name = ""): ShownQuestion[] =>
     questions.map((q) => ({
       ...q,
-      shown: (name && questionText(q.id, { ...q, name })) || q.text,
+      shown: questionText(q.id, t, { topic: q.topic, name }) || q.text,
     }));
 
   const all = computed(() =>
@@ -199,6 +216,7 @@ export function useQuestionFirst() {
     all,
     draft,
     keepDraft,
+    toFile,
     restore,
     choose,
     bind,
@@ -211,6 +229,8 @@ export function useQuestionFirst() {
     countFree,
     /** Whether the next question is "free", free "tomorrow" or needs "pro". */
     free: computed(() => freeState(used.value, used.value.today)),
-    freeNote: computed(() => freeNote(used.value, used.value.today)),
+    freeNote: computed(() => freeNote(used.value, t, used.value.today)),
+    /** What a tap that asks costs (askNote). */
+    askNote: computed(() => askNote(used.value, t, used.value.today)),
   };
 }

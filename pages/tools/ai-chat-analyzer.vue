@@ -274,13 +274,10 @@
                 class="ask__group"
                 data-testid="ai-needs-own-chat"
               >
-                <p class="ask__label">
-                  This question needs your own chat: the sample's answers were
-                  written in advance.
-                </p>
+                <p class="ask__label">{{ t("questionFirst.needsOwnChat") }}</p>
                 <div class="ask__chips">
                   <button type="button" class="chip" @click="chooseOwnChat">
-                    Choose my chat file
+                    {{ t("toolsAi.sampleYoursButton") }}
                   </button>
                 </div>
               </div>
@@ -333,6 +330,11 @@
               >
                 {{ mode.button }}
               </button>
+              <AiAskNote
+                v-if="mode.id === 'cloud' && !proLocked && !cloudFallback"
+                :sample="!!sampleReadings"
+                class="mode-card__sample"
+              />
               <!-- A Pro-only question: no free preview to run -->
               <p
                 v-if="mode.id === 'cloud' && proLocked && !sampleReadings"
@@ -838,7 +840,7 @@ import {
   useQuestionFirst,
   type ShownQuestion,
 } from "~/composables/useQuestionFirst";
-import { AI_PRIVACY, questionTarget } from "~/utils/questionFirst";
+import { askPrivacy, questionTarget } from "~/utils/questionFirst";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -1721,7 +1723,7 @@ let sentKnown: string[] = [];
 /** Before a cloud request: what is replaced, and what is sent along. */
 const cloudConsent = computed(() => {
   const consent = questionFirst.on.value
-    ? `Text from the chat is sent to the AI (Anthropic or OpenAI). ${AI_PRIVACY}`
+    ? askPrivacy(t)
     : t("toolsAi.cloudConsent");
   return knownTexts.value.length
     ? `${consent} ${t("toolsAi.cloudConsentKnown")}`
@@ -1730,10 +1732,9 @@ const cloudConsent = computed(() => {
 /** "Question first" points to private mode only where it runs. */
 const chooseText = computed(() => {
   if (!questionFirst.on.value) return t("toolsAi.chooseText");
-  const cloud =
-    "The cloud AI works on any phone and gives the deepest answers.";
+  const cloud = t("questionFirst.choose");
   return localModel.value
-    ? `${cloud} Prefer that nothing leaves your device? Use private mode below.`
+    ? `${cloud} ${t("questionFirst.choosePrivate")}`
     : cloud;
 });
 
@@ -2933,7 +2934,9 @@ const allModes = computed(() => [
       ...(isSubscriptionValid.value || proLocked.value
         ? []
         : [t("toolsAi.cloudCon2")]),
-      t("toolsAi.cloudCon1"),
+      t(
+        questionFirst.on.value ? "questionFirst.cloudCon" : "toolsAi.cloudCon1",
+      ),
     ],
     crashed: "",
     offerCloud: false,

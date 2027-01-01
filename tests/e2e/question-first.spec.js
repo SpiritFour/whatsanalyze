@@ -177,9 +177,9 @@ test.describe("question first", () => {
       .click();
     await expect(card(page)).toContainText("Is Leo into me?");
     const row = (tab, name) => card(tab).getByRole("link", { name });
-    await expect(row(page, "Is Leo losing interest?")).toContainText(
-      "Ask this one today",
-    );
+    await expect(
+      card(page).getByRole("button", { name: "Is Leo losing interest?" }),
+    ).toContainText("Free today");
 
     const ask = async (tab, link) => {
       await link.click();
@@ -226,7 +226,23 @@ test.describe("question first", () => {
     await expect(note(second)).toHaveText(
       "One answer is free today, and one more tomorrow.",
     );
-    await ask(second, row(second, "Is Leo losing interest?"));
+    // A tap on the list says first that it uses today's free answer.
+    const interest = card(second).getByRole("button", {
+      name: "Is Leo losing interest?",
+    });
+    const confirm = second.getByTestId("my-question-confirm");
+    await interest.click();
+    await expect(confirm).toContainText(
+      "Asking uses today's free answer. The next one is free tomorrow.",
+    );
+    await confirm.getByRole("button", { name: "Not now" }).click();
+    await expect(confirm).toHaveCount(0);
+    expect(sent[1]).toHaveLength(0);
+    await interest.click();
+    await ask(
+      second,
+      confirm.getByRole("link", { name: "Ask this question now" }),
+    );
     await expect(row(second, "Is Leo losing interest?")).toContainText(
       "See answer",
     );
@@ -274,6 +290,111 @@ test.describe("question first", () => {
     await expect(page.getByTestId("my-questions")).toContainText(
       "You've used your 3 free answers, the next one needs Pro.",
     );
+  });
+
+  test("the field under the answer follows the same one a day @mobile", async ({
+    page,
+    context,
+  }) => {
+    await page.clock.setFixedTime(new Date("2027-01-10T12:00:00Z"));
+    await stubCallable(page, "analyzeChatAi", PREVIEW);
+    await page.goto(ON);
+    await upload(page, "My crush", ["Are they into me?"]);
+    await expect(page.getByTestId("my-question-ask")).toHaveText(
+      "Get today's free answer",
+    );
+    await page.getByTestId("my-question-ask").click();
+    const coach = (tab) => tab.getByTestId("ai-flow").locator(".coach");
+    // Today's was just used: nothing to send, and the field says why.
+    await expect(coach(page)).toContainText(
+      "Your next free answer is tomorrow.",
+    );
+    await expect(coach(page)).not.toContainText("a few cloud replies");
+    await expect(page.getByTestId("coach-send")).toHaveCount(0);
+    await expect(page.getByText("Saved on this device").first()).toBeAttached();
+    await page.close();
+
+    // The next day the field takes one, and then the card has none left.
+    const next = await context.newPage();
+    await preparePage(next);
+    await next.clock.setFixedTime(new Date("2027-01-11T12:00:00Z"));
+    const sent = await stubCallable(next, "coachChatAi", {
+      reply: "Person A, clearly.",
+      cited: [],
+      remaining: 2,
+      limit: 3,
+      free: true,
+    });
+    await next.goto("/");
+    await next
+      .locator(".library-chats")
+      .getByRole("button", { name: "Open" })
+      .click();
+    await next.getByTestId("my-question-ask").click();
+    await expect(coach(next)).toContainText("Asking uses today's free answer.");
+    await coach(next).getByRole("button", { name: "Emma" }).click();
+    await coach(next).getByRole("checkbox").check();
+    await coach(next).locator("textarea").fill("Who is funnier?");
+    await next.getByTestId("coach-send").click();
+    await expect(coach(next)).toContainText("clearly.");
+    await expect(coach(next)).toContainText(
+      "Your last free answer is tomorrow.",
+    );
+    await expect(next.getByTestId("coach-send")).toHaveCount(0);
+    expect(sent).toHaveLength(1);
+  });
+
+  test("from the sample without picked questions, on to the file @mobile", async ({
+    page,
+  }) => {
+    await page.goto(ON);
+    await page.getByRole("button", { name: "See a sample chat" }).click();
+    await page
+      .locator("#ask-ai")
+      .getByRole("link", { name: "Is the other person into me?" })
+      .click();
+    await expect(page.locator("#ai-report")).toBeVisible({ timeout: 20000 });
+    await page.getByTestId("ai-flow").locator("#sample-yours button").click();
+    await expect(flow(page)).toContainText("5 of 5");
+    await expect(flow(page).getByTestId("upload-flow-select")).toBeVisible();
+
+    // Nobody said who it is about: back asks that, not a crush's questions.
+    const back = flow(page).getByRole("button", { name: "Back" });
+    for (const at of ["4 of 5", "3 of 5", "1 of 5"]) {
+      await back.click();
+      await expect(flow(page)).toContainText(at);
+    }
+    // Closed without a word, the next start is at the beginning.
+    await page.getByTestId("upload-flow-close").click();
+    await box(page).getByTestId("upload-try-now").click();
+    await expect(flow(page)).toContainText("Who is this chat with?");
+  });
+
+  test("on Android the export starts in WhatsApp, in German too @mobile", async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, "userAgent", {
+        get: () => "Mozilla/5.0 (Linux; Android 15; Pixel 9) Chrome/140",
+      }),
+    );
+    await page.goto("/de/?question_first=new");
+    await expect(box(page)).toContainText(
+      "Willst du jemanden besser verstehen?",
+    );
+    await box(page).getByTestId("upload-try-now").click();
+    await option(page, "Mein Schwarm").click();
+    await option(page, "Steht die andere Person auf mich?").click();
+    await flow(page).getByTestId("ask-continue").click();
+    await flow(page)
+      .locator('.upload-flow__app[data-messenger="whatsapp"]')
+      .click();
+    const steps = flow(page).locator(".export-explainer__step");
+    await expect(steps).toHaveCount(5);
+    await expect(steps.first()).toContainText("Öffne WhatsApp");
+    await expect(
+      flow(page).getByTestId("export-install-optional"),
+    ).toContainText("Optional");
   });
 
   test("turned away by the function, it says tomorrow", async ({ page }) => {
@@ -465,7 +586,7 @@ test.describe("question first", () => {
       .locator('.upload-flow__app[data-messenger="whatsapp"]')
       .click();
     await flow(page).getByTestId("upload-flow-steps-sample").click();
-    await expect(card(page)).toContainText("This one needs your own chat");
+    await expect(card(page)).toContainText("This question needs your own chat");
     await expect(page.getByTestId("my-question-ask")).toHaveCount(0);
 
     // Something it can answer, one tap away.
@@ -538,8 +659,9 @@ test.describe("question first", () => {
     await box(page).getByTestId("upload-try-now").click();
     await flow(page).getByTestId("upload-flow-skip").click();
     await expect(flow(page)).toContainText(
-      "Only if you ask the AI is text from the chat sent.",
+      "Only if you ask the AI is text from the chat sent. Usually that is the whole text",
     );
+    await expect(flow(page)).toContainText("Other names in messages stay in.");
     await expect(flow(page)).not.toContainText("Nothing is uploaded");
   });
 

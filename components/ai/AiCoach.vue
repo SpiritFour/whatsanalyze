@@ -97,7 +97,9 @@
 
     <!-- After the last free question: the AI says so, and how to go on -->
     <div v-if="nudge" class="coach__bubble coach__nudge">
-      <strong>{{ t("toolsAi.coachNudgeTitle") }}</strong>
+      <strong>{{
+        daily ? questionFirst.freeNote.value : t("toolsAi.coachNudgeTitle")
+      }}</strong>
       <p>{{ t("toolsAi.coachNudgeText") }}</p>
       <NuxtLink
         :to="subscribeLink"
@@ -145,7 +147,7 @@
     <!-- Before the first question: who the reader is, and that the chat
          is theirs. Not for the sample: its answers were made in advance. -->
     <div
-      v-if="!sample && !confirmed && !replyOnly && !playLocked"
+      v-if="!sample && !confirmed && !replyOnly && !playLocked && !waits"
       class="coach__gate"
     >
       <!-- Reply help between two people: the message picked below says it. -->
@@ -257,7 +259,10 @@
          who the reader is; a group says it first on the AI page. -->
     <div
       v-if="
-        !sample && kind === 'reply' && (replyOnly || me || people.length === 2)
+        !sample &&
+        !waits &&
+        kind === 'reply' &&
+        (replyOnly || me || people.length === 2)
       "
       class="coach__suggestions"
     >
@@ -301,7 +306,11 @@
         </template>
       </div>
     </div>
-    <form v-if="!playLocked" class="coach__form" @submit.prevent="send()">
+    <form
+      v-if="!playLocked && !waits"
+      class="coach__form"
+      @submit.prevent="send()"
+    >
       <button
         v-if="replyOnly && !draftOpen"
         type="button"
@@ -418,6 +427,7 @@ import { DEFAULT_CHAT_VIEW_OPTIONS } from "~/utils/pdf/chatStyles";
 import { useSubscribeLink } from "~/composables/useSubscribeLink";
 import type { ChatMessage } from "~/composables/useChatTool";
 import { useLibrary } from "~/composables/useLibrary";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import { rememberLocalAiFailure } from "~/utils/library/device";
 import { localErrorKey } from "~/utils/ai/localErrors";
 import { analyticsEcommerce, analyticsTools } from "~/composables/useAnalytics";
@@ -726,6 +736,18 @@ const supportKey = (key: string, reason?: SafetyReason | null) =>
 const freeLeft = ref<number | null>(null);
 /** Play-throughs left today, once the first one has said. */
 const playsLeft = ref<number | null>(null);
+/**
+ * "Question first": an answer here is one of the free answers too, one a day
+ * and three in total (utils/questionFirst.js).
+ */
+const questionFirst = useQuestionFirst();
+const daily = computed(
+  () =>
+    questionFirst.on.value &&
+    props.mode === "cloud" &&
+    !!props.free &&
+    !props.replyOnly,
+);
 const note = computed(() => {
   if (props.sample) return t("toolsAi.coachNoteSample");
   if (props.mode !== "cloud") return t("toolsAi.coachNoteLocal");
@@ -740,9 +762,11 @@ const note = computed(() => {
         ? t("toolsAi.coachNotePlay")
         : t("toolsAi.coachNotePlayLeft", { n: playsLeft.value });
   }
+  // With none free now the nudge above says so.
+  else if (daily.value) cloud = nudge.value ? "" : questionFirst.askNote.value;
   // Said before a question goes: earlier findings are sent along with it.
   return props.known?.length
-    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`
+    ? `${cloud} ${t("toolsAi.cloudConsentKnown")}`.trim()
     : cloud;
 });
 
@@ -941,9 +965,13 @@ const nudge = computed(
   () =>
     props.mode === "cloud" &&
     !!props.free &&
-    freeLeft.value === 0 &&
+    (freeLeft.value === 0 ||
+      (daily.value && questionFirst.free.value !== "free")) &&
     kind.value !== "play",
 );
+
+/** "Question first" and none free now: nothing to type that can't be sent. */
+const waits = computed(() => daily.value && nudge.value);
 
 /**
  * An answer in parts: text with names back, and the citations between it.
@@ -1265,6 +1293,8 @@ async function send() {
       cited: turn.cited?.length ?? 0,
       dropped,
     });
+    if (daily.value && sentKind !== "play" && outcome.kind === "answer")
+      questionFirst.countFree();
     const at = turns.value.push(turn) - 1;
     if (sentNow) sentFor.set(at, sentNow);
     keepTurns();
@@ -1291,7 +1321,10 @@ async function send() {
     // The box makes way for what Ultra is; what they wrote stays in it.
     if (code === "ultra_only") notUltra.value = true;
     else errorKey.value = known.includes(code) ? code : props.mode;
-    if (code === "coach_free_used") freeLeft.value = 0;
+    if (code === "coach_free_used") {
+      freeLeft.value = 0;
+      if (daily.value) questionFirst.countFree(0);
+    }
     if (code === "play_daily_limit") playsLeft.value = 0;
     analyticsTools.error("ai", `coach_${props.mode}:${message}`);
     if (props.mode === "local") {

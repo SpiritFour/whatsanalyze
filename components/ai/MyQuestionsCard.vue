@@ -5,7 +5,7 @@
 -->
 <template>
   <section class="my-question" data-testid="my-question">
-    <p class="my-question__label">Your question</p>
+    <p class="my-question__label">{{ t("hub.askLabel") }}</p>
     <h3 class="my-question__title">{{ first.shown }}</h3>
 
     <figure
@@ -15,7 +15,7 @@
       :data-chart="chart"
     >
       <figcaption class="my-question__caption">
-        <strong>{{ CAPTIONS[chart].title }}</strong>
+        <strong>{{ t(`questionFirst.${chart}Title`) }}</strong>
         <span v-if="headline">{{ headline }}</span>
       </figcaption>
       <div class="my-question__chart">
@@ -27,13 +27,14 @@
           :colors="chat.personColorMap"
         />
       </div>
-      <p class="my-question__note">{{ CAPTIONS[chart].note }}</p>
+      <p class="my-question__note">
+        {{ t(`questionFirst.${chart}Note`) }}
+      </p>
     </figure>
 
     <template v-if="needsOwnChat(first)">
       <p class="my-question__text">
-        This one needs your own chat: the sample's answers were written in
-        advance.
+        {{ t("questionFirst.needsOwnChat") }}
       </p>
       <button
         type="button"
@@ -41,15 +42,11 @@
         data-testid="my-question-own-chat"
         @click="ownChat"
       >
-        Choose my chat file
+        {{ t("toolsAi.sampleYoursButton") }}
       </button>
     </template>
     <p v-else class="my-question__text">
-      {{
-        chart
-          ? "This alone doesn't answer your question. The AI also reads what you two wrote."
-          : "The AI reads what you two wrote to answer this."
-      }}
+      {{ t(chart ? "questionFirst.chartOnly" : "questionFirst.aiReads") }}
     </p>
     <NuxtLink
       v-if="!needsOwnChat(first) && canOpen(first)"
@@ -67,35 +64,73 @@
       data-testid="my-question-pro"
       @click="toPro(first)"
     >
-      Get my answer now with Pro
+      {{ t("questionFirst.getPro") }}
     </NuxtLink>
     <p v-if="sends" class="my-question__sent">
-      {{
-        chatData.sample
-          ? t("toolsAi.sampleNote")
-          : `Asking sends text from the chat to the AI (Anthropic or OpenAI). ${AI_PRIVACY}`
-      }}
+      {{ chatData.sample ? t("toolsAi.sampleNote") : askPrivacy(t) }}
     </p>
 
     <div v-if="others.length" class="my-question__others">
-      <p class="my-question__label">Also on your list</p>
+      <p class="my-question__label">{{ t("questionFirst.alsoList") }}</p>
       <ul>
         <li v-for="question in others" :key="question.id">
           <button v-if="needsOwnChat(question)" type="button" @click="ownChat">
             <span>{{ question.shown }}</span>
-            <strong>Needs your chat</strong>
+            <strong>{{ t("questionFirst.needsYours") }}</strong>
           </button>
+          <!-- A tap that uses a free answer says so first -->
+          <template v-else-if="costsFree(question)">
+            <button
+              type="button"
+              :aria-expanded="confirming === question.id"
+              @click="
+                confirming = confirming === question.id ? null : question.id
+              "
+            >
+              <span>{{ question.shown }}</span>
+              <strong>{{ t("questionFirst.freeToday") }}</strong>
+            </button>
+            <div
+              v-if="confirming === question.id"
+              class="my-question__confirm"
+              data-testid="my-question-confirm"
+            >
+              <p>{{ questionFirst.askNote.value }}</p>
+              <NuxtLink
+                :to="aiFlow.to(target(question))"
+                class="my-question__button"
+                @click="ask(question)"
+              >
+                {{ t("questionFirst.askThis") }}
+              </NuxtLink>
+              <button
+                type="button"
+                class="my-question__cancel"
+                @click="confirming = null"
+              >
+                {{ t("questionFirst.notNow") }}
+              </button>
+            </div>
+          </template>
           <NuxtLink
             v-else-if="canOpen(question)"
             :to="aiFlow.to(target(question))"
             @click="ask(question)"
           >
             <span>{{ question.shown }}</span>
-            <strong>{{ openText(question) }}</strong>
+            <strong>{{
+              t(question.answered ? "questionFirst.seeAnswer" : "hub.askButton")
+            }}</strong>
           </NuxtLink>
           <NuxtLink v-else :to="subscribeLink" @click="toPro(question)">
             <span>{{ question.shown }}</span>
-            <strong>{{ free === "pro" ? "With Pro" : "Free tomorrow" }}</strong>
+            <strong>{{
+              t(
+                free === "pro"
+                  ? "questionFirst.withPro"
+                  : "questionFirst.freeTomorrow",
+              )
+            }}</strong>
           </NuxtLink>
         </li>
       </ul>
@@ -106,12 +141,12 @@
       class="my-question__others"
       data-testid="my-question-sample"
     >
-      <p class="my-question__label">The sample can answer</p>
+      <p class="my-question__label">{{ t("questionFirst.sampleCan") }}</p>
       <ul>
         <li v-for="id in sampleQuestions" :key="id">
           <NuxtLink :to="aiFlow.to(id)" @click="handOver">
             <span>{{ t(`toolsAi.ask_${id}`) }}</span>
-            <strong>See answer</strong>
+            <strong>{{ t("questionFirst.seeAnswer") }}</strong>
           </NuxtLink>
         </li>
       </ul>
@@ -122,13 +157,15 @@
       data-testid="my-question-free"
     >
       {{ questionFirst.freeNote.value }}
-      <template v-if="free === 'tomorrow'">With Pro you can ask now.</template>
+      <template v-if="free === 'tomorrow'">{{
+        t("questionFirst.nowWithPro")
+      }}</template>
     </p>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { storeToRefs } from "pinia";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
@@ -143,7 +180,7 @@ import { SAMPLE_READER } from "~/utils/ai/sample";
 import { chatTrend } from "~/utils/chatTrends";
 import { formatDuration } from "~/utils/inactivity";
 import {
-  AI_PRIVACY,
+  askPrivacy,
   callName,
   chartFor,
   questionTarget,
@@ -159,20 +196,6 @@ const props = defineProps<{
 const emit = defineEmits<{ ownChat: [] }>();
 
 type Chart = "messages" | "starts" | "replies";
-const CAPTIONS: Record<Chart, { title: string; note: string }> = {
-  messages: {
-    title: "Your messages over time",
-    note: "Messages per day, counted on your device.",
-  },
-  starts: {
-    title: "Who texts first",
-    note: "Conversations each of you started, after at least 6 quiet hours. Counted on your device. The first and last point can cover less time than the others.",
-  },
-  replies: {
-    title: "How fast you each reply",
-    note: "Typical time to reply, up to 24 hours. Worked out on your device.",
-  },
-};
 
 const { t } = useI18n();
 const questionFirst = useQuestionFirst();
@@ -205,17 +228,26 @@ const headline = computed(() => {
   if (chart.value === "starts") {
     const all = people.reduce((sum, p) => sum + (p.total ?? 0), 0);
     const most = people.reduce((a, b) => (b.total! > a.total! ? b : a));
-    return `${most.name.trim()} started ${most.total} of ${all} conversations.`;
+    return t("questionFirst.startsLine", {
+      name: most.name.trim(),
+      n: most.total,
+      all,
+    });
   }
   return people
     .filter((p) => p.total)
-    .map((p) => `${p.name.trim()}: usually ${formatDuration(p.total!)}`)
+    .map((p) =>
+      t("questionFirst.repliesLine", {
+        name: p.name.trim(),
+        time: formatDuration(p.total!),
+      }),
+    )
     .join(" · ");
 });
 
 const buttonText = computed(() => {
-  if (first.value.answered) return "See my answer";
-  return isSubscriptionValid.value ? "Get my answer" : "Get my free answer";
+  if (first.value.answered) return t("questionFirst.seeMine");
+  return t(limited.value ? "questionFirst.getFree" : "questionFirst.getMine");
 });
 
 /** The other person's name, once we know which of the two the reader is. */
@@ -259,14 +291,11 @@ function ownChat() {
 const showsFree = computed(
   () => limited.value && props.questions.some((q) => !q.answered),
 );
-function openText(question: ShownQuestion) {
-  if (question.answered) return "See answer";
-  if (isSubscriptionValid.value || props.chatData.sample) return "Ask";
-  // One a day is free: with several open, this one or another.
-  return props.questions.filter((q) => !q.answered).length > 1
-    ? "Ask this one today"
-    : "Ask for free";
-}
+/** Asking it uses today's free answer: one of the list asks back first. */
+const costsFree = (question: ShownQuestion) =>
+  limited.value && !question.answered && free.value === "free";
+/** The one on the list that was tapped, and waits for the yes. */
+const confirming = ref<string | null>(null);
 
 const target = (question: ShownQuestion) =>
   questionTarget(question.id, props.chatData.sample);
@@ -297,7 +326,7 @@ function toPro(question: ShownQuestion) {
   background: #fff;
   border: 1px solid rgba(33, 166, 141, 0.35);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  text-align: left;
+  text-align: start;
 
   &__label,
   &__note,
@@ -361,6 +390,23 @@ function toPro(question: ShownQuestion) {
     margin-top: 0.7rem;
   }
 
+  &__confirm {
+    padding: 0 0 1rem;
+
+    p {
+      margin: 0 0 0.7rem;
+    }
+  }
+
+  &__cancel {
+    display: block;
+    min-height: 44px;
+    margin: 0.3rem auto 0;
+    padding: 0 1rem;
+    color: #147a67;
+    font-weight: 600;
+  }
+
   &__others {
     margin-top: 1.25rem;
 
@@ -370,11 +416,11 @@ function toPro(question: ShownQuestion) {
       list-style: none;
     }
 
-    a,
-    button {
+    > ul > li > a,
+    > ul > li > button {
       display: flex;
       width: 100%;
-      text-align: left;
+      text-align: start;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
@@ -388,6 +434,8 @@ function toPro(question: ShownQuestion) {
 
     strong {
       flex: none;
+      max-width: 45%;
+      text-align: end;
       color: #147a67;
       font-size: 0.9rem;
     }

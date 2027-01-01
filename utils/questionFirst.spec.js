@@ -3,6 +3,7 @@ import {
   OWN,
   QUESTIONS,
   RELATIONSHIPS,
+  askNote,
   callName,
   chartFor,
   freeNote,
@@ -18,6 +19,17 @@ import {
   utcDay,
 } from "./questionFirst";
 import { AI_QUESTIONS } from "./ai/questions";
+import { messages } from "./translations";
+
+/** vue-i18n's t, as far as these texts need it. */
+const tIn =
+  (locale) =>
+  (key, named = {}) =>
+    key
+      .split(".")
+      .reduce((texts, part) => texts[part], messages[locale])
+      .replace(/\{(\w+)\}/g, (_, name) => named[name]);
+const t = tIn("en");
 
 describe("the switch", () => {
   beforeEach(() => {
@@ -114,7 +126,36 @@ describe("what is free, in words", () => {
       "You've used your 3 free answers, the next one needs Pro.",
     ],
   ])("%i used, last on %j", (total, day, text) => {
-    expect(freeNote({ total, day }, today)).toBe(text);
+    expect(freeNote({ total, day }, t, today)).toBe(text);
+  });
+});
+
+describe("what a tap costs, in words", () => {
+  const today = utcDay();
+  it.each([
+    [0, "", "Asking uses today's free answer. The next one is free tomorrow."],
+    [2, "", "Asking uses your last free answer. After that you need Pro."],
+    [1, today, "Your next free answer is tomorrow. With Pro you can ask now."],
+    [3, "", "You've used your 3 free answers, the next one needs Pro."],
+  ])("%i used, last on %j", (total, day, text) => {
+    expect(askNote({ total, day }, t, today)).toBe(text);
+  });
+});
+
+describe("the texts in every language", () => {
+  it.each(Object.keys(messages))("has all of them in %s", (locale) => {
+    const own = tIn(locale);
+    for (const id of Object.keys(QUESTIONS)) {
+      const asked = questionText(id, own, { topic: "xyz" });
+      expect(asked).toBeTruthy();
+      expect(asked.includes("xyz")).toBe(!!QUESTIONS[id].topic);
+      if (QUESTIONS[id].named)
+        expect(questionText(id, own, { topic: "x", name: "Leo" })).toContain(
+          "Leo",
+        );
+    }
+    for (const { id } of RELATIONSHIPS)
+      expect(own(`questionFirst.who_${id}`)).toBeTruthy();
   });
 });
 
@@ -140,7 +181,7 @@ describe("the other person's name", () => {
     const named = Object.fromEntries(
       Object.keys(QUESTIONS).map((id) => [
         id,
-        questionText(id, { topic: "us", name: "Leo" }),
+        questionText(id, t, { topic: "us", name: "Leo" }),
       ]),
     );
     expect(named).toEqual({
@@ -165,7 +206,7 @@ describe("the other person's name", () => {
       23: "What would be a nice present for Leo?",
       25: "How can I communicate better?",
     });
-    expect(questionText(OWN, { own: "Are they ok?", name: "Leo" })).toBe(
+    expect(questionText(OWN, t, { own: "Are they ok?", name: "Leo" })).toBe(
       "Are they ok?",
     );
   });
@@ -211,11 +252,11 @@ describe("the questions", () => {
   });
 
   it("asks with what was typed, and not before", () => {
-    expect(questionText("2")).toBe("Are they into me?");
-    expect(questionText(OWN, { own: "  Why? " })).toBe("Why?");
-    expect(questionText(OWN, { own: "  " })).toBe("");
-    expect(questionText("20", { topic: " " })).toBe("");
-    expect(questionText("20", { topic: "my $& job? " })).toBe(
+    expect(questionText("2", t)).toBe("Are they into me?");
+    expect(questionText(OWN, t, { own: "  Why? " })).toBe("Why?");
+    expect(questionText(OWN, t, { own: "  " })).toBe("");
+    expect(questionText("20", t, { topic: " " })).toBe("");
+    expect(questionText("20", t, { topic: "my $& job? " })).toBe(
       "What do they think about my $& job?",
     );
   });

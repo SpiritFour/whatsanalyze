@@ -170,14 +170,20 @@
           class="apple-card my-questions"
           data-testid="my-questions"
         >
-          <h2 class="card-heading">Your questions</h2>
+          <h2 class="card-heading">{{ $t("questionFirst.yourQuestions") }}</h2>
           <ul>
             <li v-for="question in myQuestions" :key="question.id">
               <span>{{ question.shown }}</span>
               <span
                 class="my-questions__state"
                 :class="{ 'is-answered': question.answered }"
-                >{{ question.answered ? "✓ Answered" : "Open" }}</span
+                >{{
+                  $t(
+                    question.answered
+                      ? "questionFirst.answered"
+                      : "questionFirst.open",
+                  )
+                }}</span
               >
             </li>
           </ul>
@@ -189,7 +195,7 @@
               "
               >{{ freeNote }}
             </template>
-            Pro answers all of them right away.
+            {{ $t("questionFirst.proAll") }}
           </p>
         </section>
 

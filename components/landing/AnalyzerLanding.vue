@@ -65,7 +65,7 @@
             ref="fileHandler"
             :offer-sample="!isShowingChats"
             :messenger="selectedMessenger"
-            :heading="questionFirst.on.value ? QUESTION_FIRST_HEADING : ''"
+            :heading="questionFirst.on.value ? $t('questionFirst.heading') : ''"
             :ask-first="questionFirst.on.value && !nextStop && !nextAsk"
             :exclude-chat-id="newChat ? library.idFor(messages) : null"
             @hide_explanation="isShowingChats = $event && !leaving"
@@ -339,8 +339,8 @@ import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import { AI_FLOW_QUERY } from "~/composables/useAiFlow";
-import { HEADING as QUESTION_FIRST_HEADING } from "~/utils/questionFirst";
 import { useSharedChat } from "~/composables/useChatTool";
+import { filePrivacy } from "~/utils/questionFirst";
 import { withKeptMedia } from "~/composables/useKeptMedia";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
@@ -452,7 +452,6 @@ export default {
       trackPdfTool: () => analyticsTools.ctaClick("home", "pdf_tool"),
       library: useLibrary(),
       questionFirst: useQuestionFirst(),
-      QUESTION_FIRST_HEADING,
       sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
         .isSubscriptionValid,
@@ -512,7 +511,10 @@ export default {
     faqItems() {
       const privacy = {
         q: this.$t("privacyFAQTitle"),
-        a: this.$t("privacyFAQContent"),
+        // The same as the preview's other texts: how much the AI gets.
+        a: this.questionFirst.on.value
+          ? `${filePrivacy(this.$t)} ${this.$t("questionFirst.saved")}`
+          : this.$t("privacyFAQContent"),
       };
       if (this.selectedMessenger.id !== "whatsapp") {
         return [
@@ -655,8 +657,8 @@ export default {
       if (this.chat) this.chat.me = name;
     },
     /**
-     * From the sample to their own chat. What they said before looking at it
-     * is kept ("question first"): on to the file, not from the start.
+     * From the sample to their own chat: with "question first" on to the
+     * file, with what they said before looking at it, if anything.
      */
     async ownChat() {
       // The AI flow over the sample is still closing, one history entry back.
@@ -671,8 +673,9 @@ export default {
           );
         });
       await this.clearSample();
-      if (this.questionFirst.on.value && this.questionFirst.draft.value)
-        this.$refs.fileHandler?.chooseFile();
+      if (!this.questionFirst.on.value) return;
+      this.questionFirst.toFile();
+      this.$refs.fileHandler?.chooseFile();
     },
     async clearSample() {
       if (!this.isSample) return;

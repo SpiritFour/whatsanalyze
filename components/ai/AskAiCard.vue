@@ -23,8 +23,13 @@
          countdown that can be cancelled: said before the pick. -->
     <p class="ask-ai__sent">
       <AppIcon name="mdi-shield-lock-outline" size="16" color="#21a68d" />
-      {{ t("askAiCard.sent") }}
+      {{
+        questionFirst.on.value && !chatData.sample
+          ? askPrivacy(t)
+          : t("askAiCard.sent")
+      }}
     </p>
+    <AiAskNote :sample="chatData.sample" class="ask-ai__sent" />
   </div>
 </template>
 
@@ -32,8 +37,10 @@
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import type { SharedChatState } from "~/composables/useChatTool";
 import { freeFirst, isProQuestion } from "~/utils/ai/questions";
+import { askPrivacy } from "~/utils/questionFirst";
 
 const props = defineProps<{ chatData: SharedChatState }>();
 
@@ -51,6 +58,7 @@ const presets = computed(() =>
 );
 
 const { t } = useI18n();
+const questionFirst = useQuestionFirst();
 const sharedChat = useSharedChat();
 // Opens over the results (components/ai/AiFlow.vue), not on the AI page.
 const aiFlow = useAiFlow();

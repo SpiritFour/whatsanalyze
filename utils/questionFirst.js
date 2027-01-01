@@ -11,8 +11,7 @@
  * test keeps `new` or `control` where the pick is kept now: every part of the
  * flow asks showsQuestionFirst().
  *
- * shortcut: English only, so not in utils/translations; move the texts there
- * once the team has agreed on them.
+ * The texts are `questionFirst` in utils/translations; `t` here is vue-i18n's.
  */
 
 const KEY = "whatsanalyze_question_first";
@@ -93,51 +92,64 @@ export function freeState({ total, day }, today = utcDay()) {
   return day === today ? "tomorrow" : "free";
 }
 
-/** The same in words. */
-export function freeNote({ total, day }, today) {
+/** The same in words: what is free, and when the next one is. */
+export function freeNote({ total, day }, t, today) {
   const last = FREE_TOTAL - total === 1;
-  switch (freeState({ total, day }, today)) {
-    case "pro":
-      return `You've used your ${FREE_TOTAL} free answers, the next one needs Pro.`;
-    case "tomorrow":
-      return last
-        ? "Your last free answer is tomorrow."
-        : "Your next free answer is tomorrow.";
-    default:
-      if (last) return "One answer is free today, your last free one.";
-      return total
-        ? "One answer is free today, and one more tomorrow."
-        : "One answer is free today, the next one tomorrow and the last one the day after.";
-  }
+  const key = {
+    pro: "pro",
+    tomorrow: last ? "tomorrowLast" : "tomorrow",
+    free: last ? "last" : total ? "second" : "first",
+  }[freeState({ total, day }, today)];
+  return t(`questionFirst.free_${key}`, { n: FREE_TOTAL });
 }
 
 /**
- * What leaves the device, as buildDigest (utils/ai/digest.js) does it: the
- * writers' names go, but not those of others they write about.
+ * Said where a tap asks: that it uses today's free answer, or when the next
+ * one is and that Pro answers now.
  */
-export const REPLACED =
-  "Before that, your device replaces the names of everyone writing in it, phone numbers, emails and links.";
-export const FILE_PRIVACY = `Your file is read on this device. Only if you ask the AI is text from the chat sent. ${REPLACED}`;
-export const AI_PRIVACY = `${REPLACED} We don't store your chat, and the provider doesn't train on it.`;
+export function askNote({ total, day }, t, today) {
+  if (freeState({ total, day }, today) === "free")
+    return t(
+      FREE_TOTAL - total === 1
+        ? "questionFirst.usesLast"
+        : "questionFirst.uses",
+    );
+  const note = freeNote({ total, day }, t, today);
+  return total >= FREE_TOTAL
+    ? note
+    : `${note} ${t("questionFirst.nowWithPro")}`;
+}
+
+/** Several of the texts, as one paragraph. */
+const paragraph = (t, keys) =>
+  keys.map((key) => t(`questionFirst.${key}`)).join(" ");
+
+/**
+ * What leaves the device, as buildDigest (utils/ai/digest.js) does it: the
+ * whole text up to the budget (PREVIEW_ and CLOUD_TRANSCRIPT_CHARS), excerpts
+ * of a longer chat, without the writers' names but with those of others.
+ */
+export const filePrivacy = (t) =>
+  paragraph(t, ["fileRead", "amount", "replaced"]);
+export const askPrivacy = (t) =>
+  paragraph(t, ["asking", "amount", "replaced", "stored"]);
 
 /** The upload flow's step in the address, so the browser's Back goes one back. */
 export const UPLOAD_QUERY = "upload";
 /** Their names there: who (-1), what (0), then the flow's own 1 to 3. */
 export const UPLOAD_STEPS = ["who", "what", "app", "export", "file"];
 
-export const HEADING = "Want to understand someone better?";
-
 export const MAX_PICKS = 3;
 /** The reader's own question, offered under every relationship. */
 export const OWN = "own";
-export const OWN_LABEL = "Ask your own question";
 
 /**
- * The questions, by their number in the brief. "They", as the name isn't
- * known before the upload.
+ * The questions, by their number in the brief; the texts are `q<number>`.
+ * Those speak of "them", as the name isn't known before the upload.
  *
- * `named`: the same once it is, for the reader's eyes only: the AI gets `text`.
- * Without it the question doesn't speak of the other person.
+ * `named`: also there as `q<number>_name`, by name once that is known, for the
+ * reader's eyes only: the AI gets the other. Without it the question doesn't
+ * speak of the other person.
  * `chart`: the one graphic shown for it (utils/chatTrends.js, and the
  * results' own curve for "messages"); none where no curve says anything.
  * `topic`: the reader types what "…" is.
@@ -145,105 +157,40 @@ export const OWN_LABEL = "Ask your own question";
  * chat has readings for (utils/ai/questions.js).
  */
 export const QUESTIONS = {
-  1: {
-    text: "Which of my messages made them happiest?",
-    named: "Which of my messages made {name} happiest?",
-  },
-  2: {
-    text: "Are they into me?",
-    named: "Is {name} into me?",
-    chart: "starts",
-    sample: "into",
-  },
-  4: {
-    text: "Are they losing interest?",
-    named: "Is {name} losing interest?",
-    chart: "replies",
-    sample: "worried",
-  },
-  6: { text: "How can I surprise them?", named: "How can I surprise {name}?" },
-  7: {
-    text: "How can we talk better?",
-    named: "How can {name} and I talk better?",
-    chart: "starts",
-    sample: "better",
-  },
-  8: {
-    text: "What do we keep fighting about, and how do we stop?",
-    named: "What do {name} and I keep fighting about, and how do we stop?",
-  },
-  11: {
-    text: "What can I learn from this, and do differently?",
-    chart: "messages",
-  },
-  12: {
-    text: "How do I get them back?",
-    named: "How do I get {name} back?",
-    chart: "messages",
-  },
-  13: {
-    text: "Should I text them again?",
-    named: "Should I text {name} again?",
-    chart: "starts",
-  },
-  14: { text: "When did it start going wrong?", chart: "messages" },
-  15: {
-    text: "What makes our friendship special?",
-    named: "What makes my friendship with {name} special?",
-    chart: "messages",
-  },
-  16: {
-    text: "Is this friendship one-sided?",
-    named: "Is my friendship with {name} one-sided?",
-    chart: "starts",
-    sample: "effort",
-  },
-  17: {
-    text: "Are they annoyed with me?",
-    named: "Is {name} annoyed with me?",
-    chart: "replies",
-  },
-  18: {
-    text: "How can I get closer to them?",
-    named: "How can I get closer to {name}?",
-    chart: "starts",
-  },
-  19: {
-    text: "Where do we misunderstand each other?",
-    named: "Where do {name} and I misunderstand each other?",
-  },
-  20: {
-    text: "What do they think about … ?",
-    named: "What does {name} think about … ?",
-    topic: true,
-  },
-  21: {
-    text: "What do they really think of me?",
-    named: "What does {name} really think of me?",
-    chart: "replies",
-  },
-  22: {
-    text: "Is there anything I should be worried about?",
-    chart: "messages",
-    sample: "worried",
-  },
-  23: {
-    text: "What would be a nice present for them?",
-    named: "What would be a nice present for {name}?",
-    sample: "gift",
-  },
-  25: { text: "How can I communicate better?", sample: "better" },
+  1: { named: true },
+  2: { named: true, chart: "starts", sample: "into" },
+  4: { named: true, chart: "replies", sample: "worried" },
+  6: { named: true },
+  7: { named: true, chart: "starts", sample: "better" },
+  8: { named: true },
+  11: { chart: "messages" },
+  12: { named: true, chart: "messages" },
+  13: { named: true, chart: "starts" },
+  14: { chart: "messages" },
+  15: { named: true, chart: "messages" },
+  16: { named: true, chart: "starts", sample: "effort" },
+  17: { named: true, chart: "replies" },
+  18: { named: true, chart: "starts" },
+  19: { named: true },
+  20: { named: true, topic: true },
+  21: { named: true, chart: "replies" },
+  22: { chart: "messages", sample: "worried" },
+  23: { named: true, sample: "gift" },
+  25: { sample: "better" },
 };
 
-/** Who the chat is with, and what is offered then. A group gets no questions. */
+/**
+ * Who the chat is with (`who_<id>` in the texts), and what is offered then. A
+ * group gets no questions.
+ */
 export const RELATIONSHIPS = [
-  { id: "crush", label: "My crush", questions: ["1", "2", "4", "25"] },
-  { id: "partner", label: "My partner", questions: ["6", "7", "8", "23"] },
-  { id: "ex", label: "My ex", questions: ["11", "14", "13", "12"] },
-  { id: "friend", label: "A friend", questions: ["15", "16", "17"] },
-  { id: "family", label: "Family", questions: ["19", "18"] },
-  { id: "other", label: "Someone else", questions: ["20", "21", "22"] },
-  { id: "group", label: "A group chat", questions: [] },
+  { id: "crush", questions: ["1", "2", "4", "25"] },
+  { id: "partner", questions: ["6", "7", "8", "23"] },
+  { id: "ex", questions: ["11", "14", "13", "12"] },
+  { id: "friend", questions: ["15", "16", "17"] },
+  { id: "family", questions: ["19", "18"] },
+  { id: "other", questions: ["20", "21", "22"] },
+  { id: "group", questions: [] },
 ];
 
 /** The graphic for a question: "messages", "starts", "replies" or null. */
@@ -283,18 +230,24 @@ export function callName(name = "") {
  * The question as asked, with what the reader typed; "" while that is
  * missing. With `name`, about them by name, except the reader's own.
  */
-export function questionText(id, { own = "", topic = "", name = "" } = {}) {
+export function questionText(id, t, { own = "", topic = "", name = "" } = {}) {
   if (id === OWN) return own.trim();
   const question = QUESTIONS[id];
   if (!question) return "";
-  const text =
-    name && question.named
-      ? question.named.replace("{name}", () => name)
-      : question.text;
-  if (!question.topic) return text;
-  const about = topic.trim().replace(/\?+$/, "").trim();
-  return about ? text.replace("… ?", () => `${about}?`) : "";
+  const about = topic
+    .trim()
+    .replace(/[?？]+$/, "")
+    .trim();
+  if (question.topic && !about) return "";
+  return t(`questionFirst.q${id}${name && question.named ? "_name" : ""}`, {
+    name,
+    topic: about,
+  });
 }
+
+/** The same as offered, before anything is typed. */
+export const questionLabel = (id, t) =>
+  id === OWN ? t("toolsAi.askCustom") : questionText(id, t, { topic: "…" });
 
 /**
  * What the AI flow opens with (composables/useAiFlow.ts): the question as a

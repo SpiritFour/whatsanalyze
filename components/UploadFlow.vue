@@ -58,12 +58,16 @@
 
     <!-- Question first (utils/questionFirst.js): who the chat is with -->
     <div v-if="step === WHO" class="upload-flow__body" data-testid="ask-who">
-      <h2 :id="titleId" class="upload-flow__title">Who is this chat with?</h2>
-      <p class="upload-flow__text">Then pick what you want to know.</p>
+      <h2 :id="titleId" class="upload-flow__title">
+        {{ t("questionFirst.whoTitle") }}
+      </h2>
+      <p class="upload-flow__text">{{ t("questionFirst.whoText") }}</p>
       <ul class="upload-flow__apps">
         <li v-for="one in RELATIONSHIPS" :key="one.id">
           <button type="button" class="upload-flow__app" @click="pickWho(one)">
-            <span class="upload-flow__app-name">{{ one.label }}</span>
+            <span class="upload-flow__app-name">{{
+              t(`questionFirst.who_${one.id}`)
+            }}</span>
             <AppIcon
               name="mdi-chevron-right"
               size="22"
@@ -78,14 +82,15 @@
     <template v-else-if="step === WHAT">
       <div class="upload-flow__body" data-testid="ask-what">
         <h2 :id="titleId" class="upload-flow__title">
-          What do you want to know?
+          {{ t("questionFirst.whatTitle") }}
         </h2>
         <p class="upload-flow__text">
-          Pick up to {{ MAX_PICKS }}. {{ questionFirst.freeNote.value }} Pro
-          answers all of them right away.
+          {{ t("questionFirst.whatText", { n: MAX_PICKS }) }}
+          {{ questionFirst.freeNote.value }}
+          {{ t("questionFirst.proAll") }}
         </p>
         <ul class="upload-flow__apps">
-          <li v-for="id in [...who.questions, OWN]" :key="id">
+          <li v-for="id in [...(who?.questions ?? []), OWN]" :key="id">
             <button
               type="button"
               class="upload-flow__app"
@@ -94,7 +99,7 @@
               @click="picked = togglePick(picked, id)"
             >
               <span class="upload-flow__app-name">{{
-                id === OWN ? OWN_LABEL : QUESTIONS[id].text
+                questionLabel(id, t)
               }}</span>
               <span
                 class="upload-flow__pick"
@@ -108,8 +113,8 @@
               type="text"
               class="upload-flow__typed"
               maxlength="200"
-              aria-label="What do they think about?"
-              placeholder="e.g. moving in together"
+              :aria-label="t('questionFirst.topicLabel')"
+              :placeholder="t('questionFirst.topicPlaceholder')"
             />
             <textarea
               v-if="id === OWN && picked.includes(id)"
@@ -117,7 +122,7 @@
               class="upload-flow__typed"
               rows="2"
               maxlength="300"
-              :aria-label="OWN_LABEL"
+              :aria-label="t('toolsAi.askCustom')"
               :placeholder="t('toolsAi.askCustomPlaceholder')"
             />
           </li>
@@ -131,7 +136,7 @@
           :disabled="!questions.length || questions.some((q) => !q.text)"
           @click="toApps"
         >
-          Continue
+          {{ t("hub.continue") }}
           <AppIcon name="mdi-arrow-right" size="20" />
         </button>
       </footer>
@@ -180,7 +185,11 @@
         <h2 :id="titleId" class="upload-flow__title">
           {{ t("uploadFlow.stepsTitle", { messenger: chosen.name }) }}
         </h2>
-        <ExportHelpSteps :messenger="chosen" :source="surface" />
+        <ExportHelpSteps
+          :messenger="chosen"
+          :source="surface"
+          :skip-install="askFirst"
+        />
       </div>
       <footer class="upload-flow__foot">
         <!-- For those the steps put off: see what they would get first -->
@@ -218,13 +227,13 @@
         data-testid="upload-flow-asked"
       >
         <span
-          >You want to know:
+          >{{ t("questionFirst.youWant") }}
           <strong>{{
             questionFirst.all.value.map((q) => q.text).join(" ")
           }}</strong></span
         >
         <button type="button" class="upload-flow__skip" @click="go(WHAT)">
-          Change
+          {{ t("situationWhatToReply.chatChange") }}
         </button>
       </p>
       <p class="upload-flow__text">{{ t("uploadFlow.pickText") }}</p>
@@ -275,7 +284,7 @@
       </button>
       <p class="upload-flow__privacy">
         <AppIcon name="mdi-lock-outline" size="16" />
-        {{ askFirst ? FILE_PRIVACY : t("uploadFlow.privacy") }}
+        {{ askFirst ? filePrivacy(t) : t("uploadFlow.privacy") }}
       </p>
     </div>
   </UiFlowSheet>
@@ -297,14 +306,14 @@ import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import {
-  FILE_PRIVACY,
   MAX_PICKS,
   OWN,
-  OWN_LABEL,
   QUESTIONS,
   RELATIONSHIPS,
   UPLOAD_QUERY,
   UPLOAD_STEPS,
+  filePrivacy,
+  questionLabel,
   questionText,
   togglePick,
 } from "~/utils/questionFirst";
@@ -362,8 +371,9 @@ const step = ref<number>(
 );
 
 type Relationship = (typeof RELATIONSHIPS)[number];
-const who = ref<Relationship>(
-  RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? RELATIONSHIPS[0],
+/** Null until they said: after "Skip to upload", or from the sample. */
+const who = ref<Relationship | null>(
+  RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? null,
 );
 const picked = ref<string[]>(draft?.picked ?? []);
 const topic = ref(draft?.topic ?? "");
@@ -371,14 +381,14 @@ const own = ref(draft?.own ?? "");
 const questions = computed(() =>
   picked.value.map((id) => ({
     id,
-    text: questionText(id, { own: own.value, topic: topic.value }),
+    text: questionText(id, t, { own: own.value, topic: topic.value }),
     ...(QUESTIONS[id]?.topic && { topic: topic.value }),
   })),
 );
 /** The steps of this visit; a group chat has no questions. */
 const order = computed(() => {
   if (!props.askFirst) return [1, 2, STEPS];
-  return who.value.questions.length
+  return !who.value || who.value.questions.length
     ? [WHO, WHAT, 1, 2, STEPS]
     : [WHO, 1, 2, STEPS];
 });
@@ -404,7 +414,9 @@ function go(next: number) {
 }
 
 function back() {
-  const before = order.value[position.value - 2];
+  let before = order.value[position.value - 2];
+  // What they want to know depends on who it is about.
+  if (before === WHAT && !who.value) before = WHO;
   if (!props.askFirst) {
     step.value = before;
     return;
@@ -441,6 +453,8 @@ if (props.askFirst) {
   );
   // Closed, or a chat is here: the steps go from the history with it.
   onBeforeUnmount(() => {
+    // Nothing said yet: the next time starts with the questions.
+    if (!who.value) questionFirst.keepDraft(null);
     const { query: now, hash } = router.currentRoute.value;
     if (!now[UPLOAD_QUERY]) return;
     const steps =
@@ -460,7 +474,7 @@ if (props.askFirst) {
 /** For going on after a look at the sample, a reload or closing the flow. */
 const keepDraft = (at = step.value) =>
   questionFirst.keepDraft({
-    who: who.value.id,
+    who: who.value?.id ?? "",
     picked: picked.value,
     topic: topic.value,
     own: own.value,
@@ -469,7 +483,7 @@ const keepDraft = (at = step.value) =>
   });
 
 function pickWho(one: Relationship) {
-  if (who.value.id !== one.id) picked.value = [];
+  if (who.value?.id !== one.id) picked.value = [];
   who.value = one;
   if (one.questions.length) {
     go(WHAT);

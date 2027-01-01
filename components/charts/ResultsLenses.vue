@@ -63,6 +63,7 @@
         <AppIcon name="mdi-creation-outline" size="18" />
         {{ t(current.aiLabel) }}
       </NuxtLink>
+      <AiAskNote :sample="chatData.sample" class="lenses__how" />
     </div>
   </section>
 </template>
