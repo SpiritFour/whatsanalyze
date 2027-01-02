@@ -582,6 +582,7 @@ test.describe("question first", () => {
     await box(page).getByTestId("upload-try-now").click();
     await option(page, "Someone else").click();
     const typed = flow(page).getByTestId("ask-who-other");
+    await expect(typed).toBeInViewport({ ratio: 1 });
     await typed.fill(`<b>My boss</b>${"x".repeat(100)}`);
     expect(await typed.inputValue()).toHaveLength(60);
     await flow(page).getByTestId("ask-who-continue").click();

@@ -81,6 +81,7 @@
             </button>
             <input
               v-if="one.id === OTHER && who?.id === OTHER"
+              ref="otherField"
               v-model="other"
               type="text"
               class="upload-flow__typed"
@@ -405,6 +406,7 @@ const who = ref<Relationship | null>(
   RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? null,
 );
 const other = ref(draft?.other ?? "");
+const otherField = ref<HTMLInputElement[] | null>(null);
 /** Without one picked when it was still offered: it couldn't be dropped here. */
 const picked = ref<string[]>(
   draft?.picked.filter((id) => id === OWN || id in QUESTIONS) ?? [],
@@ -515,8 +517,14 @@ function pickWho(one: Relationship) {
     other.value = "";
   }
   who.value = one;
-  // "Someone else" may say who first.
-  if (one.id !== OTHER) go(WHAT);
+  if (one.id !== OTHER) {
+    go(WHAT);
+    return;
+  }
+  // They may say who first: the field is not left behind the footer.
+  void nextTick(() =>
+    otherField.value?.[0]?.scrollIntoView({ block: "center" }),
+  );
 }
 
 /** "Nothing in particular": instead of any question, not beside one. */
