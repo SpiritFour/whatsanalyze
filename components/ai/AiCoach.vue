@@ -440,6 +440,7 @@ import {
   knownFacts,
   idLines,
   readerText,
+  fullPlaceholders,
   restoreNames,
   sample as sampleLines,
 } from "~/utils/ai/digest";
@@ -1229,7 +1230,10 @@ async function send() {
           ...options,
         },
       );
-      reply = cloud.reply;
+      // Before it is cut at its citations, and goes back with the next turn.
+      reply = questionFirst.on.value
+        ? fullPlaceholders(cloud.reply, names, props.language)
+        : cloud.reply;
       sentNow = { sample: transcript, excerpts: excerpts ?? "", known };
       if (cloud.free) freeLeft.value = cloud.allowance.remaining;
       else emit("allowance", cloud.allowance);

@@ -500,6 +500,27 @@ test.describe("question first", () => {
     });
   }
 
+  test("names everyone where the AI cut a placeholder to its letter", async ({
+    page,
+  }) => {
+    await stubCallable(page, "analyzeChatAi", {
+      ...PREVIEW,
+      insights: {
+        ...PREVIEW.insights,
+        answer: "Person A writes most. So: A brings stories, B makes plans.",
+        highlights: ["A parrot steals the scene"],
+      },
+    });
+    await page.goto(ON);
+    await upload(page, "A group chat", ["Who keeps the group alive?"], GROUP);
+    await page.getByTestId("my-question-ask").click();
+    const flow = page.getByTestId("ai-flow");
+    await expect(flow).toContainText(
+      "Tariq writes most. So: Tariq brings stories, Mia makes plans.",
+    );
+    await expect(flow).toContainText("A parrot steals the scene");
+  });
+
   test("a group has questions and a graphic of its own @mobile", async ({
     page,
   }) => {

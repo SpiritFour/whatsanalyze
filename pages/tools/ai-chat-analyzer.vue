@@ -865,6 +865,7 @@ import {
   countLines,
   knownFacts,
   readerText,
+  fullPlaceholders,
   restoreNames,
   tidyInsights,
 } from "~/utils/ai/digest";
@@ -2548,10 +2549,15 @@ async function run(mode: Mode, via?: "fallback") {
         factsText(counted),
         notableBadges(counted),
       );
-      result = cloud.insights;
+      // "A" for "Person A" in a summing-up sentence, "question first" only.
+      const inFull = <T,>(said: T): T =>
+        questionFirst.on.value
+          ? fullPlaceholders(said, names, language.value)
+          : said;
+      result = inFull(cloud.insights);
       if (cloud.allowance) allowance.value = cloud.allowance;
       // Locked cards' titles name people too.
-      locked.value = cloud.locked && restoreNames(cloud.locked, names);
+      locked.value = cloud.locked && restoreNames(inFull(cloud.locked), names);
     } else {
       const local = await analyzeLocally(
         localModel.value!,
