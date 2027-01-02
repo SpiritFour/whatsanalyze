@@ -12,6 +12,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { z } from "zod";
 import { FieldValue } from "firebase-admin/firestore";
 import { db } from "../firebase";
+import { DAY_MS } from "../app/unlock";
 import { paypalSecret } from "../paypal/verifyPaypalSubscription";
 import {
   appCredentialSecrets,
@@ -70,7 +71,7 @@ import { nextUsage } from "./usage";
  * The browser never sends the raw chat, only the digest built in
  * utils/ai/digest.js: excerpts with names, numbers, emails and links already
  * replaced. The iOS app runs the same code (its WebEmbed copy). Nothing here
- * stores it.
+ * stores it, except a question the reader wrote (storeOwnText).
  */
 
 export const aiModel = defineString("AI_MODEL", {
@@ -228,6 +229,7 @@ const requestSchema = z.object({
   ask: optional(
     z.object({
       question: optional(z.string().max(MAX_QUESTION_CHARS)),
+      own: optional(z.boolean()),
       me: optional(z.string().max(20)),
       // What the reader says the chat doesn't show, anonymized like it.
       background: optional(z.string().max(MAX_BACKGROUND_CHARS)),
@@ -497,6 +499,33 @@ export const returnAllowance = (
     },
   ]);
 
+/**
+ * Keep a text the reader wrote, as it was sent (anonymized on the device), for
+ * the team to read in the Firebase console: never who wrote it, the chat or
+ * the answer. Don't await it: it never throws, and a failed write is only
+ * logged. `kind`: a question of their own, or who the chat is with.
+ */
+export async function storeOwnText(
+  kind: "question" | "relationship",
+  text: string,
+  language: string,
+) {
+  try {
+    const now = Date.now();
+    await db.collection("ownTexts").add({
+      kind,
+      text,
+      language,
+      writtenAt: new Date(now),
+      // Deleted then by deleteExpiredWithdrawals; the privacy policy and the
+      // AI page's FAQ (toolsAi.faq2A) name the 90 days.
+      expireAt: new Date(now + 90 * DAY_MS),
+    });
+  } catch (error: any) {
+    logger.error("Own text not stored", { code: error?.code });
+  }
+}
+
 export const analyzeChatAi = onCall(
   {
     cors: true,
@@ -568,6 +597,10 @@ export const analyzeChatAi = onCall(
         await giveBackReport();
         await returnToday([{ ref: ultraUseRef("report", caller.allowanceId) }]);
       };
+    }
+
+    if (ask?.own && ask.question && !notCounted(caller)) {
+      void storeOwnText("question", ask.question, language);
     }
 
     const startedAt = Date.now();

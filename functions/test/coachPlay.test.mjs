@@ -18,8 +18,10 @@ const envOf = (project) =>
 const PROD = envOf("whatsanalyze-80665");
 const DEV = envOf("whatsanalyze-wrapped");
 
-/** Every document by "collection/id"; only counts are written. */
+/** Every document by "collection/id"; counts, and own texts, are written. */
 const docs = new Map();
+/** How storing an own text goes. */
+let storing = async () => {};
 const snapshot = (path) => ({ data: () => docs.get(path) });
 const query = (name, filters = []) => ({
   where: (field, _op, value) => query(name, [...filters, [field, value]]),
@@ -50,6 +52,10 @@ const merge = (old = {}, data) => ({
 const db = {
   collection: (name) => ({
     ...query(name),
+    add: async (data) => {
+      await storing();
+      docs.set(`${name}/${docs.size}`, data);
+    },
     doc: (id) => ({
       id,
       path: `${name}/${id}`,
@@ -144,6 +150,7 @@ beforeEach(() => {
   Object.assign(process.env, PROD, { AI_API_KEY: "stub" });
   asked = [];
   down = false;
+  storing = async () => {};
   answer = "They will probably say sorry [m1], but I can't know [m9].";
   docs.clear();
   for (const plan of ["pro", "ultra"]) {
@@ -310,6 +317,62 @@ test("reports and play-throughs don't use up each other's stronger model", async
   );
   assert.equal(counted()["aiUltraModelUsage/sub_ultra"], 1);
   assert.equal(counted()["aiUltraPlayUsage/sub_ultra"], 1);
+});
+
+test("an own question is stored without who asked, a ready-made one is not", async () => {
+  answer = JSON.stringify({
+    answer: "They wait for you.",
+    answerShort: "",
+    answerWhy: [],
+    summary: "",
+    vibe: "",
+    timeline: { periods: [], moments: [] },
+    captions: { mood: "", balance: "" },
+    topics: [],
+    people: [],
+    dynamics: [],
+    highlights: [],
+    highlightCites: [],
+    nextSteps: { try: "", ask: "", watch: "", watchBadge: "none" },
+  });
+  const read = async (ask, credentials) => {
+    const { data, rawRequest } = request("ask", credentials);
+    const result = await analyzeChatAi.run({
+      data: { ...data, language: "de", ask },
+      rawRequest,
+    });
+    assert.equal(result.insights.answer, "They wait for you.");
+  };
+  const stored = () =>
+    [...docs]
+      .filter(([path]) => path.startsWith("ownTexts/"))
+      .map(([, data]) => data);
+  const question = "Why does Person B go quiet?";
+
+  await read({ question, own: null }, login("pro"));
+  // Our testers' questions aren't what customers want to know.
+  const tester = { email: "t@example.test", subscriptionId: "tester-1" };
+  docs.set("subscriptions/tester-1", {
+    ...docs.get("subscriptions/pro"),
+    ...tester,
+  });
+  await read({ question, own: true }, tester);
+  assert.deepEqual(stored(), []);
+
+  await read({ question, own: true, background: "We broke up" }, login("pro"));
+  const [{ writtenAt, expireAt, ...rest }] = stored();
+  assert.deepEqual(rest, { kind: "question", text: question, language: "de" });
+  assert.ok(Date.now() - writtenAt < 10_000);
+  assert.equal(expireAt - writtenAt, 90 * 86_400_000);
+
+  // Storing fails or hangs: the answer comes all the same.
+  for (storing of [
+    () => Promise.reject(new Error("stub")),
+    () => new Promise(() => {}),
+  ]) {
+    await read({ question, own: true }, login("pro"));
+  }
+  assert.equal(stored().length, 1);
 });
 
 test("both projects set the caps: a deploy stops to ask for a missing one", () => {

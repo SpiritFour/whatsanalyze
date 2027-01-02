@@ -36,6 +36,7 @@ test("a question picked by the link is chosen and sent", async ({ page }) => {
   );
   const sent = JSON.parse(calls[0].postData()).data;
   expect(sent.ask.question).toBe("How could we communicate better?");
+  expect(sent.ask.own ?? null).toBeNull();
 });
 
 // Wrapped's last slide sends ?ask=year: the year, asked in words the reader
@@ -69,6 +70,8 @@ test("Wrapped's year question is filled in and sent", async ({ page }) => {
   await expect(page.locator(".report-answer")).toContainText("mostly happened");
   const sent = JSON.parse(calls[0].postData()).data;
   expect(sent.ask.question).toMatch(/^How was our 20\d\d\?/);
+  // Our words, so not stored as a question of their own.
+  expect(sent.ask.own ?? null).toBeNull();
 });
 
 const OWN_QUESTION = "e.g. Why do our conversations always die out?";
@@ -107,6 +110,7 @@ test("a question of their own instead of the link's can be typed @mobile @ios", 
   await expect(page.locator(".report-answer")).toContainText("wait for");
   const sent = JSON.parse(calls[0].postData()).data;
   expect(sent.ask.question).toBe("Why do we go quiet?");
+  expect(sent.ask.own).toBe(true);
 });
 
 // The button used to be grey with the reason far below it.
@@ -197,6 +201,7 @@ test("the home page's present asks for a gift idea", async ({ page }) => {
   expect(sent.ask.question).toBe(
     "What would be the best present for your chat partner?",
   );
+  expect(sent.ask.own ?? null).toBeNull();
 });
 
 // From 20 December to 15 January the home page's AI card asks the New

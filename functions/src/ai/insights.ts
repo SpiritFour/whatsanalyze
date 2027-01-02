@@ -93,6 +93,8 @@ export interface ChatDigest {
  */
 export interface AiAsk {
   question?: string;
+  /** The reader wrote the question: not a ready-made one, nor our wording. */
+  own?: boolean;
   me?: string;
   background?: string;
   /**

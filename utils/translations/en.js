@@ -2393,7 +2393,7 @@ export default {
       "Yes. The cloud AI gives you a free preview without an account: the summary, the answer to your question and a first look at each section. The full cloud report is part of the WhatsAnalyze subscription. The on-device mode is free in full and needs no account: a small AI model downloads once into your browser and analyzes the chat locally, on devices that can run it.",
     faq2Q: "Is my chat uploaded when I use AI?",
     faq2A:
-      "With on-device AI, nothing is uploaded at all. With cloud AI, only anonymized excerpts are sent: your browser replaces the names of everyone in the chat with placeholders and removes phone numbers, emails and links first, and you can see exactly what is sent before you start. We don't store it, and our AI provider doesn't use it for training.",
+      "With on-device AI, nothing is uploaded at all. With cloud AI, only anonymized excerpts are sent: your browser replaces the names of everyone in the chat with placeholders and removes phone numbers, emails and links first, and you can see exactly what is sent before you start. We don't store your chat or the answer. Only if you write a question of your own do we keep its text, as it is sent, with the time and language for 90 days, without noting who asked, to learn what people want to know. Our AI provider uses none of this for training.",
     faq3Q: "Which AI models do you use?",
     faq3A:
       "On your device: a small open model that runs in your browser through WebGPU — Qwen 3.5 (2B) on computers, Llama 3.2 (1B) on phones. In the cloud: a current model from Anthropic (Claude) or OpenAI (GPT), whichever gives the best results at the time.",
