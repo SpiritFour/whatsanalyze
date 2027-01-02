@@ -17,8 +17,6 @@ export interface AskedQuestion {
   id: string;
   /** As the AI gets it: never with the other person's name. */
   text: string;
-  /** What was typed into it, for the one that asks "about …". */
-  topic?: string;
   /** The AI has answered it. */
   answered?: boolean;
 }
@@ -45,7 +43,6 @@ export interface UploadDraft {
   /** A RELATIONSHIPS id; "" before they said. */
   who: string;
   picked: string[];
-  topic: string;
   own: string;
   /** A SUPPORTED_MESSENGERS id. */
   app: string;
@@ -105,7 +102,6 @@ export function useQuestionFirst() {
     keepDraft({
       who: "",
       picked: [],
-      topic: "",
       own: "",
       app: "whatsapp",
       ...draft.value,
@@ -151,7 +147,7 @@ export function useQuestionFirst() {
   const withNames = (questions: AskedQuestion[], name = ""): ShownQuestion[] =>
     questions.map((q) => ({
       ...q,
-      shown: questionText(q.id, t, { topic: q.topic, name }) || q.text,
+      shown: questionText(q.id, t, { name }) || q.text,
     }));
 
   const all = computed(() =>

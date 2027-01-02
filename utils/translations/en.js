@@ -3368,8 +3368,6 @@ export default {
     whatTitle: "What do you want to know?",
     whatText: "Pick up to {n}.",
     proAll: "Pro answers all of them right away.",
-    topicLabel: "What do they think about?",
-    topicPlaceholder: "e.g. moving in together",
     youWant: "You want to know:",
     fileRead:
       "Your file is read on this device. Only if you ask the AI is text from the chat sent.",
@@ -3460,8 +3458,6 @@ export default {
     q18_name: "How can I get closer to {name}?",
     q19: "Where do we misunderstand each other?",
     q19_name: "Where do {name} and I misunderstand each other?",
-    q20: "What do they think about {topic}?",
-    q20_name: "What does {name} think about {topic}?",
     q21: "What do they really think of me?",
     q21_name: "What does {name} really think of me?",
     q22: "Is there anything I should be worried about?",

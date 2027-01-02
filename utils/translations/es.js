@@ -3401,8 +3401,6 @@ export default {
     whatTitle: "¿Qué quieres saber?",
     whatText: "Elige hasta {n}.",
     proAll: "Con Pro recibes todas las respuestas al momento.",
-    topicLabel: "¿Sobre qué quieres saber su opinión?",
-    topicPlaceholder: "p. ej. vivir juntos",
     youWant: "Quieres saber:",
     fileRead:
       "Tu archivo se lee en este dispositivo. Solo se envía texto del chat si preguntas a la IA.",
@@ -3498,8 +3496,6 @@ export default {
     q18_name: "¿Cómo puedo acercarme más a {name}?",
     q19: "¿En qué nos malinterpretamos?",
     q19_name: "¿En qué nos malinterpretamos {name} y yo?",
-    q20: "¿Qué piensa la otra persona sobre {topic}?",
-    q20_name: "¿Qué piensa {name} sobre {topic}?",
     q21: "¿Qué piensa realmente de mí la otra persona?",
     q21_name: "¿Qué piensa {name} realmente de mí?",
     q22: "¿Hay algo que deba preocuparme?",

@@ -3447,8 +3447,6 @@ export default {
     whatTitle: "Que voulez-vous savoir ?",
     whatText: "Choisissez-en jusqu'à {n}.",
     proAll: "Avec Pro, vous recevez toutes les réponses tout de suite.",
-    topicLabel: "Sur quoi voulez-vous connaître son avis ?",
-    topicPlaceholder: "p. ex. notre emménagement",
     youWant: "Vous voulez savoir :",
     fileRead:
       "Votre fichier est lu sur cet appareil. Du texte de la conversation n'est envoyé que si vous interrogez l'IA.",
@@ -3545,8 +3543,6 @@ export default {
     q18_name: "Comment me rapprocher de {name} ?",
     q19: "Sur quoi nous comprenons-nous mal ?",
     q19_name: "Sur quoi nous comprenons-nous mal, {name} et moi ?",
-    q20: "Que pense l'autre personne de ceci : {topic} ?",
-    q20_name: "Que pense {name} de ceci : {topic} ?",
     q21: "Que pense vraiment l'autre personne de moi ?",
     q21_name: "Que pense vraiment {name} de moi ?",
     q22: "Y a-t-il quelque chose qui devrait m'inquiéter ?",

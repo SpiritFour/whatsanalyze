@@ -107,15 +107,6 @@
                 >{{ picked.indexOf(id) + 1 || "" }}</span
               >
             </button>
-            <input
-              v-if="QUESTIONS[id]?.topic && picked.includes(id)"
-              v-model="topic"
-              type="text"
-              class="upload-flow__typed"
-              maxlength="200"
-              :aria-label="t('questionFirst.topicLabel')"
-              :placeholder="t('questionFirst.topicPlaceholder')"
-            />
             <textarea
               v-if="id === OWN && picked.includes(id)"
               v-model="own"
@@ -375,14 +366,15 @@ type Relationship = (typeof RELATIONSHIPS)[number];
 const who = ref<Relationship | null>(
   RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? null,
 );
-const picked = ref<string[]>(draft?.picked ?? []);
-const topic = ref(draft?.topic ?? "");
+/** Without one picked when it was still offered: it couldn't be dropped here. */
+const picked = ref<string[]>(
+  draft?.picked.filter((id) => id === OWN || id in QUESTIONS) ?? [],
+);
 const own = ref(draft?.own ?? "");
 const questions = computed(() =>
   picked.value.map((id) => ({
     id,
-    text: questionText(id, t, { own: own.value, topic: topic.value }),
-    ...(QUESTIONS[id]?.topic && { topic: topic.value }),
+    text: questionText(id, t, { own: own.value }),
   })),
 );
 /** The steps of this visit; a group chat has no questions. */
@@ -476,7 +468,6 @@ const keepDraft = (at = step.value) =>
   questionFirst.keepDraft({
     who: who.value?.id ?? "",
     picked: picked.value,
-    topic: topic.value,
     own: own.value,
     app: chosen.value.id,
     step: at,
@@ -509,8 +500,7 @@ const chosen = ref<Messenger>(
     ? getSupportedMessenger(draft.app)
     : preselected.value,
 );
-if (props.askFirst)
-  watch([step, who, picked, topic, own, chosen], () => keepDraft());
+if (props.askFirst) watch([step, who, picked, own, chosen], () => keepDraft());
 
 /** Always the order the apps are used in the visitor's country. */
 const apps = computed(() =>

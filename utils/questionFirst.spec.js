@@ -146,13 +146,9 @@ describe("the texts in every language", () => {
   it.each(Object.keys(messages))("has all of them in %s", (locale) => {
     const own = tIn(locale);
     for (const id of Object.keys(QUESTIONS)) {
-      const asked = questionText(id, own, { topic: "xyz" });
-      expect(asked).toBeTruthy();
-      expect(asked.includes("xyz")).toBe(!!QUESTIONS[id].topic);
+      expect(questionText(id, own)).toBeTruthy();
       if (QUESTIONS[id].named)
-        expect(questionText(id, own, { topic: "x", name: "Leo" })).toContain(
-          "Leo",
-        );
+        expect(questionText(id, own, { name: "Leo" })).toContain("Leo");
     }
     for (const { id } of RELATIONSHIPS)
       expect(own(`questionFirst.who_${id}`)).toBeTruthy();
@@ -181,7 +177,7 @@ describe("the other person's name", () => {
     const named = Object.fromEntries(
       Object.keys(QUESTIONS).map((id) => [
         id,
-        questionText(id, t, { topic: "us", name: "Leo" }),
+        questionText(id, t, { name: "Leo" }),
       ]),
     );
     expect(named).toEqual({
@@ -200,7 +196,6 @@ describe("the other person's name", () => {
       17: "Is Leo annoyed with me?",
       18: "How can I get closer to Leo?",
       19: "Where do Leo and I misunderstand each other?",
-      20: "What does Leo think about us?",
       21: "What does Leo really think of me?",
       22: "Is there anything I should be worried about?",
       23: "What would be a nice present for Leo?",
@@ -223,10 +218,10 @@ describe("the questions", () => {
       ex: [11, 14, 13, 12],
       friend: [15, 16, 17],
       family: [19, 18],
-      other: [20, 21, 22],
+      other: [21, 19, 22],
       group: [],
     });
-    expect(Object.values(offered).flat().sort()).toEqual(
+    expect([...new Set(Object.values(offered).flat())].sort()).toEqual(
       Object.keys(QUESTIONS).map(Number).sort(),
     );
   });
@@ -239,7 +234,7 @@ describe("the questions", () => {
     expect(by("messages")).toEqual([11, 12, 14, 15, 22]);
     expect(by("starts")).toEqual([2, 7, 13, 16, 18]);
     expect(by("replies")).toEqual([4, 17, 21]);
-    expect(by(null)).toEqual([1, 6, 8, 19, 20, 23, 25]);
+    expect(by(null)).toEqual([1, 6, 8, 19, 23, 25]);
     expect(chartFor(OWN)).toBeNull();
   });
 
@@ -255,10 +250,8 @@ describe("the questions", () => {
     expect(questionText("2", t)).toBe("Are they into me?");
     expect(questionText(OWN, t, { own: "  Why? " })).toBe("Why?");
     expect(questionText(OWN, t, { own: "  " })).toBe("");
-    expect(questionText("20", t, { topic: " " })).toBe("");
-    expect(questionText("20", t, { topic: "my $& job? " })).toBe(
-      "What do they think about my $& job?",
-    );
+    // No longer offered, but kept with chats: shown as it was asked then.
+    expect(questionText("20", t, { name: "Leo" })).toBe("");
   });
 
   it("asks the sample chat only what it has a reading for", () => {

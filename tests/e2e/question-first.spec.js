@@ -702,4 +702,58 @@ test.describe("question first", () => {
       "How can I get closer to them?",
     ]);
   });
+
+  test("someone else: the new list, also after question 20 was picked @mobile", async ({
+    page,
+  }) => {
+    await page.goto(ON);
+    // As an earlier version left it in the tab: "20" had a typed topic.
+    await page.evaluate(() => {
+      sessionStorage.setItem(
+        "whatsanalyze_questions_draft",
+        JSON.stringify({
+          who: "other",
+          picked: ["20", "21"],
+          topic: "moving",
+          own: "",
+          app: "whatsapp",
+          step: 0,
+        }),
+      );
+      sessionStorage.setItem(
+        "whatsanalyze_questions",
+        JSON.stringify({
+          questions: [
+            {
+              id: "20",
+              text: "What do they think about moving?",
+              topic: "moving",
+            },
+          ],
+          chat: null,
+        }),
+      );
+    });
+    await page.goto("/subscribe");
+    await expect(page.getByTestId("my-questions").locator("li")).toContainText(
+      "What do they think about moving?",
+    );
+    await page.goto("/");
+    await box(page).getByTestId("upload-try-now").click();
+    await expect(
+      flow(page).getByTestId("ask-what").locator(".upload-flow__app-name"),
+    ).toHaveText([
+      "What do they really think of me?",
+      "Where do we misunderstand each other?",
+      "Is there anything I should be worried about?",
+      "Ask your own question",
+    ]);
+    await expect(flow(page).locator('[aria-pressed="true"]')).toHaveText(
+      /What do they really think of me\?\s*1/,
+    );
+    // The saved one still opens with its chat.
+    await page.getByTestId("upload-flow-close").click();
+    await analyzeChat(page, CHAT);
+    await expect(card(page)).toContainText("What do they think about moving?");
+  });
 });

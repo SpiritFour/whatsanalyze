@@ -3175,8 +3175,6 @@ export default {
     whatTitle: "你想知道什麼？",
     whatText: "最多可選 {n} 個。",
     proAll: "使用 Pro 可立即取得所有回答。",
-    topicLabel: "你想知道對方對什麼事的看法？",
-    topicPlaceholder: "例如：一起住",
     youWant: "你想知道：",
     fileRead:
       "你的檔案會在這台裝置上讀取。只有在你向 AI 提問時，才會傳送聊天中的文字。",
@@ -3261,8 +3259,6 @@ export default {
     q18_name: "我怎樣才能和 {name} 更親近？",
     q19: "我們在哪些地方誤會了彼此？",
     q19_name: "{name} 和我在哪些地方誤會了彼此？",
-    q20: "對方對「{topic}」有什麼看法？",
-    q20_name: "{name} 對「{topic}」有什麼看法？",
     q21: "對方其實怎麼看我？",
     q21_name: "{name} 其實怎麼看我？",
     q22: "有什麼我應該擔心的事嗎？",

@@ -152,7 +152,6 @@ export const OWN = "own";
  * speak of the other person.
  * `chart`: the one graphic shown for it (utils/chatTrends.js, and the
  * results' own curve for "messages"); none where no curve says anything.
- * `topic`: the reader types what "…" is.
  * `sample`: the ready-made question closest to it, the only kind the sample
  * chat has readings for (utils/ai/questions.js).
  */
@@ -172,7 +171,6 @@ export const QUESTIONS = {
   17: { named: true, chart: "replies" },
   18: { named: true, chart: "starts" },
   19: { named: true },
-  20: { named: true, topic: true },
   21: { named: true, chart: "replies" },
   22: { chart: "messages", sample: "worried" },
   23: { named: true, sample: "gift" },
@@ -189,7 +187,7 @@ export const RELATIONSHIPS = [
   { id: "ex", questions: ["11", "14", "13", "12"] },
   { id: "friend", questions: ["15", "16", "17"] },
   { id: "family", questions: ["19", "18"] },
-  { id: "other", questions: ["20", "21", "22"] },
+  { id: "other", questions: ["21", "19", "22"] },
   { id: "group", questions: [] },
 ];
 
@@ -227,27 +225,21 @@ export function callName(name = "") {
 }
 
 /**
- * The question as asked, with what the reader typed; "" while that is
- * missing. With `name`, about them by name, except the reader's own.
+ * The question as asked; "" for an own one not typed yet, and for one no
+ * longer offered. With `name`, about them by name, except the reader's own.
  */
-export function questionText(id, t, { own = "", topic = "", name = "" } = {}) {
+export function questionText(id, t, { own = "", name = "" } = {}) {
   if (id === OWN) return own.trim();
   const question = QUESTIONS[id];
   if (!question) return "";
-  const about = topic
-    .trim()
-    .replace(/[?？]+$/, "")
-    .trim();
-  if (question.topic && !about) return "";
   return t(`questionFirst.q${id}${name && question.named ? "_name" : ""}`, {
     name,
-    topic: about,
   });
 }
 
 /** The same as offered, before anything is typed. */
 export const questionLabel = (id, t) =>
-  id === OWN ? t("toolsAi.askCustom") : questionText(id, t, { topic: "…" });
+  id === OWN ? t("toolsAi.askCustom") : questionText(id, t);
 
 /**
  * What the AI flow opens with (composables/useAiFlow.ts): the question as a

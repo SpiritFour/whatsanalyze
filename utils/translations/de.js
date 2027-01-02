@@ -3423,8 +3423,6 @@ export default {
     whatTitle: "Was willst du wissen?",
     whatText: "Wähle bis zu {n} Fragen.",
     proAll: "Mit Pro bekommst du alle Antworten sofort.",
-    topicLabel: "Worüber möchtest du die Meinung wissen?",
-    topicPlaceholder: "z. B. unser Zusammenziehen",
     youWant: "Du willst wissen:",
     fileRead:
       "Deine Datei wird auf diesem Gerät gelesen. Nur wenn du die KI fragst, wird Text aus dem Chat gesendet.",
@@ -3523,8 +3521,6 @@ export default {
     q18_name: "Wie kann ich {name} näherkommen?",
     q19: "Wo missverstehen wir uns?",
     q19_name: "Wo missverstehen {name} und ich uns?",
-    q20: "Was denkt die andere Person über {topic}?",
-    q20_name: "Was denkt {name} über {topic}?",
     q21: "Was denkt die andere Person wirklich über mich?",
     q21_name: "Was denkt {name} wirklich über mich?",
     q22: "Gibt es etwas, worüber ich mir Sorgen machen sollte?",
