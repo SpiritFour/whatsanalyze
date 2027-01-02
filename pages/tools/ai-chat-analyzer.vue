@@ -873,6 +873,7 @@ import {
   AI_QUESTIONS,
   SEASONAL_QUESTIONS,
   freeFirst,
+  isPairQuestion,
   isProQuestion,
   isSeasonalQuestion,
 } from "~/utils/ai/questions";
@@ -1100,8 +1101,21 @@ const presets = computed(() =>
     ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
     ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
     { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
-  ].sort((a, b) => freeFirst(a.id, b.id)),
+  ]
+    .filter((p) => offers(p.id))
+    .sort((a, b) => freeFirst(a.id, b.id)),
 );
+/**
+ * "Question first": nothing about one person in a group, and no ready-made
+ * questions again for a chat that came with picked ones.
+ */
+function offers(id: string) {
+  if (!questionFirst.on.value || !messages.value || isSample.value) return true;
+  if ([props.ask, question.value, linkedSeasonal.value, "custom"].includes(id))
+    return true;
+  if (people.value.length > 2 && isPairQuestion(id)) return false;
+  return isSeasonalQuestion(id) || !questionFirst.forChat(messages.value);
+}
 /** A seasonal question named by a link opens even out of season. */
 const offerLinked = (id: unknown) => {
   if (typeof id === "string" && isSeasonalQuestion(id)) {

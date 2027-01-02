@@ -39,10 +39,12 @@ import { useAiFlow } from "~/composables/useAiFlow";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import type { SharedChatState } from "~/composables/useChatTool";
-import { freeFirst, isProQuestion } from "~/utils/ai/questions";
+import { chatPeople } from "~/composables/useWhoAreYou";
+import { freeFirst, isPairQuestion, isProQuestion } from "~/utils/ai/questions";
 import { askPrivacy } from "~/utils/questionFirst";
 
 const props = defineProps<{ chatData: SharedChatState }>();
+const questionFirst = useQuestionFirst();
 
 // In the order people pick them on the AI page (GA4 since 2026-11-07:
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
@@ -51,14 +53,16 @@ const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
 // A seasonal question (New Year's resolutions) joins while it is in season,
 // for the reader's own chat: the sample has no reading for it.
 const inSeason = useSeasonalQuestions();
-const presets = computed(() =>
-  props.chatData?.sample
-    ? PRESETS
-    : [...inSeason.value, ...PRESETS].sort(freeFirst),
-);
+const presets = computed(() => {
+  if (props.chatData?.sample) return PRESETS;
+  const all = [...inSeason.value, ...PRESETS].sort(freeFirst);
+  return questionFirst.on.value &&
+    chatPeople(props.chatData?.messages).length > 2
+    ? all.filter((id) => !isPairQuestion(id))
+    : all;
+});
 
 const { t } = useI18n();
-const questionFirst = useQuestionFirst();
 const sharedChat = useSharedChat();
 // Opens over the results (components/ai/AiFlow.vue), not on the AI page.
 const aiFlow = useAiFlow();

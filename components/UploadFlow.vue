@@ -35,7 +35,7 @@
         t("uploadFlow.progress", { step: position, total: order.length })
       }}</span>
       <button
-        v-if="step < STEPS"
+        v-if="step > WHAT && step < STEPS"
         type="button"
         class="upload-flow__skip"
         data-testid="upload-flow-skip"
@@ -57,26 +57,54 @@
     </p>
 
     <!-- Question first (utils/questionFirst.js): who the chat is with -->
-    <div v-if="step === WHO" class="upload-flow__body" data-testid="ask-who">
-      <h2 :id="titleId" class="upload-flow__title">
-        {{ t("questionFirst.whoTitle") }}
-      </h2>
-      <p class="upload-flow__text">{{ t("questionFirst.whoText") }}</p>
-      <ul class="upload-flow__apps">
-        <li v-for="one in RELATIONSHIPS" :key="one.id">
-          <button type="button" class="upload-flow__app" @click="pickWho(one)">
-            <span class="upload-flow__app-name">{{
-              t(`questionFirst.who_${one.id}`)
-            }}</span>
-            <AppIcon
-              name="mdi-chevron-right"
-              size="22"
-              class="upload-flow__chevron"
+    <template v-if="step === WHO">
+      <div class="upload-flow__body" data-testid="ask-who">
+        <h2 :id="titleId" class="upload-flow__title">
+          {{ t("questionFirst.whoTitle") }}
+        </h2>
+        <p class="upload-flow__text">{{ t("questionFirst.whoText") }}</p>
+        <ul class="upload-flow__apps">
+          <li v-for="one in RELATIONSHIPS" :key="one.id">
+            <button
+              type="button"
+              class="upload-flow__app"
+              @click="pickWho(one)"
+            >
+              <span class="upload-flow__app-name">{{
+                t(`questionFirst.who_${one.id}`)
+              }}</span>
+              <AppIcon
+                name="mdi-chevron-right"
+                size="22"
+                class="upload-flow__chevron"
+              />
+            </button>
+            <input
+              v-if="one.id === OTHER && who?.id === OTHER"
+              v-model="other"
+              type="text"
+              class="upload-flow__typed"
+              data-testid="ask-who-other"
+              :maxlength="MAX_OTHER_CHARS"
+              :aria-label="t('questionFirst.otherLabel')"
+              :placeholder="t('questionFirst.otherLabel')"
+              @keyup.enter="go(WHAT)"
             />
-          </button>
-        </li>
-      </ul>
-    </div>
+          </li>
+        </ul>
+      </div>
+      <footer v-if="who?.id === OTHER" class="upload-flow__foot">
+        <button
+          type="button"
+          class="upload-flow__primary"
+          data-testid="ask-who-continue"
+          @click="go(WHAT)"
+        >
+          {{ t("hub.continue") }}
+          <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+      </footer>
+    </template>
 
     <!-- …and what they want to know, up to three -->
     <template v-else-if="step === WHAT">
@@ -129,6 +157,14 @@
         >
           {{ t("hub.continue") }}
           <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+        <button
+          type="button"
+          class="upload-flow__nothing"
+          data-testid="ask-nothing"
+          @click="askNothing"
+        >
+          {{ t("questionFirst.nothing") }}
         </button>
       </footer>
     </template>
@@ -297,7 +333,9 @@ import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
 import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import {
+  MAX_OTHER_CHARS,
   MAX_PICKS,
+  OTHER,
   OWN,
   QUESTIONS,
   RELATIONSHIPS,
@@ -366,6 +404,7 @@ type Relationship = (typeof RELATIONSHIPS)[number];
 const who = ref<Relationship | null>(
   RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? null,
 );
+const other = ref(draft?.other ?? "");
 /** Without one picked when it was still offered: it couldn't be dropped here. */
 const picked = ref<string[]>(
   draft?.picked.filter((id) => id === OWN || id in QUESTIONS) ?? [],
@@ -377,13 +416,9 @@ const questions = computed(() =>
     text: questionText(id, t, { own: own.value }),
   })),
 );
-/** The steps of this visit; a group chat has no questions. */
-const order = computed(() => {
-  if (!props.askFirst) return [1, 2, STEPS];
-  return !who.value || who.value.questions.length
-    ? [WHO, WHAT, 1, 2, STEPS]
-    : [WHO, 1, 2, STEPS];
-});
+const order = computed(() =>
+  props.askFirst ? [WHO, WHAT, 1, 2, STEPS] : [1, 2, STEPS],
+);
 const position = computed(() => order.value.indexOf(step.value) + 1);
 
 // With "question first" each step is a history entry of its own (?upload=),
@@ -467,6 +502,7 @@ if (props.askFirst) {
 const keepDraft = (at = step.value) =>
   questionFirst.keepDraft({
     who: who.value?.id ?? "",
+    other: other.value,
     picked: picked.value,
     own: own.value,
     app: chosen.value.id,
@@ -474,14 +510,19 @@ const keepDraft = (at = step.value) =>
   });
 
 function pickWho(one: Relationship) {
-  if (who.value?.id !== one.id) picked.value = [];
-  who.value = one;
-  if (one.questions.length) {
-    go(WHAT);
-    return;
+  if (who.value?.id !== one.id) {
+    picked.value = [];
+    other.value = "";
   }
-  questionFirst.choose([]);
-  go(1);
+  who.value = one;
+  // "Someone else" may say who first.
+  if (one.id !== OTHER) go(WHAT);
+}
+
+/** "Nothing in particular": instead of any question, not beside one. */
+function askNothing() {
+  picked.value = [];
+  toApps();
 }
 
 /** Counted without saying which: what they ask tells who it is about. */
@@ -500,7 +541,8 @@ const chosen = ref<Messenger>(
     ? getSupportedMessenger(draft.app)
     : preselected.value,
 );
-if (props.askFirst) watch([step, who, picked, own, chosen], () => keepDraft());
+if (props.askFirst)
+  watch([step, who, other, picked, own, chosen], () => keepDraft());
 
 /** Always the order the apps are used in the visitor's country. */
 const apps = computed(() =>
@@ -529,8 +571,6 @@ function skipToUpload() {
   analyticsSite.uploadFlow("skip", chosen.value.id, props.surface, {
     from_step: step.value,
   });
-  // Skipped before the questions were done: none, not the last visit's.
-  if (step.value < 1) questionFirst.choose([]);
   go(3);
 }
 
@@ -631,6 +671,23 @@ onMounted(() => {
   &:hover,
   &:focus-visible {
     background: rgba(33, 166, 141, 0.1);
+  }
+}
+
+.upload-flow__nothing {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.6rem;
+  border: 1.5px solid #e3e6e6;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $wa-accent;
   }
 }
 

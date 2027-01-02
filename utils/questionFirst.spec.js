@@ -6,6 +6,7 @@ import {
   askNote,
   callName,
   chartFor,
+  fitsGroup,
   freeNote,
   freeState,
   freeUsed,
@@ -200,6 +201,10 @@ describe("the other person's name", () => {
       22: "Is there anything I should be worried about?",
       23: "What would be a nice present for Leo?",
       25: "How can I communicate better?",
+      31: "Who keeps the group alive?",
+      32: "What is my role in the group?",
+      33: "Who gets along best here?",
+      34: "Is the group slowly going quiet?",
     });
     expect(questionText(OWN, t, { own: "Are they ok?", name: "Leo" })).toBe(
       "Are they ok?",
@@ -208,7 +213,7 @@ describe("the other person's name", () => {
 });
 
 describe("the questions", () => {
-  it("offers the brief's questions per relationship, none for a group", () => {
+  it("offers the questions per relationship", () => {
     const offered = Object.fromEntries(
       RELATIONSHIPS.map(({ id, questions }) => [id, questions.map(Number)]),
     );
@@ -219,23 +224,35 @@ describe("the questions", () => {
       friend: [15, 16, 17],
       family: [19, 18],
       other: [21, 19, 22],
-      group: [],
+      group: [31, 32, 33, 34],
     });
     expect([...new Set(Object.values(offered).flat())].sort()).toEqual(
       Object.keys(QUESTIONS).map(Number).sort(),
     );
   });
 
-  it("has the brief's graphic for each", () => {
+  it("has a graphic for each, messages over time where no other fits", () => {
     const by = (chart) =>
       Object.keys(QUESTIONS)
         .filter((id) => chartFor(id) === chart)
         .map(Number);
-    expect(by("messages")).toEqual([11, 12, 14, 15, 22]);
+    expect(by("messages")).toEqual([
+      1, 6, 8, 11, 12, 14, 15, 19, 22, 23, 25, 32, 33, 34,
+    ]);
     expect(by("starts")).toEqual([2, 7, 13, 16, 18]);
     expect(by("replies")).toEqual([4, 17, 21]);
-    expect(by(null)).toEqual([1, 6, 8, 19, 23, 25]);
-    expect(chartFor(OWN)).toBeNull();
+    expect(by("people")).toEqual([31]);
+    expect(chartFor(OWN)).toBe("messages");
+  });
+
+  it("keeps only what fits for a group", () => {
+    expect([...Object.keys(QUESTIONS), OWN].filter(fitsGroup)).toEqual([
+      "31",
+      "32",
+      "33",
+      "34",
+      OWN,
+    ]);
   });
 
   it("takes up to three, in the order picked", () => {

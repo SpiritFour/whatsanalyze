@@ -21,10 +21,15 @@
       <div class="my-question__chart">
         <ChartsLineChart v-if="chart === 'messages'" :chartdata="chat" />
         <ChartsTrendChart
-          v-else-if="trend"
+          v-else-if="chart !== 'people' && trend"
           :trend="trend"
           :duration="chart === 'replies'"
           :colors="chat.personColorMap"
+        />
+        <ChartsDonughtChart
+          v-else
+          :chartdata="chat"
+          :center-label="t('messages')"
         />
       </div>
       <p class="my-question__note">
@@ -135,6 +140,15 @@
         </li>
       </ul>
     </div>
+    <NuxtLink
+      v-if="!chatData.sample"
+      :to="aiFlow.to('custom')"
+      class="my-question__another"
+      data-testid="my-question-another"
+      @click="askAnother"
+    >
+      {{ t("toolsAi.askCustom") }}
+    </NuxtLink>
     <!-- What the sample can answer instead -->
     <div
       v-if="needsOwnChat(first)"
@@ -178,6 +192,7 @@ import {
 import { useSubscriptionStore } from "~/stores/subscription";
 import { SAMPLE_READER } from "~/utils/ai/sample";
 import { chatTrend } from "~/utils/chatTrends";
+import { participantMessages } from "~/utils/utils";
 import { formatDuration } from "~/utils/inactivity";
 import {
   askPrivacy,
@@ -195,7 +210,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ ownChat: [] }>();
 
-type Chart = "messages" | "starts" | "replies";
+type Chart = "messages" | "starts" | "replies" | "people";
 
 const { t } = useI18n();
 const questionFirst = useQuestionFirst();
@@ -210,16 +225,23 @@ const subscribeLink = useSubscribeLink(
 const first = computed(() => props.questions[0]);
 const others = computed(() => props.questions.slice(1));
 
-const wanted = computed(() => chartFor(first.value.id) as Chart | null);
+const wanted = computed(() => chartFor(first.value.id) as Chart);
 const trend = computed(() =>
   wanted.value === "starts" || wanted.value === "replies"
     ? chatTrend(props.chatData.messages, wanted.value)
     : null,
 );
-/** None for a chat too short to have a trend: then only the button. */
-const chart = computed(() =>
-  wanted.value === "messages" || trend.value ? wanted.value : null,
-);
+/** A chat with too little for its own graphic gets the messages per day. */
+const chart = computed<Chart | null>(() => {
+  if (wanted.value === "people" || trend.value) return wanted.value;
+  // All on one day: nothing over time to draw, then only the button.
+  const days = new Set(
+    participantMessages(props.chatData.messages).map((m) =>
+      m.date.toDateString(),
+    ),
+  );
+  return days.size > 1 ? "messages" : null;
+});
 
 /** The graphic in one line: totals, without judging them. */
 const headline = computed(() => {
@@ -305,6 +327,11 @@ function ask(question: ShownQuestion) {
   questionFirst.ask(question.id);
   handOver();
 }
+/** One that wasn't picked: typed in the AI flow. */
+function askAnother() {
+  questionFirst.ask("");
+  handOver();
+}
 function handOver() {
   sharedChat.value = props.chatData;
   aiFlow.tapped.value = true;
@@ -383,6 +410,15 @@ function toPro(question: ShownQuestion) {
     &:focus-visible {
       background: #0f6353;
     }
+  }
+
+  &__another {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    color: #147a67;
+    font-weight: 600;
   }
 
   &__free,

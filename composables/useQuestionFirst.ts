@@ -1,9 +1,11 @@
 import { computed } from "vue";
 import type { ChatMessage } from "~/composables/useChatTool";
+import { chatPeople } from "~/composables/useWhoAreYou";
 import { useLibrary } from "~/composables/useLibrary";
 import { chatFingerprint } from "~/utils/chatFingerprint";
 import {
   askNote,
+  fitsGroup,
   freeNote,
   freeState,
   freeUsed,
@@ -42,6 +44,8 @@ interface Asked {
 export interface UploadDraft {
   /** A RELATIONSHIPS id; "" before they said. */
   who: string;
+  /** Who "someone else" is, as typed; only ever kept here. */
+  other?: string;
   picked: string[];
   own: string;
   /** A SUPPORTED_MESSENGERS id. */
@@ -119,7 +123,7 @@ export function useQuestionFirst() {
     }
   }
 
-  /** Picked in the upload flow, for the next chat; none for a group chat. */
+  /** Picked in the upload flow, for the next chat; may be none. */
   const choose = (questions: AskedQuestion[]) =>
     keep(questions.length ? { questions, chat: null } : null);
 
@@ -129,8 +133,17 @@ export function useQuestionFirst() {
     if (!sample) keepDraft(null);
     if (!asked.value) return;
     if (asked.value.chat && !asked.value.sample) return;
+    // Asked about one person, but it is a group after all.
+    const many = !sample && chatPeople(messages).length > 2;
+    const questions = asked.value.questions.filter(
+      (q) => !many || fitsGroup(q.id),
+    );
+    if (!questions.length) {
+      keep(null);
+      return;
+    }
     keep({
-      questions: asked.value.questions.map((q) => ({ ...q, answered: false })),
+      questions: questions.map((q) => ({ ...q, answered: false })),
       chat: chatFingerprint({ chatObject: messages }),
       sample,
     });

@@ -3469,9 +3469,8 @@ export default {
     needsOwnChat:
       "Für diese Frage brauchst du deinen eigenen Chat: Die Antworten im Beispiel wurden vorab geschrieben.",
     chartOnly:
-      "Das allein beantwortet deine Frage nicht. Die KI liest auch, was ihr beide geschrieben habt.",
-    aiReads:
-      "Um das zu beantworten, liest die KI, was ihr beide geschrieben habt.",
+      "Das allein beantwortet deine Frage nicht. Die KI liest auch die Nachrichten selbst.",
+    aiReads: "Um das zu beantworten, liest die KI die Nachrichten selbst.",
     seeMine: "Meine Antwort ansehen",
     getMine: "Antwort holen",
     getFree: "Kostenlose Antwort für heute holen",
@@ -3527,5 +3526,13 @@ export default {
     q23: "Was wäre ein schönes Geschenk für die andere Person?",
     q23_name: "Was wäre ein schönes Geschenk für {name}?",
     q25: "Wie kann ich besser kommunizieren?",
+    q31: "Wer hält die Gruppe am Leben?",
+    q32: "Welche Rolle habe ich in der Gruppe?",
+    q33: "Wer versteht sich hier am besten?",
+    q34: "Schläft die Gruppe langsam ein?",
+    otherLabel: "Wer ist es? (optional)",
+    nothing: "Nichts Bestimmtes",
+    peopleTitle: "Wer wie viel schreibt",
+    peopleNote: "Nachrichten pro Person, auf deinem Gerät gezählt.",
   },
 };

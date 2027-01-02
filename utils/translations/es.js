@@ -3446,8 +3446,8 @@ export default {
     needsOwnChat:
       "Esta pregunta necesita tu propio chat: las respuestas del ejemplo se escribieron de antemano.",
     chartOnly:
-      "Esto por sí solo no responde a tu pregunta. La IA también lee lo que os escribisteis.",
-    aiReads: "Para responder, la IA lee lo que os escribisteis.",
+      "Esto por sí solo no responde a tu pregunta. La IA también lee los propios mensajes.",
+    aiReads: "Para responder, la IA lee los propios mensajes.",
     seeMine: "Ver mi respuesta",
     getMine: "Obtener mi respuesta",
     getFree: "Obtener la respuesta gratis de hoy",
@@ -3502,5 +3502,13 @@ export default {
     q23: "¿Qué sería un buen regalo para la otra persona?",
     q23_name: "¿Qué sería un buen regalo para {name}?",
     q25: "¿Cómo puedo comunicarme mejor?",
+    q31: "¿Quién mantiene vivo el grupo?",
+    q32: "¿Qué papel tengo en el grupo?",
+    q33: "¿Quiénes se llevan mejor aquí?",
+    q34: "¿Se está apagando poco a poco el grupo?",
+    otherLabel: "¿Quién es? (opcional)",
+    nothing: "Nada en particular",
+    peopleTitle: "Cuánto escribe cada persona",
+    peopleNote: "Mensajes por persona, contados en tu dispositivo.",
   },
 };

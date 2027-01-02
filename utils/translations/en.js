@@ -3409,8 +3409,8 @@ export default {
     needsOwnChat:
       "This question needs your own chat: the sample's answers were written in advance.",
     chartOnly:
-      "This alone doesn't answer your question. The AI also reads what you two wrote.",
-    aiReads: "The AI reads what you two wrote to answer this.",
+      "This alone doesn't answer your question. The AI also reads the messages themselves.",
+    aiReads: "To answer this, the AI reads the messages themselves.",
     seeMine: "See my answer",
     getMine: "Get my answer",
     getFree: "Get today's free answer",
@@ -3464,5 +3464,13 @@ export default {
     q23: "What would be a nice present for them?",
     q23_name: "What would be a nice present for {name}?",
     q25: "How can I communicate better?",
+    q31: "Who keeps the group alive?",
+    q32: "What is my role in the group?",
+    q33: "Who gets along best here?",
+    q34: "Is the group slowly going quiet?",
+    otherLabel: "Who is it? (optional)",
+    nothing: "Nothing in particular",
+    peopleTitle: "Who writes how much",
+    peopleNote: "Messages per person, counted on your device.",
   },
 };

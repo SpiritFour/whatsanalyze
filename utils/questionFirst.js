@@ -151,7 +151,7 @@ export const OWN = "own";
  * reader's eyes only: the AI gets the other. Without it the question doesn't
  * speak of the other person.
  * `chart`: the one graphic shown for it (utils/chatTrends.js, and the
- * results' own curve for "messages"); none where no curve says anything.
+ * results' own "messages" per day and "people"), where not "messages".
  * `sample`: the ready-made question closest to it, the only kind the sample
  * chat has readings for (utils/ai/questions.js).
  */
@@ -162,25 +162,29 @@ export const QUESTIONS = {
   6: { named: true },
   7: { named: true, chart: "starts", sample: "better" },
   8: { named: true },
-  11: { chart: "messages" },
-  12: { named: true, chart: "messages" },
+  11: {},
+  12: { named: true },
   13: { named: true, chart: "starts" },
-  14: { chart: "messages" },
-  15: { named: true, chart: "messages" },
+  14: {},
+  15: { named: true },
   16: { named: true, chart: "starts", sample: "effort" },
   17: { named: true, chart: "replies" },
   18: { named: true, chart: "starts" },
   19: { named: true },
   21: { named: true, chart: "replies" },
-  22: { chart: "messages", sample: "worried" },
+  22: { sample: "worried" },
   23: { named: true, sample: "gift" },
   25: { sample: "better" },
+  // Not in the brief: about a group
+  31: { chart: "people" },
+  32: {},
+  33: {},
+  34: {},
 };
 
-/**
- * Who the chat is with (`who_<id>` in the texts), and what is offered then. A
- * group gets no questions.
- */
+const GROUP_QUESTIONS = ["31", "32", "33", "34"];
+
+/** Who the chat is with (`who_<id>` in the texts), and what is offered then. */
 export const RELATIONSHIPS = [
   { id: "crush", questions: ["1", "2", "4", "25"] },
   { id: "partner", questions: ["6", "7", "8", "23"] },
@@ -188,11 +192,18 @@ export const RELATIONSHIPS = [
   { id: "friend", questions: ["15", "16", "17"] },
   { id: "family", questions: ["19", "18"] },
   { id: "other", questions: ["21", "19", "22"] },
-  { id: "group", questions: [] },
+  { id: "group", questions: GROUP_QUESTIONS },
 ];
 
-/** The graphic for a question: "messages", "starts", "replies" or null. */
-export const chartFor = (id) => QUESTIONS[id]?.chart ?? null;
+/** The one someone can say more about, in their words (at most this long). */
+export const OTHER = "other";
+export const MAX_OTHER_CHARS = 60;
+
+/** Makes sense in a chat of more than two: the rest is about one person. */
+export const fitsGroup = (id) => id === OWN || GROUP_QUESTIONS.includes(id);
+
+/** The graphic for a question: "messages", "starts", "replies" or "people". */
+export const chartFor = (id) => QUESTIONS[id]?.chart ?? "messages";
 
 /** Picks a question, or drops it again; a fourth is not taken. */
 export function togglePick(picked, id) {
