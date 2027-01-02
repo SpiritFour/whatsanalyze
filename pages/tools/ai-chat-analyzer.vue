@@ -1047,6 +1047,8 @@ const people = computed<string[]>(() => {
 const me = ref<string | null>(null);
 const question = ref<string | null>(null);
 const customQuestion = ref("");
+/** What we wrote into that box ourselves (?ask=year, ?ask=present). */
+const ourQuestion = ref("");
 /**
  * What the reader says the chat doesn't show ("we broke up in July"), as
  * typed: anonymized only on its way to the model (askFor), and the coach's
@@ -1160,14 +1162,16 @@ onMounted(() => {
   // chat has readings for the presets only (static/sample/ai/).
   if (!question.value && ask === "year") {
     question.value = "custom";
-    customQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
+    ourQuestion.value = t("wrappedAi.question", { year: getTargetYear() });
+    customQuestion.value = ourQuestion.value;
     linkAsked.value = true;
   }
   // ?ask=present, from the present on the home page: the best present for
   // the other person, asked as a typed question like ?ask=year.
   if (!question.value && ask === "present") {
     question.value = "custom";
-    customQuestion.value = t("homeLanding.features.aiQuestion");
+    ourQuestion.value = t("homeLanding.features.aiQuestion");
+    customQuestion.value = ourQuestion.value;
     linkAsked.value = true;
   }
   // ?try=sample, from a sent reading's "Try the sample first"
@@ -1290,6 +1294,12 @@ function askFor(
       ? Object.keys(names).find((alias) => names[alias] === me.value)
       : undefined,
     question: readerText(anonymize, modelQuestion.value, MAX_QUESTION_CHARS),
+    // Written by the reader: the function keeps those (storeOwnText).
+    own:
+      (question.value === "custom" &&
+        !!askedQuestion.value &&
+        askedQuestion.value !== ourQuestion.value) ||
+      undefined,
     background: readerText(anonymize, background.value, MAX_BACKGROUND_CHARS),
     // A Pro question is one the function shapes the reading for by its id.
     preset: proQuestion.value ? (question.value as AiAsk["preset"]) : undefined,

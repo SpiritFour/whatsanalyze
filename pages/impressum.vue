@@ -1581,13 +1581,17 @@
               KI-Anbieter weiterleitet und dessen Antwort an Ihren Browser oder
               die App zurückgibt. Erst auf Ihrem Gerät werden die echten Namen
               wieder eingesetzt. Wir speichern weder die Auszüge noch die
-              Antworten. Damit wir die Nutzung begrenzen können, zählen wir die
-              Auswertungen je Tag: bei Abonnenten unter ihrer Abo-Kennung, bei
-              der kostenlosen Vorschau unter einem Hashwert aus IP-Adresse und
-              Datum, der nach zwei Tagen gelöscht wird. Bei Abonnenten prüft
-              unser Server dazu E-Mail-Adresse und Abo-Kennung (bzw. den
-              Kaufbeleg aus der App); diese Angaben erhält der KI-Anbieter
-              nicht.
+              Antworten. Formulieren Sie für eine Auswertung auf der Website
+              selbst eine Frage, speichern wir deren Text so, wie er an die KI
+              geht, mit Zeitpunkt und Sprache, aber ohne Angaben dazu, wer
+              gefragt hat. Wir lesen diese Fragen, um zu erfahren, was Nutzer
+              wissen möchten, und löschen sie nach 90 Tagen. Damit wir die
+              Nutzung begrenzen können, zählen wir die Auswertungen je Tag: bei
+              Abonnenten unter ihrer Abo-Kennung, bei der kostenlosen Vorschau
+              unter einem Hashwert aus IP-Adresse und Datum, der nach zwei Tagen
+              gelöscht wird. Bei Abonnenten prüft unser Server dazu
+              E-Mail-Adresse und Abo-Kennung (bzw. den Kaufbeleg aus der App);
+              diese Angaben erhält der KI-Anbieter nicht.
             </p>
             <h4>Empfänger:</h4>
             <p>
@@ -1610,7 +1614,9 @@
               Art. 6 Abs. 1 lit. f DSGVO: Ihr und unser berechtigtes Interesse
               an der gewünschten Auswertung. Deren Interessen schützen wir,
               indem Namen und Kontaktdaten vor dem Absenden ersetzt werden und
-              wir nichts davon speichern.
+              wir die Auszüge nicht speichern. Selbst formulierte Fragen
+              speichern wir auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO: unser
+              berechtigtes Interesse, unser Angebot zu verbessern.
             </p>
             <h4>Drittlandtransfer:</h4>
             <p>

@@ -74,6 +74,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Questions people wrote for the AI (analyzeChatAi), read in the console.
+    match /ownTexts/{id} {
+      allow read, write: if false;
+    }
+
     // Left over from the Trigger Email extension; nothing reads them now.
     match /mailTemplates/{id} {
       allow read, write: if false;
