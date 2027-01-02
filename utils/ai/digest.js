@@ -501,13 +501,17 @@ export function fullPlaceholders(answer, names, language) {
   const known = (letter) => !!names[`Person ${letter}`];
   const words = LETTER_WORDS[language] ?? "";
 
+  // People whose letter opens a clause in this part of a sentence.
+  const clauses = (part) =>
+    [...part.matchAll(NEXT_CLAUSE)].filter((m) => known(m[1])).length;
   // Whether a letter that is also a word stands for a person after all.
-  const opensClause = (rest) => {
+  const opensClause = (before, rest) => {
     const sentence = rest.split(/[.!?\n]/)[0];
     if (!sentence.trim() || known(LISTED.exec(sentence)?.[1])) return true;
-    const others = [...sentence.matchAll(NEXT_CLAUSE)].filter((m) =>
-      known(m[1]),
-    ).length;
+    const others = clauses(sentence);
+    // ", E aparece de noche": the word would be lowercase there.
+    if (/,\s*$/.test(before))
+      return others + clauses(before.split(/[.!?\n]/).at(-1)) > 0;
     return (
       others > 1 ||
       (others === 1 && language === "en" && ENGLISH_VERB.test(sentence))
@@ -530,7 +534,7 @@ export function fullPlaceholders(answer, names, language) {
     const starts = (part) => /(?:^|[.!?…:;–—•*(\n。：；（])\s*$/u.test(part);
     const isWord = words.includes(letter);
     if (starts(text) || (isWord && /,\s*$/.test(text)))
-      return !isWord || owns || opensClause(rest);
+      return !isWord || owns || opensClause(text, rest);
     // "20 C"
     if (/\d\s*$/.test(text)) return false;
     const word = /[\p{L}\p{M}]+(?=\s*$)/u.exec(text);

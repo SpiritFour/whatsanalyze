@@ -586,6 +586,11 @@ describe("fullPlaceholders", () => {
       "A saluda, B pregunta y C ríe.",
       "Anna saluda, Tom pregunta y Mia ríe.",
     ],
+    [
+      "es",
+      "Ana anima, C confirma, A aparece de noche.",
+      "Ana anima, Mia confirma, Anna aparece de noche.",
+    ],
     ["ja", "Aは計画、Bは返信。", "Annaは計画、Tomは返信。"],
   ])("writes a shortened placeholder out (%s): %s", (language, said, shown) => {
     expect(named(said, language)).toBe(shown);
