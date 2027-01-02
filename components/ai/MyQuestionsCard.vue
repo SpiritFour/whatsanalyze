@@ -385,6 +385,11 @@ function toPro(question: ShownQuestion) {
   &__chart {
     position: relative;
     height: 220px;
+
+    // The ring keeps its shape, so it is narrower than the card.
+    :deep(canvas) {
+      margin-inline: auto;
+    }
   }
 
   &__note {
