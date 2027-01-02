@@ -70,6 +70,7 @@
           :style="{ '--messenger-brand': helpMessenger.color }"
         >
           <template v-if="isDragging">{{ t("fileDrop") }}</template>
+          <template v-else-if="heading">{{ heading }}</template>
           <MessengerLabel v-else :label="title" :name="helpMessenger.name" />
         </span>
       </label>
@@ -230,6 +231,7 @@
       :input-id="fileInputId"
       :offer-sample="offerSample"
       :start-at="flowStep"
+      :ask-first="askFirst"
       :trigger="flowOnly && !flowRetry ? flowTrigger : undefined"
       :error="flowOnly && !loading ? flowError : ''"
       @close="closeFlow"
@@ -246,6 +248,7 @@ import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import type { WrongFile } from "~/utils/wrongFile";
+import { UPLOAD_QUERY } from "~/utils/questionFirst";
 
 const props = withDefaults(
   defineProps<{
@@ -257,6 +260,10 @@ const props = withDefaults(
     loading?: boolean;
     /** What the box offers, with {messenger}: the page's report or tool. */
     title?: string;
+    /** The same as plain text, in place of `title`. */
+    heading?: string;
+    /** The flow starts with who the chat is with (utils/questionFirst.js). */
+    askFirst?: boolean;
     /** The main button's text. */
     cta?: string;
     /** The chat on screen below the box, named in it (the tools). */
@@ -295,6 +302,8 @@ const props = withDefaults(
     multiple: false,
     loading: false,
     title: "uploadFlow.reportTitle",
+    heading: "",
+    askFirst: false,
     cta: "uploadFlow.tryNow",
     current: null,
     offerSample: true,
@@ -407,6 +416,17 @@ function openFlow(step: 1 | 2, messenger = helpMessenger.value.id) {
   flowMessenger.value = messenger;
   flowStep.value = step;
 }
+
+// "Question first" has the flow's step in the address: a reload, or the
+// browser's forward button, opens it there again.
+const route = useRoute();
+watch(
+  () => props.askFirst && !!route.query[UPLOAD_QUERY],
+  (open) => {
+    if (open && !flowStep.value) openFlow(1);
+  },
+  { immediate: true },
+);
 
 /**
  * The export steps after a wrong file, for the app it came from. An export

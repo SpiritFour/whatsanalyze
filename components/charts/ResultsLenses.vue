@@ -63,6 +63,7 @@
         <AppIcon name="mdi-creation-outline" size="18" />
         {{ t(current.aiLabel) }}
       </NuxtLink>
+      <AiAskNote :sample="chatData.sample" class="lenses__how" />
     </div>
   </section>
 </template>
@@ -158,6 +159,7 @@ const aiPath = computed(() => aiFlow.to(current.value.ask));
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {
   sharedChat.value = props.chatData;
+  aiFlow.tapped.value = true;
   analyticsTools.ctaClick(`lens_${current.value.id}`, "ai");
 }
 </script>

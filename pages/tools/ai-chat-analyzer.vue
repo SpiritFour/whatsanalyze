@@ -66,7 +66,7 @@
     >
       <p class="ai-send__asked">
         <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
-        {{ askedQuestion }}
+        {{ shownQuestion }}
       </p>
       <template v-if="autoLeft !== null">
         <AiSendCountdown :left="autoLeft" :seconds="AI_SEND_SECONDS" />
@@ -97,14 +97,14 @@
       theme="light"
       :eyebrow="t('toolsAi.chooseEyebrow')"
       :title="t('toolsAi.chooseTitle')"
-      :text="t('toolsAi.chooseText')"
+      :text="chooseText"
     >
       <!-- Arriving with a question picked (the analyzer's "Ask AI" chips):
            that question and the button that answers it come first, and
            the rest of "Make it personal" waits behind one toggle -->
       <div class="choose" :class="{ 'choose--asked': askedFirst }">
         <button
-          v-if="askedFirst && !askBlocked"
+          v-if="askedFirst && (!askBlocked || questionFirst.on.value)"
           type="button"
           class="ask-toggle"
           :aria-expanded="askOpen"
@@ -121,7 +121,9 @@
         </button>
         <!-- Optional: who the reader is and what they want to know -->
         <div
-          v-show="!askedFirst || askOpen || askBlocked"
+          v-show="
+            !askedFirst || askOpen || (askBlocked && !questionFirst.on.value)
+          "
           id="ai-ask"
           class="ask"
         >
@@ -238,7 +240,7 @@
                 class="mode-card__asked"
               >
                 <span class="mono-label">{{ t("toolsAi.askedLabel") }}</span>
-                {{ askedQuestion }}
+                {{ shownQuestion }}
               </p>
               <div class="mode-card__head">
                 <AppIcon :name="mode.icon" size="28" :color="mode.color" />
@@ -265,6 +267,20 @@
                   {{ con }}
                 </li>
               </ul>
+
+              <!-- "Question first": what the button waits for, right here -->
+              <div
+                v-if="questionFirst.on.value && sampleNeedsOwnChat"
+                class="ask__group"
+                data-testid="ai-needs-own-chat"
+              >
+                <p class="ask__label">{{ t("questionFirst.needsOwnChat") }}</p>
+                <div class="ask__chips">
+                  <button type="button" class="chip" @click="chooseOwnChat">
+                    {{ t("toolsAi.sampleYoursButton") }}
+                  </button>
+                </div>
+              </div>
 
               <p v-if="mode.unavailable" class="mode-card__note">
                 {{ mode.unavailable }}
@@ -302,7 +318,7 @@
                   (mode.id === 'cloud' &&
                     (sampleReadings
                       ? sampleNeedsOwnChat
-                      : allowance?.remaining === 0))
+                      : allowance?.remaining === 0 || freeBlocked))
                 "
                 @click="
                   mode.id === 'local'
@@ -314,6 +330,11 @@
               >
                 {{ mode.button }}
               </button>
+              <AiAskNote
+                v-if="mode.id === 'cloud' && !proLocked && !cloudFallback"
+                :sample="!!sampleReadings"
+                class="mode-card__sample"
+              />
               <!-- A Pro-only question: no free preview to run -->
               <p
                 v-if="mode.id === 'cloud' && proLocked && !sampleReadings"
@@ -409,7 +430,7 @@
                     size="18"
                     color="#b45309"
                   />
-                  {{ t(cloudFallback) }}
+                  {{ cloudFallback }}
                 </p>
                 <p v-if="localModel">{{ t("toolsAi.fallbackLocal") }}</p>
                 <div class="ai-fallback__actions">
@@ -437,7 +458,10 @@
                 {{ mode.crashed }}
               </p>
               <!-- On-device failed: the cloud is a click away, not a card away -->
-              <div v-if="mode.offerCloud" class="mode-card__fallback">
+              <div
+                v-if="mode.offerCloud && !freeBlocked"
+                class="mode-card__fallback"
+              >
                 <p>{{ t("toolsAi.fallbackSends") }}</p>
                 <button
                   type="button"
@@ -539,6 +563,7 @@
             {{ t("toolsAi.dataContinue") }}
           </button>
           <button
+            v-if="!freeBlocked"
             type="button"
             class="data-dialog__continue"
             :disabled="askBlocked || cloudSpent"
@@ -580,7 +605,7 @@
         </div>
         <AiReport
           v-if="report"
-          :report="report"
+          :report="shownReport!"
           :live="!!coach"
           :me="me"
           :sample="isSample"
@@ -810,6 +835,12 @@ import AiCoach from "~/components/ai/AiCoach.vue";
 import AiSendReading from "~/components/ai/AiSendReading.vue";
 import AiShareReading from "~/components/ai/AiShareReading.vue";
 import { AI_SEND_SECONDS } from "~/utils/ai/sendCountdown";
+import { useAiFlow } from "~/composables/useAiFlow";
+import {
+  useQuestionFirst,
+  type ShownQuestion,
+} from "~/composables/useQuestionFirst";
+import { askPrivacy, questionTarget } from "~/utils/questionFirst";
 import type { AiReport as AiReportData } from "~/utils/ai/report";
 import type { KeptPicture } from "~/composables/useLibrary";
 import type { ImageCard } from "~/functions/src/ai/shareImagePrompt";
@@ -834,6 +865,7 @@ import {
   countLines,
   knownFacts,
   readerText,
+  fullPlaceholders,
   restoreNames,
   tidyInsights,
 } from "~/utils/ai/digest";
@@ -842,6 +874,7 @@ import {
   AI_QUESTIONS,
   SEASONAL_QUESTIONS,
   freeFirst,
+  isPairQuestion,
   isProQuestion,
   isSeasonalQuestion,
 } from "~/utils/ai/questions";
@@ -854,6 +887,7 @@ import {
 } from "~/utils/ai/sendReading";
 import {
   SAMPLE_PICTURE_URL,
+  SAMPLE_READER,
   SAMPLE_READING_MS,
   loadSampleReadings,
   matchesSample,
@@ -1068,8 +1102,21 @@ const presets = computed(() =>
     ).map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
     ...AI_QUESTIONS.map((p) => ({ ...p, label: t(`toolsAi.ask_${p.id}`) })),
     { id: "custom", needsMe: false, label: t("toolsAi.askCustom") },
-  ].sort((a, b) => freeFirst(a.id, b.id)),
+  ]
+    .filter((p) => offers(p.id))
+    .sort((a, b) => freeFirst(a.id, b.id)),
 );
+/**
+ * "Question first": nothing about one person in a group, and no ready-made
+ * questions again for a chat that came with picked ones.
+ */
+function offers(id: string) {
+  if (!questionFirst.on.value || !messages.value || isSample.value) return true;
+  if ([props.ask, question.value, linkedSeasonal.value, "custom"].includes(id))
+    return true;
+  if (people.value.length > 2 && isPairQuestion(id)) return false;
+  return isSeasonalQuestion(id) || !questionFirst.forChat(messages.value);
+}
 /** A seasonal question named by a link opens even out of season. */
 const offerLinked = (id: unknown) => {
   if (typeof id === "string" && isSeasonalQuestion(id)) {
@@ -1097,6 +1144,13 @@ const guidePath = computed(() =>
 );
 let source: AiSource = "tool";
 /**
+ * The question asked before the upload that this reading is for
+ * (utils/questionFirst.js), from its card on the results.
+ */
+const questionFirst = useQuestionFirst();
+const aiFlow = useAiFlow();
+const mine = shallowRef<ShownQuestion | null>(null);
+/**
  * ?coach=reply, from "What should I reply?": the reader came for reply help,
  * so once there's a reading the page goes to the coach, set to reply.
  */
@@ -1110,6 +1164,16 @@ onMounted(() => {
       question.value = props.ask;
       linkAsked.value = true;
       autoArmed = !props.inline && choseLocal() === null;
+    }
+    if (questionFirst.on.value && !props.inline) {
+      const asked = questionFirst.asking(props.chat?.messages);
+      // Not when a ready-made question was tapped instead.
+      if (asked && props.ask === questionTarget(asked.id, props.chat?.sample)) {
+        mine.value = asked;
+        if (props.ask === "custom") customQuestion.value = mine.value.text;
+      }
+      autoArmed = autoArmed && aiFlow.tapped.value;
+      aiFlow.tapped.value = false;
     }
     if (props.chat?.messages?.length) {
       void onChatLoaded({
@@ -1203,6 +1267,13 @@ const askedQuestion = computed(() =>
     ? customQuestion.value.trim()
     : (presets.value.find((p) => p.id === question.value)?.label ?? ""),
 );
+/**
+ * The same with the other person's name (utils/questionFirst.js), only on the
+ * screen: what is sent, kept and shared says "they".
+ */
+const withName = (asked: string) =>
+  mine.value?.text === asked ? mine.value.shown : asked;
+const shownQuestion = computed(() => withName(askedQuestion.value));
 /**
  * The question as the model gets it: a preset with a prompt of its own
  * (utils/ai/questions.js) asks it, with what to check in the chat, in place
@@ -1509,6 +1580,13 @@ const report = computed<AiReportData | null>(() =>
       }
     : null,
 );
+const shownReport = computed(
+  () =>
+    report.value && {
+      ...report.value,
+      question: withName(report.value.question),
+    },
+);
 /** Why this device can't run the on-device AI, once checked; null if it can. */
 const localUnavailable = ref<LocalUnavailable | null>(null);
 /** The model it would have run there: how big a download it can't take. */
@@ -1516,7 +1594,18 @@ const unavailableModel = ref<LocalModel | null>(null);
 const modelDownloaded = ref(false);
 /** Today's cloud analyses are used up: nothing to fall back to. */
 const cloudSpent = computed(
-  () => isSubscriptionValid.value && allowance.value?.remaining === 0,
+  () =>
+    freeBlocked.value ||
+    (isSubscriptionValid.value && allowance.value?.remaining === 0),
+);
+/** "Question first": no free question now, only tomorrow or with Pro. */
+const freeBlocked = computed(
+  () =>
+    questionFirst.on.value &&
+    !isSubscriptionValid.value &&
+    !isSample.value &&
+    !proLocked.value &&
+    questionFirst.free.value !== "free",
 );
 const dataWarning = ref(false);
 const meteredReason = ref<"cellular" | "unknown" | null>(null);
@@ -1647,11 +1736,22 @@ const knownTexts = computed(() => known.value.map((fact) => fact.text));
 /** The earlier findings the reading being saved was sent with, names in. */
 let sentKnown: string[] = [];
 /** Before a cloud request: what is replaced, and what is sent along. */
-const cloudConsent = computed(() =>
-  knownTexts.value.length
-    ? `${t("toolsAi.cloudConsent")} ${t("toolsAi.cloudConsentKnown")}`
-    : t("toolsAi.cloudConsent"),
-);
+const cloudConsent = computed(() => {
+  const consent = questionFirst.on.value
+    ? askPrivacy(t)
+    : t("toolsAi.cloudConsent");
+  return knownTexts.value.length
+    ? `${consent} ${t("toolsAi.cloudConsentKnown")}`
+    : consent;
+});
+/** "Question first" points to private mode only where it runs. */
+const chooseText = computed(() => {
+  if (!questionFirst.on.value) return t("toolsAi.chooseText");
+  const cloud = t("questionFirst.choose");
+  return localModel.value
+    ? `${cloud} ${t("questionFirst.choosePrivate")}`
+    : cloud;
+});
 
 function showReport(r: AiReportData) {
   insights.value = r.insights;
@@ -1820,9 +1920,39 @@ async function restoreReport() {
  * spending another, e.g. after picking an earlier on-device reading.
  */
 function showKeptPreview() {
-  const preview = readings.value.find((r) => r.report.locked);
+  const preview = readings.value.find(
+    (r) =>
+      r.report.locked &&
+      (!mine.value || r.report.question === askedQuestion.value),
+  );
   if (preview) showReading(preview);
   return !!preview;
+}
+
+/**
+ * One of several questions of their own was tapped: its reading if it has
+ * one, not the chat's last one, which answers another.
+ */
+function showOnlyMine() {
+  const asked = askedQuestion.value;
+  if (!insights.value || reportQuestion.value === asked) return;
+  const kept = readings.value.find((r) => r.report.question === asked);
+  if (kept) {
+    showReading(kept);
+    return;
+  }
+  insights.value = null;
+  locked.value = null;
+  readingId.value = null;
+}
+
+/** The reading on screen answers the question picked before the upload. */
+function markMineAnswered() {
+  if (!mine.value) return;
+  const typed = question.value === "custom";
+  if (typed && askedQuestion.value !== mine.value.text) return;
+  if (props.embedded && question.value !== props.ask) return;
+  questionFirst.answered(mine.value.id, messages.value);
 }
 
 /** The reader, answered after the chat went on screen. */
@@ -1868,7 +1998,15 @@ async function onChatLoaded(payload: {
   background.value = "";
   isSample.value = !!payload.sample;
   findSampleReadings();
+  // Back from subscribing: the full reading answers what they had asked.
+  if (!props.embedded && isSubscriptionValid.value && !question.value) {
+    mine.value = questionFirst.asking(messages.value);
+    if (mine.value) askAsReading(mine.value.text);
+  }
   await restoreReport();
+  // The sample's readings are from one side, and nobody says which.
+  if (questionFirst.on.value && isSample.value) me.value = SAMPLE_READER;
+  if (props.embedded && mine.value) showOnlyMine();
   // Answered in the upload box just now; the saved chat may not have it yet.
   if (payload.me && people.value.includes(payload.me)) me.value = payload.me;
   const crash = takeCrashedRun();
@@ -2205,7 +2343,7 @@ function canAutoSend() {
     insights.value ||
     running.value !== null ||
     !askedQuestion.value ||
-    question.value === "custom" ||
+    (question.value === "custom" && !mine.value) ||
     askBlocked.value ||
     sampleNeedsOwnChat.value ||
     proLocked.value ||
@@ -2216,6 +2354,12 @@ function canAutoSend() {
 function maybeAutoSend() {
   if (!autoArmed || !canAutoSend()) return;
   autoArmed = false;
+  if (questionFirst.on.value) {
+    // No countdown there: the button said what is sent, and was tapped.
+    autoSent.value = true;
+    void run("cloud").finally(() => (autoSent.value = false));
+    return;
+  }
   autoLeft.value = AI_SEND_SECONDS;
   autoTimer = setInterval(() => {
     autoLeft.value = (autoLeft.value ?? 1) - 1;
@@ -2232,7 +2376,10 @@ function maybeAutoSend() {
   }, 1000);
 }
 // Who "I" is, picked: now the question can go.
-watch(me, maybeAutoSend);
+watch(me, () => {
+  // "Question first" sends what was tapped, once its readings are looked up.
+  if (!questionFirst.on.value) maybeAutoSend();
+});
 // A reading on screen, e.g. a saved one restored: no countdown over it.
 watch(insights, (shown) => {
   if (shown && autoLeft.value !== null) {
@@ -2279,6 +2426,7 @@ async function run(mode: Mode, via?: "fallback") {
   if (mode === "cloud" && !isSubscriptionValid.value && showKeptPreview()) {
     return;
   }
+  if (mode === "cloud" && freeBlocked.value) return;
   // Still in the click: Firefox asks the visitor, and only then.
   if (mode === "local") {
     keepModelCached();
@@ -2401,10 +2549,15 @@ async function run(mode: Mode, via?: "fallback") {
         factsText(counted),
         notableBadges(counted),
       );
-      result = cloud.insights;
+      // "A" for "Person A" in a summing-up sentence, "question first" only.
+      const inFull = <T,>(said: T): T =>
+        questionFirst.on.value
+          ? fullPlaceholders(said, names, language.value)
+          : said;
+      result = inFull(cloud.insights);
       if (cloud.allowance) allowance.value = cloud.allowance;
       // Locked cards' titles name people too.
-      locked.value = cloud.locked && restoreNames(cloud.locked, names);
+      locked.value = cloud.locked && restoreNames(inFull(cloud.locked), names);
     } else {
       const local = await analyzeLocally(
         localModel.value!,
@@ -2461,6 +2614,8 @@ async function run(mode: Mode, via?: "fallback") {
       parts,
     };
     ranOn.value = mode;
+    markMineAnswered();
+    if (preview) questionFirst.countFree();
     saveReport();
     // Already counted as abandoned; the report is kept for coming back.
     if (unmounted) return;
@@ -2519,6 +2674,10 @@ async function run(mode: Mode, via?: "fallback") {
           modelDownloaded.value = cached;
         });
       }
+    }
+    // The function has no free one left today, whatever this device counted.
+    if (code === "preview_used" || code === "preview_cap") {
+      questionFirst.countFree(0);
     }
     if (code === "daily_limit") {
       allowance.value = { remaining: 0, limit: allowance.value?.limit ?? 10 };
@@ -2620,6 +2779,7 @@ async function showSampleReading(via?: "fallback", mode: Mode = "cloud") {
           names,
         )
       : null;
+  markMineAnswered();
   saveReport();
   analyticsTools.aiFinished(tracked, performance.now() - startedAt, from);
   await nextTick();
@@ -2794,7 +2954,9 @@ const allModes = computed(() => [
       ...(isSubscriptionValid.value || proLocked.value
         ? []
         : [t("toolsAi.cloudCon2")]),
-      t("toolsAi.cloudCon1"),
+      t(
+        questionFirst.on.value ? "questionFirst.cloudCon" : "toolsAi.cloudCon1",
+      ),
     ],
     crashed: "",
     offerCloud: false,
@@ -2850,7 +3012,7 @@ const CLOUD_LIMITS = [
 ];
 
 /**
- * Why the cloud won't run this one now, as a translation key: this visitor's
+ * Why the cloud won't run this one now, in words: this visitor's
  * free previews used up, everyone's, today's analyses used up, or the
  * subscription not verified. Shown with the on-device AI as the way on, not
  * as a dead end.
@@ -2860,9 +3022,14 @@ const cloudFallback = computed<string | null>(() => {
     errorMode.value === "cloud" &&
     CLOUD_LIMITS.includes(errorKey.value ?? "")
   ) {
-    return `toolsAi.error_${errorKey.value}`;
+    return t(`toolsAi.error_${errorKey.value}`);
   }
-  if (cloudSpent.value) return "toolsAi.cloudAllowanceOut";
+  if (freeBlocked.value) {
+    return questionFirst.free.value === "pro"
+      ? questionFirst.freeNote.value
+      : t("toolsAi.error_preview_used");
+  }
+  if (cloudSpent.value) return t("toolsAi.cloudAllowanceOut");
   return null;
 });
 

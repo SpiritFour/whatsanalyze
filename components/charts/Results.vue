@@ -46,6 +46,17 @@
         id="download-graphs"
         class="mx-auto flex max-w-[1080px] flex-col gap-6 md:gap-8"
       >
+        <!-- Above the title: their question and its graphic fit on a phone's
+           first screen. -->
+        <AiMyQuestionsCard
+          v-if="myQuestions"
+          :questions="myQuestions"
+          :chat="chat"
+          :chat-data="chatData"
+          data-html2canvas-ignore
+          remove-height-in-html2-canvas
+          @own-chat="$emit('own-chat')"
+        />
         <!-- Wraps because on a narrow phone the title and the download button
            do not fit on one line, and without this the button is pushed off
            the right edge of the screen. -->
@@ -79,7 +90,7 @@
            and under every chart it was easy to miss. -->
         <!-- Not lazy: arriving a moment after the charts, it pushed them down. -->
         <AiAskAiCard
-          v-if="!shared && chat?.chatObject"
+          v-if="hasAi && !questionFirst.on.value"
           :chat-data="chatData"
           data-html2canvas-ignore
           remove-height-in-html2-canvas
@@ -98,6 +109,14 @@
             </div>
           </Share>
         </ChartsCard>
+
+        <!-- "Question first", but none was picked: after the first graphic. -->
+        <AiAskAiCard
+          v-if="hasAi && questionFirst.on.value && !myQuestions"
+          :chat-data="chatData"
+          data-html2canvas-ignore
+          remove-height-in-html2-canvas
+        />
 
         <ChartsTextStats :chat="chat" />
 
@@ -250,6 +269,7 @@
 import { defineAsyncComponent } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import { nextPaint } from "~/utils/nextPaint";
 import { SAMPLE_CHAT_NAME } from "~/utils/ai/sample";
 
@@ -292,7 +312,7 @@ export default {
    */
   emits: ["rendered", "own-chat", "another-chat"],
   setup() {
-    return { aiFlow: useAiFlow() };
+    return { aiFlow: useAiFlow(), questionFirst: useQuestionFirst() };
   },
   data() {
     return {
@@ -318,6 +338,14 @@ export default {
       return (
         this.hasAi && this.aiOpened && (!this.aiFlow.ask.value || this.aiBusy)
       );
+    },
+    /**
+     * What the reader asked before uploading this chat, in place of the
+     * ready-made questions.
+     */
+    myQuestions() {
+      if (!this.hasAi) return null;
+      return this.questionFirst.forChat(this.chat.chatObject);
     },
     chatData() {
       return {

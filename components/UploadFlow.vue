@@ -17,25 +17,25 @@
         type="button"
         class="upload-flow__icon"
         :aria-label="t('uploadFlow.back')"
-        :disabled="step === 1"
-        @click="step -= 1"
+        :disabled="position === 1"
+        @click="back"
       >
         <AppIcon name="mdi-arrow-left" size="22" />
       </button>
       <div
         class="upload-flow__progress"
         role="progressbar"
-        :aria-valuenow="step"
+        :aria-valuenow="position"
         aria-valuemin="1"
-        :aria-valuemax="STEPS"
+        :aria-valuemax="order.length"
       >
-        <span :style="{ width: `${(step / STEPS) * 100}%` }"></span>
+        <span :style="{ width: `${(position / order.length) * 100}%` }"></span>
       </div>
       <span class="upload-flow__count">{{
-        t("uploadFlow.progress", { step, total: STEPS })
+        t("uploadFlow.progress", { step: position, total: order.length })
       }}</span>
       <button
-        v-if="step < STEPS"
+        v-if="step > WHAT && step < STEPS"
         type="button"
         class="upload-flow__skip"
         data-testid="upload-flow-skip"
@@ -56,8 +56,122 @@
       <span>{{ error }}</span>
     </p>
 
+    <!-- Question first (utils/questionFirst.js): who the chat is with -->
+    <template v-if="step === WHO">
+      <div class="upload-flow__body" data-testid="ask-who">
+        <h2 :id="titleId" class="upload-flow__title">
+          {{ t("questionFirst.whoTitle") }}
+        </h2>
+        <p class="upload-flow__text">{{ t("questionFirst.whoText") }}</p>
+        <ul class="upload-flow__apps">
+          <li v-for="one in RELATIONSHIPS" :key="one.id">
+            <button
+              type="button"
+              class="upload-flow__app"
+              @click="pickWho(one)"
+            >
+              <span class="upload-flow__app-name">{{
+                t(`questionFirst.who_${one.id}`)
+              }}</span>
+              <AppIcon
+                name="mdi-chevron-right"
+                size="22"
+                class="upload-flow__chevron"
+              />
+            </button>
+            <input
+              v-if="one.id === OTHER && who?.id === OTHER"
+              ref="otherField"
+              v-model="other"
+              type="text"
+              class="upload-flow__typed"
+              data-testid="ask-who-other"
+              :maxlength="MAX_OTHER_CHARS"
+              :aria-label="t('questionFirst.otherLabel')"
+              :placeholder="t('questionFirst.otherLabel')"
+              @keyup.enter="go(WHAT)"
+            />
+          </li>
+        </ul>
+      </div>
+      <footer v-if="who?.id === OTHER" class="upload-flow__foot">
+        <button
+          type="button"
+          class="upload-flow__primary"
+          data-testid="ask-who-continue"
+          @click="go(WHAT)"
+        >
+          {{ t("hub.continue") }}
+          <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+      </footer>
+    </template>
+
+    <!-- …and what they want to know, up to three -->
+    <template v-else-if="step === WHAT">
+      <div class="upload-flow__body" data-testid="ask-what">
+        <h2 :id="titleId" class="upload-flow__title">
+          {{ t("questionFirst.whatTitle") }}
+        </h2>
+        <p class="upload-flow__text">
+          {{ t("questionFirst.whatText", { n: MAX_PICKS }) }}
+          {{ questionFirst.freeNote.value }}
+          {{ t("questionFirst.proAll") }}
+        </p>
+        <ul class="upload-flow__apps">
+          <li v-for="id in [...(who?.questions ?? []), OWN]" :key="id">
+            <button
+              type="button"
+              class="upload-flow__app"
+              :aria-pressed="picked.includes(id)"
+              :disabled="!picked.includes(id) && picked.length >= MAX_PICKS"
+              @click="picked = togglePick(picked, id)"
+            >
+              <span class="upload-flow__app-name">{{
+                questionLabel(id, t)
+              }}</span>
+              <span
+                class="upload-flow__pick"
+                :class="{ 'is-on': picked.includes(id) }"
+                >{{ picked.indexOf(id) + 1 || "" }}</span
+              >
+            </button>
+            <textarea
+              v-if="id === OWN && picked.includes(id)"
+              v-model="own"
+              class="upload-flow__typed"
+              rows="2"
+              maxlength="300"
+              :aria-label="t('toolsAi.askCustom')"
+              :placeholder="t('toolsAi.askCustomPlaceholder')"
+            />
+          </li>
+        </ul>
+      </div>
+      <footer class="upload-flow__foot">
+        <button
+          type="button"
+          class="upload-flow__primary"
+          data-testid="ask-continue"
+          :disabled="!questions.length || questions.some((q) => !q.text)"
+          @click="toApps"
+        >
+          {{ t("hub.continue") }}
+          <AppIcon name="mdi-arrow-right" size="20" />
+        </button>
+        <button
+          type="button"
+          class="upload-flow__nothing"
+          data-testid="ask-nothing"
+          @click="askNothing"
+        >
+          {{ t("questionFirst.nothing") }}
+        </button>
+      </footer>
+    </template>
+
     <!-- 1 · Which app -->
-    <div v-if="step === 1" class="upload-flow__body">
+    <div v-else-if="step === 1" class="upload-flow__body">
       <h2 :id="titleId" class="upload-flow__title">
         {{ t("uploadFlow.appTitle") }}
       </h2>
@@ -99,7 +213,11 @@
         <h2 :id="titleId" class="upload-flow__title">
           {{ t("uploadFlow.stepsTitle", { messenger: chosen.name }) }}
         </h2>
-        <ExportHelpSteps :messenger="chosen" :source="surface" />
+        <ExportHelpSteps
+          :messenger="chosen"
+          :source="surface"
+          :skip-install="askFirst"
+        />
       </div>
       <footer class="upload-flow__foot">
         <!-- For those the steps put off: see what they would get first -->
@@ -130,6 +248,22 @@
       <h2 :id="titleId" class="upload-flow__title">
         {{ t("uploadFlow.pickTitle") }}
       </h2>
+      <!-- Kept from the steps before, or from an earlier visit in this tab -->
+      <p
+        v-if="askFirst && questionFirst.all.value.length"
+        class="upload-flow__asked"
+        data-testid="upload-flow-asked"
+      >
+        <span
+          >{{ t("questionFirst.youWant") }}
+          <strong>{{
+            questionFirst.all.value.map((q) => q.text).join(" ")
+          }}</strong></span
+        >
+        <button type="button" class="upload-flow__skip" @click="go(WHAT)">
+          {{ t("situationWhatToReply.chatChange") }}
+        </button>
+      </p>
       <p class="upload-flow__text">{{ t("uploadFlow.pickText") }}</p>
       <div
         class="upload-flow__drop"
@@ -172,28 +306,54 @@
           </button>
         </div>
       </div>
-      <button type="button" class="upload-flow__link" @click="step = 2">
+      <button type="button" class="upload-flow__link" @click="go(2)">
         <AppIcon name="mdi-arrow-left" size="16" />
         {{ t("uploadFlow.stepsAgain") }}
       </button>
       <p class="upload-flow__privacy">
         <AppIcon name="mdi-lock-outline" size="16" />
-        {{ t("uploadFlow.privacy") }}
+        {{ askFirst ? filePrivacy(t) : t("uploadFlow.privacy") }}
       </p>
     </div>
   </UiFlowSheet>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch, useId } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+  useId,
+} from "vue";
 import { analyticsSite } from "~/composables/useAnalytics";
 import MessengerLabel from "~/components/landing/MessengerLabel.vue";
 import { getSupportedMessenger } from "~/utils/messengers/supported";
 import { browserRegion, messengersByUse } from "~/utils/messengers/popularity";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import {
+  MAX_OTHER_CHARS,
+  MAX_PICKS,
+  OTHER,
+  OWN,
+  QUESTIONS,
+  RELATIONSHIPS,
+  UPLOAD_QUERY,
+  UPLOAD_STEPS,
+  filePrivacy,
+  questionLabel,
+  questionText,
+  togglePick,
+} from "~/utils/questionFirst";
 
 type Messenger = ReturnType<typeof getSupportedMessenger>;
 
 const STEPS = 3;
+/** The two steps before them, with `askFirst`. */
+const WHO = -1;
+const WHAT = 0;
 
 const props = withDefaults(
   defineProps<{
@@ -210,6 +370,8 @@ const props = withDefaults(
     trigger?: "make_yours";
     /** What went wrong with the last file, shown above the step. */
     error?: string;
+    /** Start with who the chat is with and what they want to know. */
+    askFirst?: boolean;
   }>(),
   {
     messenger: "whatsapp",
@@ -217,6 +379,7 @@ const props = withDefaults(
     startAt: 1,
     trigger: undefined,
     error: "",
+    askFirst: false,
   },
 );
 
@@ -230,11 +393,164 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const titleId = useId();
 const panel = ref<{ focus: () => void } | null>(null);
-const step = ref<number>(props.startAt);
+const questionFirst = useQuestionFirst();
+/** Where an earlier try in this tab got to. */
+const draft = props.askFirst ? questionFirst.draft.value : null;
+const step = ref<number>(
+  props.askFirst && props.startAt === 1 ? (draft?.step ?? WHO) : props.startAt,
+);
+
+type Relationship = (typeof RELATIONSHIPS)[number];
+/** Null until they said: after "Skip to upload", or from the sample. */
+const who = ref<Relationship | null>(
+  RELATIONSHIPS.find(({ id }) => id === draft?.who) ?? null,
+);
+const other = ref(draft?.other ?? "");
+const otherField = ref<HTMLInputElement[] | null>(null);
+/** Without one picked when it was still offered: it couldn't be dropped here. */
+const picked = ref<string[]>(
+  draft?.picked.filter((id) => id === OWN || id in QUESTIONS) ?? [],
+);
+const own = ref(draft?.own ?? "");
+const questions = computed(() =>
+  picked.value.map((id) => ({
+    id,
+    text: questionText(id, t, { own: own.value }),
+  })),
+);
+const order = computed(() =>
+  props.askFirst ? [WHO, WHAT, 1, 2, STEPS] : [1, 2, STEPS],
+);
+const position = computed(() => order.value.indexOf(step.value) + 1);
+
+// With "question first" each step is a history entry of its own (?upload=),
+// so the browser's Back goes one step back, not off the site.
+const route = useRoute();
+const router = useRouter();
+const nameOf = (one: number) => UPLOAD_STEPS[one - WHO];
+/** The entry's place in the history before the flow opened; null after a reload. */
+let openedFrom: number | null = null;
+
+function go(next: number) {
+  if (!props.askFirst) {
+    step.value = next;
+    return;
+  }
+  void router.push({
+    query: { ...route.query, [UPLOAD_QUERY]: nameOf(next) },
+    hash: route.hash,
+  });
+}
+
+function back() {
+  let before = order.value[position.value - 2];
+  // What they want to know depends on who it is about.
+  if (before === WHAT && !who.value) before = WHO;
+  if (!props.askFirst) {
+    step.value = before;
+    return;
+  }
+  const to = {
+    query: { ...route.query, [UPLOAD_QUERY]: nameOf(before) },
+    hash: route.hash,
+  };
+  if (window.history.state?.back === router.resolve(to).fullPath) router.back();
+  else void router.replace(to);
+}
+
+if (props.askFirst) {
+  onMounted(() => {
+    if (route.query[UPLOAD_QUERY] === nameOf(step.value)) return;
+    if (route.query[UPLOAD_QUERY]) {
+      // Reloaded, or forward again, on a step this tab hasn't come to.
+      void router.replace({
+        query: { ...route.query, [UPLOAD_QUERY]: nameOf(step.value) },
+        hash: route.hash,
+      });
+      return;
+    }
+    openedFrom = window.history.state?.position ?? null;
+    go(step.value);
+  });
+  watch(
+    () => route.query[UPLOAD_QUERY],
+    (name) => {
+      const at = UPLOAD_STEPS.indexOf(String(name ?? ""));
+      if (at === -1) emit("close");
+      else step.value = at + WHO;
+    },
+  );
+  // Closed, or a chat is here: the steps go from the history with it.
+  onBeforeUnmount(() => {
+    // Nothing said yet: the next time starts with the questions.
+    if (!who.value) questionFirst.keepDraft(null);
+    const { query: now, hash } = router.currentRoute.value;
+    if (!now[UPLOAD_QUERY]) return;
+    const steps =
+      openedFrom === null
+        ? 0
+        : (window.history.state?.position ?? 0) - openedFrom;
+    if (steps > 0) {
+      router.go(-steps);
+      return;
+    }
+    const query = { ...now };
+    delete query[UPLOAD_QUERY];
+    void router.replace({ query, hash });
+  });
+}
+
+/** For going on after a look at the sample, a reload or closing the flow. */
+const keepDraft = (at = step.value) =>
+  questionFirst.keepDraft({
+    who: who.value?.id ?? "",
+    other: other.value,
+    picked: picked.value,
+    own: own.value,
+    app: chosen.value.id,
+    step: at,
+  });
+
+function pickWho(one: Relationship) {
+  if (who.value?.id !== one.id) {
+    picked.value = [];
+    other.value = "";
+  }
+  who.value = one;
+  if (one.id !== OTHER) {
+    go(WHAT);
+    return;
+  }
+  // They may say who first: the field is not left behind the footer.
+  void nextTick(() =>
+    otherField.value?.[0]?.scrollIntoView({ block: "center" }),
+  );
+}
+
+/** "Nothing in particular": instead of any question, not beside one. */
+function askNothing() {
+  picked.value = [];
+  toApps();
+}
+
+/** Counted without saying which: what they ask tells who it is about. */
+function toApps() {
+  questionFirst.choose(questions.value);
+  analyticsSite.uploadFlow("questions", chosen.value.id, props.surface, {
+    count: questions.value.length,
+  });
+  go(1);
+}
 const dragging = ref(false);
 
 const preselected = computed(() => getSupportedMessenger(props.messenger));
-const chosen = ref<Messenger>(preselected.value);
+const chosen = ref<Messenger>(
+  draft && props.startAt === 1
+    ? getSupportedMessenger(draft.app)
+    : preselected.value,
+);
+if (props.askFirst)
+  watch([step, who, other, picked, own, chosen], () => keepDraft());
 
 /** Always the order the apps are used in the visitor's country. */
 const apps = computed(() =>
@@ -249,25 +565,27 @@ function pickApp(app: Messenger) {
   analyticsSite.uploadFlow("app", app.id, props.surface, {
     preselected: app.id === preselected.value.id,
   });
-  step.value = 2;
+  go(2);
 }
 
 function toUpload() {
   analyticsSite.uploadFlow("steps_done", chosen.value.id, props.surface);
   // The export help's own "pick" count, as before the flow.
   analyticsSite.exportHelp("pick", chosen.value.id, props.surface);
-  step.value = 3;
+  go(3);
 }
 
 function skipToUpload() {
   analyticsSite.uploadFlow("skip", chosen.value.id, props.surface, {
     from_step: step.value,
   });
-  step.value = 3;
+  go(3);
 }
 
 function openSample(from: "steps" | "upload") {
   analyticsSite.uploadFlow("sample", chosen.value.id, props.surface, { from });
+  // After the sample their own chat is next: straight to the file.
+  if (props.askFirst) keepDraft(STEPS);
   emit("sample");
 }
 
@@ -361,6 +679,23 @@ onMounted(() => {
   &:hover,
   &:focus-visible {
     background: rgba(33, 166, 141, 0.1);
+  }
+}
+
+.upload-flow__nothing {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.6rem;
+  border: 1.5px solid #e3e6e6;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $wa-accent;
   }
 }
 
@@ -458,6 +793,56 @@ onMounted(() => {
 
 .upload-flow__chevron {
   color: #b5bbbd;
+}
+
+.upload-flow__app[aria-pressed="true"] {
+  border-color: $wa-accent;
+}
+
+.upload-flow__app:disabled,
+.upload-flow__primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.upload-flow__pick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid rgba(29, 29, 31, 0.3);
+  border-radius: 50%;
+  font-size: 0.85rem;
+
+  &.is-on {
+    border-color: $wa-accent-dark;
+    background: $wa-accent-dark;
+    color: #ffffff;
+  }
+}
+
+.upload-flow__asked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.6rem 0.7rem 1rem;
+  border-radius: 12px;
+  background: $wa-surface-light;
+  overflow-wrap: anywhere;
+}
+
+.upload-flow__typed {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid #cfd6d6;
+  border-radius: 12px;
+  background: #ffffff;
+  // Below 16px iOS Safari zooms in on focus.
+  font-size: 1rem;
 }
 
 .upload-flow__body :deep(.export-help) {

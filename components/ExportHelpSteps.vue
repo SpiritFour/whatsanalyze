@@ -24,7 +24,7 @@
       <span>{{ $t("toolDropzone.exportHelp.jsonFormat") }}</span>
     </p>
 
-    <ExportExplainer v-if="isWhatsApp" hide-cta />
+    <ExportExplainer v-if="isWhatsApp" hide-cta :skip-install="skipInstall" />
     <div v-else-if="guide" class="export-help__guide">
       <div v-if="platforms.length > 1" class="export-help__tabs" role="tablist">
         <button
@@ -107,6 +107,8 @@ export default {
     messenger: { type: Object, default: null },
     // Where the upload box is, for analytics: "home", "tool_pdf".
     source: { type: String, default: "home" },
+    // On Android, without installing this site first ("question first").
+    skipInstall: { type: Boolean, default: false },
   },
   data() {
     return { cantFindTracked: false, platform: null };

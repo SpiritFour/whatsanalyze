@@ -9,12 +9,14 @@
  * Whether they're into me, what to worry about, a gift, who argues better or
  * who tries harder all take a side, and sent to the other person they can
  * turn a reading into an argument.
+ *
+ * `pair`: about one other person, so it makes no sense in a group.
  */
 export const AI_QUESTIONS = [
-  { id: "into", needsMe: true },
+  { id: "into", needsMe: true, pair: true },
   { id: "arguments", needsMe: false },
   { id: "worried", needsMe: true },
-  { id: "gift", needsMe: true },
+  { id: "gift", needsMe: true, pair: true },
   { id: "effort", needsMe: false },
   { id: "better", needsMe: false, sendable: true },
 ];
@@ -48,6 +50,7 @@ export const SEASONAL_QUESTIONS = [
   {
     id: "newyear",
     needsMe: false,
+    pair: true,
     sendable: true,
     prompt: true,
     pro: true,
@@ -65,6 +68,10 @@ export const freeFirst = (a, b) =>
 
 /** Every question with a label of its own, seasonal ones included. */
 export const ALL_QUESTIONS = [...AI_QUESTIONS, ...SEASONAL_QUESTIONS];
+
+/** Whether a question is only about two people (`pair`). */
+export const isPairQuestion = (id) =>
+  ALL_QUESTIONS.some((q) => q.id === id && q.pair);
 
 /** Whether a seasonal question is offered on this date (local time). */
 export function inSeason(question, date = new Date()) {

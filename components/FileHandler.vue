@@ -11,6 +11,8 @@
       :exclude-chat-id="excludeChatId"
       :loading="processing || !!sampleRequest"
       :offer-sample="offerSample"
+      :heading="heading"
+      :ask-first="askFirst"
       :error="errorText"
       :error-html="wrongFile"
       :problem="problem"
@@ -73,6 +75,10 @@ export default {
     // The app picked on the landing page (SUPPORTED_MESSENGERS), for the
     // export help. WhatsApp when not given.
     messenger: { type: Object, default: null },
+    // The box's heading and its flow's first steps, for "question first"
+    // (utils/questionFirst.js).
+    heading: { type: String, default: "" },
+    askFirst: { type: Boolean, default: false },
     // A saved chat to leave out of the box's list.
     excludeChatId: { type: String, default: null },
   },

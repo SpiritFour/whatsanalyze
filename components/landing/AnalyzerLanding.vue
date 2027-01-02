@@ -18,11 +18,7 @@
         <span class="home-sample-bar__label">{{
           $t("homeLanding.sampleResultsTitle")
         }}</span>
-        <button
-          type="button"
-          class="home-sample-bar__button"
-          @click="clearSample"
-        >
+        <button type="button" class="home-sample-bar__button" @click="ownChat">
           {{ $t("homeLanding.sampleOwnChat") }}
         </button>
       </div>
@@ -69,6 +65,8 @@
             ref="fileHandler"
             :offer-sample="!isShowingChats"
             :messenger="selectedMessenger"
+            :heading="questionFirst.on.value ? $t('questionFirst.heading') : ''"
+            :ask-first="questionFirst.on.value && !nextStop && !nextAsk"
             :exclude-chat-id="newChat ? library.idFor(messages) : null"
             @hide_explanation="isShowingChats = $event && !leaving"
             @new_messages="uploadedMessages"
@@ -130,7 +128,7 @@
           :is-valid-subscription="isSubscriptionValid"
           :ask="ask"
           @rendered="preparing = false"
-          @own-chat="clearSample"
+          @own-chat="ownChat"
           @another-chat="$refs.fileHandler?.chooseFile()"
         />
       </div>
@@ -339,7 +337,10 @@ import { scrollToSettled } from "~/utils/scroll";
 import { nextPaint } from "~/utils/nextPaint";
 import { useAnalyzerMessenger } from "~/composables/useAnalyzerMessenger";
 import { useLibrary } from "~/composables/useLibrary";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import { AI_FLOW_QUERY } from "~/composables/useAiFlow";
 import { useSharedChat } from "~/composables/useChatTool";
+import { filePrivacy } from "~/utils/questionFirst";
 import { withKeptMedia } from "~/composables/useKeptMedia";
 import pdfExampleImage from "~/assets/img/whatsapp-to-pdf-example.webp";
 import { WRAPPED_HOME_PROMO } from "~/config/wrapped";
@@ -450,6 +451,7 @@ export default {
       ),
       trackPdfTool: () => analyticsTools.ctaClick("home", "pdf_tool"),
       library: useLibrary(),
+      questionFirst: useQuestionFirst(),
       sharedChat: useSharedChat(),
       isSubscriptionValid: storeToRefs(useSubscriptionStore())
         .isSubscriptionValid,
@@ -509,7 +511,10 @@ export default {
     faqItems() {
       const privacy = {
         q: this.$t("privacyFAQTitle"),
-        a: this.$t("privacyFAQContent"),
+        // The same as the preview's other texts: how much the AI gets.
+        a: this.questionFirst.on.value
+          ? `${filePrivacy(this.$t)} ${this.$t("questionFirst.saved")}`
+          : this.$t("privacyFAQContent"),
       };
       if (this.selectedMessenger.id !== "whatsapp") {
         return [
@@ -651,6 +656,27 @@ export default {
     setMe(name) {
       if (this.chat) this.chat.me = name;
     },
+    /**
+     * From the sample to their own chat: with "question first" on to the
+     * file, with what they said before looking at it, if anything.
+     */
+    async ownChat() {
+      // The AI flow over the sample is still closing, one history entry back.
+      if (this.$route.query[AI_FLOW_QUERY])
+        await new Promise((resolve) => {
+          const stop = this.$watch(
+            () => this.$route.query[AI_FLOW_QUERY],
+            () => {
+              stop();
+              resolve();
+            },
+          );
+        });
+      await this.clearSample();
+      if (!this.questionFirst.on.value) return;
+      this.questionFirst.toFile();
+      this.$refs.fileHandler?.chooseFile();
+    },
     async clearSample() {
       if (!this.isSample) return;
 
@@ -708,6 +734,7 @@ export default {
         return this.openTool(stop, chatObject);
       this.sharedChat = null;
       this.newChat = !this.library.idFor(chatObject.messages);
+      this.questionFirst.bind(chatObject.messages, !!chatObject.sample);
       // A script a deploy took away: back to the upload box, not a blank page.
       this.showChat(chatObject, { scroll: true }).catch((error) => {
         console.error("Could not show the chat:", error);

@@ -1676,13 +1676,17 @@ export const analyticsSite = {
       | "file"
       | "close"
       | "picker"
-      | "chosen",
+      | "chosen"
+      | "questions",
     messenger: string,
     surface: string,
     detail?: {
       preselected?: boolean;
+      /** 1 to 3; before them, with "question first", -1 (who) and 0 (what). */
       step?: number;
       from_step?: number;
+      /** For "questions": how many were picked, never which. */
+      count?: number;
       /** Where the sample was opened: the box, the export steps or the upload step. */
       from?: "box" | "steps" | "upload";
       /** How the file came: the flow, the box's direct button, its icon or title, its empty space, "Pick another file" after a wrong one, or a drop on it. */

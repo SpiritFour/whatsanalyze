@@ -4,8 +4,8 @@
   <LandingSection
     theme="white"
     :eyebrow="t('toolsAi.howEyebrow')"
-    :title="statistics ? t('homeLanding.statsHowTitle') : t('toolsAi.howTitle')"
-    :text="statistics ? t('homeLanding.statsHowText') : t('toolsAi.howText')"
+    :title="intro.title"
+    :text="intro.text"
     :data-testid="statistics ? 'statistics-how' : 'ai-how'"
   >
     <LandingCards :items="cards" />
@@ -24,6 +24,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { analyticsTools } from "~/composables/useAnalytics";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
+import { filePrivacy } from "~/utils/questionFirst";
 
 const props = defineProps<{
   /** How the statistics work, rather than the AI. */
@@ -33,6 +35,19 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ ownChat: [] }>();
 const { t } = useI18n();
+
+/** "Question first" says how much the AI gets, not "a short excerpt". */
+const questionFirst = useQuestionFirst();
+const intro = computed(() => {
+  if (props.statistics)
+    return {
+      title: t("homeLanding.statsHowTitle"),
+      text: t("homeLanding.statsHowText"),
+    };
+  return questionFirst.on.value
+    ? { title: t("questionFirst.howTitle"), text: filePrivacy(t) }
+    : { title: t("toolsAi.howTitle"), text: t("toolsAi.howText") };
+});
 
 const cards = computed(() =>
   props.statistics

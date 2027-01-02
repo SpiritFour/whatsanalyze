@@ -4,6 +4,7 @@ import { markSystemMessages } from "../systemMessages";
 import {
   buildDigest,
   readerText,
+  fullPlaceholders,
   restoreNames,
   sample,
   tidyInsights,
@@ -537,5 +538,96 @@ describe("tidyInsights", () => {
     expect(tidy.highlightCites).toEqual([["m1"], ["m3"]]);
     expect(tidy.dynamics[0]).toMatchObject({ cites: ["m5"], badge: "reply" });
     expect(tidy.answerWhy).toEqual([{ point: "p", cites: ["m6"] }]);
+  });
+});
+
+describe("fullPlaceholders", () => {
+  const two = { "Person A": "Anna", "Person B": "Tom" };
+  const group = { ...two, "Person C": "Mia", "Person D": "Noa" };
+  const named = (text, language, names = group) =>
+    restoreNames(fullPlaceholders(text, names, language), names);
+
+  // From answers of the dev AI about made-up chats.
+  test.each([
+    [
+      "de",
+      "Also: A trägt insgesamt viel, B hat zuletzt häufiger den ersten Anstoß gegeben.",
+      "Also: Anna trägt insgesamt viel, Tom hat zuletzt häufiger den ersten Anstoß gegeben.",
+    ],
+    ["de", "Nachts kann C nicht schlafen", "Nachts kann Mia nicht schlafen"],
+    [
+      "de",
+      "Es passt [m3]. A plant, Person B folgt [m4] und C lacht.",
+      "Es passt [m3]. Anna plant, Tom folgt [m4] und Mia lacht.",
+    ],
+    [
+      "de",
+      "Wenn B schreibt, hilft Cs Humor.",
+      "Wenn Tom schreibt, hilft Mias Humor.",
+    ],
+    [
+      "en",
+      "A greets, B checks in, C laughs, and D organizes.",
+      "Anna greets, Tom checks in, Mia laughs, and Noa organizes.",
+    ],
+    [
+      "en",
+      "The chat shows A’s parrot and B's pizza.",
+      "The chat shows Anna’s parrot and Tom's pizza.",
+    ],
+    ["en", "A and B keep it going.", "Anna and Tom keep it going."],
+    [
+      "it",
+      "Person A, B e C sostengono il filo.",
+      "Anna, Tom e Mia sostengono il filo.",
+    ],
+    [
+      "es",
+      "A saluda, B pregunta y C ríe.",
+      "Anna saluda, Tom pregunta y Mia ríe.",
+    ],
+    [
+      "es",
+      "Ana anima, C confirma, A aparece de noche.",
+      "Ana anima, Mia confirma, Anna aparece de noche.",
+    ],
+    ["ja", "Aは計画、Bは返信。", "Annaは計画、Tomは返信。"],
+  ])("writes a shortened placeholder out (%s): %s", (language, said, shown) => {
+    expect(named(said, language)).toBe(shown);
+  });
+
+  test("does the same for two people, in every text of a reading", () => {
+    expect(
+      named(
+        {
+          answerShort: "A brings stories, B often makes plans.",
+          people: [{ name: "A", role: "r" }],
+          answerWhy: [{ point: "Mostly B.", cites: ["m1"] }],
+        },
+        "en",
+        two,
+      ),
+    ).toEqual({
+      answerShort: "Anna brings stories, Tom often makes plans.",
+      people: [{ name: "Anna", role: "r" }],
+      answerWhy: [{ point: "Mostly Tom.", cites: ["m1"] }],
+    });
+  });
+
+  test.each([
+    ["en", "A parrot steals the scene"],
+    ["en", "A long chat, B-sides included. A calm, steady pace."],
+    ["en", "What A Day"],
+    ["en", "A long chat, a good one."],
+    ["en", "They fell back on plan B, got an A and went from A to B."],
+    ["de", "Es waren 20 C am See."],
+    ["de", "Plan B klappt, z. B. mit Vitamin C von A nach B."],
+    ["de", "Das A und O ist die Serie A, sagt das A-Team."],
+    ["de", "Jemand schrieb „B ist zu weit“."],
+    ["pt", "A piada do pombo, A playlist de sempre"],
+    ["it", "A volte chiude la serata."],
+    ["en", "Z is nobody here."],
+  ])("leaves an ordinary letter alone (%s): %s", (language, said) => {
+    expect(named(said, language)).toBe(said);
   });
 });

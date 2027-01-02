@@ -434,6 +434,131 @@ export function restoreNames(insights, names) {
   );
 }
 
+/**
+ * Letters that are also a word, by the language of the answer: "A parrot
+ * steals the scene". In the other languages no single capital is one.
+ */
+const LETTER_WORDS = {
+  en: "AI",
+  es: "AEOUY",
+  fr: "AOY",
+  it: "AEIO",
+  pt: "AEO",
+};
+/** What a letter after it names, which is no person: "Plan B", "ein A". */
+const LETTER_OF =
+  /^(?:plan[oe]?|pian[oi]|option|opci[oó]n|opzione|opção|variante?|version|team|equipo|équipe|squadra|group[eo]?|grupo|gruppo|gruppe|type?|tipo|teil|part[ei]?|serie|series|vitamina?e?|hepatitis|note|grade|klasse|classe?|terminal|block|gate|gleis|section|punkt|point|punto|ponto|schritt|step|stufe|level|liga|an?|the|eine?[nmr]?|el|la|le|il|una?|une|uma?|プラン|ビタミン|플랜|비타민)$/iu;
+/**
+ * What is skipped whole before looking for letters: placeholders already in
+ * full, quotes (the chat's own words), "von A nach B", "A bis Z", "A und O".
+ */
+const SKIP = [
+  PLACEHOLDER.source.replace(/\((?!\?)/g, "(?:"),
+  "„[^“”]*[“”]",
+  "“[^”]*”",
+  '"[^"]*"',
+  "«[^»]*»",
+  "「[^」]*」",
+  "\\b(?:von|from|de|da|du) [A-Z] (?:nach|bis|zu|to|à|a|até|hasta) [A-Z]\\b",
+  "\\bA (?:bis|to|a|à) Z\\b",
+  "\\bA (?:und|und das) O\\b",
+].join("|");
+const BARE = new RegExp(`${SKIP}|([A-Z])(s?)`, "gu");
+/** Another person's letter opening a later clause: ", B plans and C …". */
+const NEXT_CLAUSE =
+  /(?:[,;]\s+(?:(?:and|but|while|y|e|et|mais|pero|ma|mas)\s+)?|\s(?:and|y|e|et)\s+)([A-Z])(?=\s+(?!(?:and|y|e|et)\s))/gu;
+/** "A, B", "A and B": the letter starts a list of people. */
+const LISTED =
+  /^(?:,\s*|\s*&\s*|\s+(?:and|or|y|o|e|et|ou)\s+)([A-Z])(?![\p{L}\p{N}.'’/-])/u;
+/** An English verb ("A greets"), not a noun the article could stand before. */
+const ENGLISH_VERB =
+  /^\s+(?!(?:series|species|means|news)\b)(?:is|[a-z]+[^\Wsui]s)\b/;
+
+/** What may stand right before a letter on its own, and what may not after. */
+const ALONE_BEFORE = new RegExp(`(?:^|[\\s(*、。，：；（${CJK_CLASS}])$`, "u");
+const JOINED_AFTER = new RegExp(
+  `^(?:${SPACED_WORD_CHAR}|[-/+&#°"”“]|[.'’]\\p{L}| \\d)`,
+  "u",
+);
+
+/**
+ * Write a placeholder out again where the model cut it down to its letter:
+ * "Also: A trägt viel, B hat …" becomes "Also: Person A trägt viel, Person B
+ * hat …", for restoreNames and the coach's next turn. The prompt asks for
+ * the full form, but models shorten it when they sum everyone up.
+ *
+ * A letter that may be an ordinary one stays ("Plan B", "z. B.", and the
+ * article in "A parrot …"), so now and then a person's does too.
+ * shortcut: only the first 26 people; "AB" or "TV" is far more often a word.
+ *
+ * @template T
+ * @param {T} answer a reading or a coach's reply, as the model wrote it
+ * @param {Record<string, string>} names from buildDigest
+ * @param {string} language the answer's (AI_LANGUAGES)
+ * @returns {T}
+ */
+export function fullPlaceholders(answer, names, language) {
+  const known = (letter) => !!names[`Person ${letter}`];
+  const words = LETTER_WORDS[language] ?? "";
+
+  // People whose letter opens a clause in this part of a sentence.
+  const clauses = (part) =>
+    [...part.matchAll(NEXT_CLAUSE)].filter((m) => known(m[1])).length;
+  // Whether a letter that is also a word stands for a person after all.
+  const opensClause = (before, rest) => {
+    const sentence = rest.split(/[.!?\n]/)[0];
+    if (!sentence.trim() || known(LISTED.exec(sentence)?.[1])) return true;
+    const others = clauses(sentence);
+    // ", E aparece de noche": the word would be lowercase there.
+    if (/,\s*$/.test(before))
+      return others + clauses(before.split(/[.!?\n]/).at(-1)) > 0;
+    return (
+      others > 1 ||
+      (others === 1 && language === "en" && ENGLISH_VERB.test(sentence))
+    );
+  };
+
+  const isPerson = (letter, s, before, rest) => {
+    if (!known(letter)) return false;
+    const owns = /^['’]s(?!\p{L})/u.test(rest);
+    // Alone: not in a word, "A-Team", "A/B", "B2" or "A 7".
+    if (!ALONE_BEFORE.test(before) || (!owns && JOINED_AFTER.test(rest)))
+      return false;
+    // "Bs Anstoß" is German; "As" and "Es" are words.
+    if (s && (language !== "de" || letter === "E")) return false;
+    // "z. B.", "J. B. Smith"
+    if (rest.startsWith(".") && /(?:^|\P{L})\p{L}\.\s*$/u.test(before))
+      return false;
+
+    const text = before.replace(/(?:\s*\[m\d+\])+\s*$/, " ");
+    const starts = (part) => /(?:^|[.!?…:;–—•*(\n。：；（])\s*$/u.test(part);
+    const isWord = words.includes(letter);
+    if (starts(text) || (isWord && /,\s*$/.test(text)))
+      return !isWord || owns || opensClause(text, rest);
+    // "20 C"
+    if (/\d\s*$/.test(text)) return false;
+    const word = /[\p{L}\p{M}]+(?=\s*$)/u.exec(text);
+    if (word && LETTER_OF.test(word[0])) return false;
+    // "Hepatitis C", "Serie A": a noun's letter, unless it opens the
+    // sentence like "Wenn A schreibt".
+    if (word && /^\p{Lu}/u.test(word[0]) && !starts(text.slice(0, word.index)))
+      return false;
+    // English "I", and a title's "What A Day".
+    return !isWord || (letter !== "I" && !/^\s+\p{Lu}/u.test(rest));
+  };
+
+  const write = (text) =>
+    text.replace(BARE, (match, letter, s, at) =>
+      letter &&
+      isPerson(letter, s, text.slice(0, at), text.slice(at + match.length))
+        ? `Person ${match}`
+        : match,
+    );
+  return JSON.parse(JSON.stringify(answer), (_key, value) =>
+    typeof value === "string" ? write(value) : value,
+  );
+}
+
 /** Messages in a transcript (or part), not counting the "…" between excerpts. */
 export const countLines = (transcript) =>
   transcript.split("\n").filter((line) => line && line !== "…").length;

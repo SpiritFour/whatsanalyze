@@ -23,8 +23,13 @@
          countdown that can be cancelled: said before the pick. -->
     <p class="ask-ai__sent">
       <AppIcon name="mdi-shield-lock-outline" size="16" color="#21a68d" />
-      {{ t("askAiCard.sent") }}
+      {{
+        questionFirst.on.value && !chatData.sample
+          ? askPrivacy(t)
+          : t("askAiCard.sent")
+      }}
     </p>
+    <AiAskNote :sample="chatData.sample" class="ask-ai__sent" />
   </div>
 </template>
 
@@ -32,10 +37,14 @@
 import { analyticsTools } from "~/composables/useAnalytics";
 import { useAiFlow } from "~/composables/useAiFlow";
 import { useSeasonalQuestions } from "~/composables/useSeasonalQuestions";
+import { useQuestionFirst } from "~/composables/useQuestionFirst";
 import type { SharedChatState } from "~/composables/useChatTool";
-import { freeFirst, isProQuestion } from "~/utils/ai/questions";
+import { chatPeople } from "~/composables/useWhoAreYou";
+import { freeFirst, isPairQuestion, isProQuestion } from "~/utils/ai/questions";
+import { askPrivacy } from "~/utils/questionFirst";
 
 const props = defineProps<{ chatData: SharedChatState }>();
+const questionFirst = useQuestionFirst();
 
 // In the order people pick them on the AI page (GA4 since 2026-11-07:
 // into 1,911 runs, effort 887, worried 601, better 296). "into" and
@@ -44,11 +53,14 @@ const PRESETS = ["into", "effort", "worried", "better", "custom"] as const;
 // A seasonal question (New Year's resolutions) joins while it is in season,
 // for the reader's own chat: the sample has no reading for it.
 const inSeason = useSeasonalQuestions();
-const presets = computed(() =>
-  props.chatData?.sample
-    ? PRESETS
-    : [...inSeason.value, ...PRESETS].sort(freeFirst),
-);
+const presets = computed(() => {
+  if (props.chatData?.sample) return PRESETS;
+  const all = [...inSeason.value, ...PRESETS].sort(freeFirst);
+  return questionFirst.on.value &&
+    chatPeople(props.chatData?.messages).length > 2
+    ? all.filter((id) => !isPairQuestion(id))
+    : all;
+});
 
 const { t } = useI18n();
 const sharedChat = useSharedChat();
@@ -58,6 +70,7 @@ const aiFlow = useAiFlow();
 /** Hand the chat over in memory too: sessionStorage drops large chats. */
 function handOver() {
   sharedChat.value = props.chatData;
+  aiFlow.tapped.value = true;
   analyticsTools.ctaClick("results", "ai");
 }
 </script>
